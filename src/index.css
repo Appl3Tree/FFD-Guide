@@ -14,9 +14,7 @@
   --surface-card: #ffffff;
   --surface-elevated: #f0ebe1;
   --surface-topbar: #faf7f2;
-  --surface-hero: radial-gradient(circle at 12% 20%, rgba(146, 64, 14, 0.11), transparent 52%),
-    radial-gradient(circle at 88% 82%, rgba(107, 33, 168, 0.11), transparent 52%),
-    #ffffff;
+  --surface-hero: radial-gradient(circle at 14% 20%, rgba(107, 33, 168, 0.06), transparent 55%), #ffffff;
 
   --ink-primary: #171324;
   --ink-secondary: #342c47;
@@ -59,9 +57,7 @@
   --surface-card: #171326;
   --surface-elevated: #211b36;
   --surface-topbar: #0f0c1a;
-  --surface-hero: radial-gradient(circle at 14% 20%, rgba(251, 191, 36, 0.14), transparent 52%),
-    radial-gradient(circle at 86% 80%, rgba(192, 132, 252, 0.16), transparent 52%),
-    #171326;
+  --surface-hero: radial-gradient(circle at 14% 20%, rgba(192, 132, 252, 0.07), transparent 55%), #171326;
 
   --ink-primary: #f5f3ff;
   --ink-secondary: #d4cce8;

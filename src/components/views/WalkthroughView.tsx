@@ -177,7 +177,7 @@ export function WalkthroughView({
       {visibleStops.length === 0 && (
         <div className="ffd-callout-light rounded-2xl p-6 text-center text-sm text-[var(--ink-primary)]">
           <p className="font-display text-base font-bold">
-            No stops match your current Story + Cutoffs / filter lens.
+            No stops match your current Story + Cutoffs / filter.
           </p>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">
             Postgame Gladiators’ Hall and optional farming stops appear in True 100% Grimoire mode.
@@ -306,7 +306,7 @@ export function WalkthroughView({
                     )}
                     {hiddenOptional > 0 && (
                       <span className="font-mono text-[10px] text-[var(--ink-muted)]">
-                        {hiddenOptional} optional side pickup{hiddenOptional > 1 ? 's' : ''} hidden in Story + Cutoffs lens
+                        {hiddenOptional} optional side pickup{hiddenOptional > 1 ? 's' : ''} hidden in Story + Cutoffs
                       </span>
                     )}
                   </div>
@@ -392,7 +392,7 @@ export function WalkthroughView({
               {stop.inlineEnemies.length > 0 && (
                 <div className="mt-4">
                   <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Inline Boss Dossiers (Click to Inspect Weaknesses &amp; Counters)
+                    Inline Boss Stats (Click to Inspect Weaknesses &amp; Counters)
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {stop.inlineEnemies.map((enemyName) => {

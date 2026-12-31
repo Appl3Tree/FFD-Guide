@@ -427,7 +427,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Adamantite Forge',
     name: 'Adamant Robe',
     costOrLimit: '3 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'DEF 25, RES 25, Magic Evasion +25 · INT +5.',
+    statsAndEffects: 'DEF 25, RES 25, Magic Evasion +25 · INT +5, MND +5.',
   },
   {
     id: 'vg-20',

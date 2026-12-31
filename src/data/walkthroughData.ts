@@ -553,7 +553,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Glacial Cave (optional — Shiva)',
         details: [
-          'Refill MP at the north Chocobo Forest. Inside take Echo Grass east, Phoenix Down northwest, then cross to stairs. Go west for Cleric’s Staff and down the ladder for Ether and Hi-Potion. Return, cross south, descend and take Golden Needle east before taking the south bridge past the door for Kris. Enter that door past Cleric’s Hat, go down and up the second east ladder for Cottage, then climb the skipped ladder to reach the save room and Shiva. Spam Fira so her self-Blizzara MAG boosts do not snowball Diamond Dust.',
+          'Refill MP at the north Chocobo Forest. Inside take Echo Grass east, Phoenix Down northwest, then cross to stairs. Go west for Cleric’s Staff and down the ladder for Ether and Hi-Potion. Return, cross south, descend and take Golden Needle east before taking the south bridge past the door for Kris. Enter that door past Cleric’s Hat, go down and up the second east ladder for Cottage, then climb the skipped ladder to reach the save room and Shiva (12,000 HP, reported). Use Fira to end the fight before her self-Blizzara boosts make Diamond Dust stronger.',
         ],
       },
       {
@@ -662,7 +662,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Cave of Perfervidity (optional — Ifrit)',
         details: [
-          'Ride the Black Chocobo south over shoals and north up the river to the volcano cave. Grab Hi-Potion west, then pull the wall chains in sequence to create steps and drain the lava across three rooms (picking up Tower Shield east and Antidote down the first ladder along the way). Once the lava stops, backtrack to the drained chamber: west for X-Potion, ladder room for Hi-Potion and Brigandine, east ladder for Ice Knuckles (equip on a Monk!) and Cleric’s Staff, and inner cave for Ether. Save and fight Ifrit: top everyone off when he uses Heat Up; Hellfire follows. Attack with Blizzara and Ice Knuckles. Leave with Teleport and fly north of the Chocobo Forest to Gulg.',
+          'Ride the Black Chocobo south over shoals and north up the river to the volcano cave. Grab Hi-Potion west, then pull the wall chains in sequence to create steps and drain the lava across three rooms (picking up Tower Shield east and Antidote down the first ladder along the way). Once the lava stops, backtrack to the drained chamber: west for X-Potion, ladder room for Hi-Potion and Brigandine, east ladder for Ice Knuckles (equip on a Monk!) and Cleric’s Staff, and inner cave for Ether. Save and fight Ifrit (16,000 HP, reported): top everyone off when he uses Heat Up; Hellfire follows. Attack with Blizzara and Ice Knuckles. Leave with Teleport and fly north of the Chocobo Forest to Gulg.',
         ],
       },
       {
@@ -684,10 +684,11 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Hecatoncheir',
+      hp: '6,000 (reported)',
       weakness: 'Dark',
       threats: 'Regenerates until Graham lands Darkness; immune to Slow, 3× physical hits, Curse Breath, Quake.',
       strategy: [
-        'Equip Mythril Bangles (Curse protection), keep Protect up, and attack through Regenerate and Hyper Regenerate until Graham steps in.',
+        'The listed HP does not include regeneration. Equip Mythril Bangles (Curse protection), keep Protect up, and attack through Regenerate and Hyper Regenerate until Graham steps in.',
         'Finish Hecatoncheir with Graham’s Darkness command to halt its regeneration loop.',
       ],
     },
@@ -795,6 +796,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Conqueror',
+      hp: '21,000 (reported)',
       weakness: 'Fire',
       threats: 'Bite physical counter (Poison + Confuse), Pox (~600 dmg + DEF Down).',
       strategy: [
@@ -873,7 +875,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Odin’s Castle (optional — Odin)',
         details: [
-          'Return through Imperial Camp’s newly unlocked north door and head east to Odin’s Castle. 1F east/south: Ether; upstairs: Remedy and Amphibian Rod (Teleport out & re-enter to save steps). Main climb: left Antidote, west Sacred Candle & X-Potion; next floor take the hidden passage by the last pillar for Bastard Sword; next floor south room for 2,800 gil and north second door for Hi-Potion; upper floor Close Helm (west), Close Armor (other side), Cottage (left pot) and Golden Needle (right pot) before the save point. Against Odin (weak to Lightning): heal after Gungnir and hold Matoya or a White Mage ready as the 5-count approaches zero. Heal or revive immediately after Zantetsuken; the countdown drops to three after the second cast. Attack with Thundara. Exit with Teleport and unlock the black chocobo southwest of the castle.',
+          'Return through Imperial Camp’s newly unlocked north door and head east to Odin’s Castle. 1F east/south: Ether; upstairs: Remedy and Amphibian Rod (Teleport out & re-enter to save steps). Main climb: left Antidote, west Sacred Candle & X-Potion; next floor take the hidden passage by the last pillar for Bastard Sword; next floor south room for 2,800 gil and north second door for Hi-Potion; upper floor Close Helm (west), Close Armor (other side), Cottage (left pot) and Golden Needle (right pot) before the save point. Odin has 30,000 HP (reported) and is weak to Lightning. Heal after Gungnir and hold Matoya or a White Mage ready as the 5-count approaches zero. Heal or revive immediately after Zantetsuken; the countdown drops to three after the second cast. Attack with Thundara. Exit with Teleport and unlock the black chocobo southwest of the castle.',
         ],
       },
       {
@@ -1038,7 +1040,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Abyssal Shrine (optional — Leviathan)',
         details: [
-          'Descend the steps and loot both sides of the platform: Asura (west; second Human-Killer weapon) and Happo Shuriken (east), then wade around the rocks to fight Leviathan. Come in at full HP for the opening Tidal Wave. Use items while your healer sets Haste; keep Remedies ready for Binding Attack. Thundaga exploits its weakness without triggering the physical Slow counter. Blast Knuckles are an option for Monks. Take the south shortcut back to Tower of Trials.',
+          'Descend the steps and loot both sides of the platform: Asura (west; second Human-Killer weapon) and Happo Shuriken (east), then wade around the rocks to fight Leviathan (36,000 HP, reported). Come in at full HP for the opening Tidal Wave. Use items while your healer sets Haste; keep Remedies ready for Binding Attack. Thundaga exploits its weakness without triggering the physical Slow counter. Blast Knuckles are an option for Monks. Take the south shortcut back to Tower of Trials.',
         ],
       },
       {
@@ -1070,10 +1072,11 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Mind Parasite',
+      hp: '20,000 (reported)',
       weakness: 'None (vulnerable to Human-Killer weapons)',
       threats: '2-phase fight — Phase 1 Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ AoE).',
       strategy: [
-        'Equip Human-Killer weapons like Ogrekiller and Asura to tear through both phases.',
+        'The listed HP is for Mind Parasite, not the Elder you fight first. Equip Human-Killer weapons like Ogrekiller and Asura to deal with both fights.',
         'Maintain Shell and Cura/Cure Waltz to stabilize immediately after Great Gale and Soul Purge.',
       ],
     },
@@ -1125,7 +1128,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
           'Diabolos (Dark) — Teleport out of Rosetta Tower (+5 JP), speak to Dr. Unne and the white-shirt girl by Lufenia’s statues, shop expanded stock, then cross Barrier Grove south: Remedy west, Sagittarius Bow south/west/north, Dragon Helm south. In Lufenia Ruins use the stone tablet (free recovery) and collect three jewels:',
           'Left Jewel: East stairs (Phoenix Down), west stairs → Coronet → Dry Ether → south Ruffian’s Knife → north/second room south (Deathbringer) → east (Elixir) → gold button room → south (Dragon Mail) → hidden passage for Jewel #1 (Teleport & socket left).',
           'Middle Jewel: Upstairs (Tiger Fangs), dodge flames/soldiers for Valkyrie Coat (north), X-Potion (1st room east), Sledgehammer (west), Dragon Armlet (south) and Jewel #2 upstairs (Teleport & socket middle).',
-          'Right Jewel & Diabolos: East room (Stoneblade), west path → discolored west hidden passage for Kiku-ichimonji, descend into Hall of Demons, save and defeat Diabolos (weak to Holy, which this party cannot easily exploit yet; keep Shell up, cure Mind Blast’s Paralyze with Remedies or Basuna, and use Flare or Comet). Exit east stairs up to a second discolored hidden passage for Jewel #3 (Teleport, socket right, enter Mirror Room).',
+          'Right Jewel & Diabolos: East room (Stoneblade), west path → discolored west hidden passage for Kiku-ichimonji, descend into Hall of Demons, then save and fight Diabolos (40,000 HP, reported). He is weak to Holy, which this party cannot easily use yet. Keep Shell up, cure Mind Blast’s Paralyze with Remedies or Basuna, and use Flare or Comet. Exit east stairs up to a second discolored hidden passage for Jewel #3 (Teleport, socket right, enter Mirror Room).',
         ],
       },
       {
@@ -1155,6 +1158,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Alexander',
+      hp: '48,000 (reported)',
       weakness: 'Dark',
       threats: 'Acts 2×/turn, Dispelga, Protect/Shell counters, Divine Wrath (~2,200 AoE).',
       strategy: [
@@ -1417,7 +1421,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       weakness: 'None',
       threats: 'Despair Quake/Caustic Spittle; Suffering Enaero (3,000+ Aero) & Blaster Instant Death; Anguish Claw counters & Dark Breath; Misery Bite/Roar/Pox.',
       strategy: [
-        'Keep Mighty Wall (Protect + Shell + ATK Up) and Hastega running in every Void Realm duel.',
+        'HP is not confirmed for the four Void Guardians. Keep Mighty Wall (Protect + Shell + ATK Up) and Hastega running in every duel.',
         'Against Suffering, lean on magic/ranged F-Abilities and Instant-Death protection; against Anguish, bring heavy healing and double-check all 4 chests before exiting.',
       ],
     },
@@ -1465,7 +1469,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Mountain of the Father and Bahamut (optional)',
         details: [
-          'Use the north portal. Either side path leads straight to the summit; there is no chest detour. Speak to the figure at the top. Use the opening countdown to put up Shell and time healing after Mega Flare. Bahamut keeps attacking during later countdowns; don’t queue everyone on offense. Heal Tri-Breath, replace Shell immediately after Devil Claw, then attack between countdowns. Walk back down to the portal after victory.',
+          'Use the north portal. Either side path leads straight to the summit; there is no chest detour. Speak to the figure at the top to fight Bahamut (100,000 HP, reported). Use the opening countdown to put up Shell and time healing after Mega Flare. Bahamut keeps attacking during later countdowns; don’t queue everyone on offense. Heal Tri-Breath, replace Shell immediately after Devil Claw, then attack between countdowns. Walk back down to the portal after victory.',
         ],
       },
       {

@@ -1,6 +1,6 @@
 # Content Verification Log — Final Fantasy Dimensions (`FFD-Guide`)
 
-Every chapter sequence, party/guest roster, permanent missable, Job unlock, JP economy rule, Fusion Ability pairing, Eidolon, Memorist Memory, Tail/Adamantite/Ω Weapon Vault item, Boss stat block, and 2010-vs-2012 platform difference has been cross-verified against **>=2 independent authoritative sources** (GameFAQs `holyknight14` v1.30, `slartifer` Ability Mechanics FAQ v2.0, `Saerbam`, `Gothann` Memory FAQ, Final Fantasy Wiki, JP Seesaa *Final Fantasy Legends* Wiki, Dokutake / dora-dora.net JP boss guides, and LuLu總裁 F-Ability & Tail tables).
+This log records sources for the walkthrough, Jobs, JP, Fusion Abilities, collectibles, equipment, bosses, and edition differences. Reported HP values and figures that still lack a published number are called out below.
 
 ## 1. Major Fact-Check Corrections & Myth Busting
 - **Dragoon & Ranger Are Faction-Exclusive (NOT Shared):** Verified 18 Jobs total = **8 Shared** (`Jobless`, `Warrior`, `Monk`, `Thief`, `Red Mage`, `White Mage`, `Black Mage`, `Summoner`), **5 Light-Exclusive** (`Dragoon`, `Bard`, `Memorist`, `Paladin`, `Seer`), **5 Dark-Exclusive** (`Ranger`, `Dark Knight`, `Dancer`, `Ninja`, `Magus`).
@@ -39,10 +39,10 @@ The live GameFAQs iOS/Android index (`https://gamefaqs.gamespot.com/iphone/67235
 
 ### 4.2 Confirmed Factual Corrections Applied in Parity Pass
 1. **`Magic Bomb 2` Red Mage Prerequisite (`src/data/jobsFusionsData.ts`):** Corrected `fa-03` `minJobPath` from `Red Mage (JLV 0) / WM 7 + BM 7` → **`Red Mage JLV 11 (or White Mage JLV 7 + Black Mage JLV 7)`** (with effect note clarifying that an active Red Mage can still trigger it via innate Red Magic Lv. 3; corroborated across `Sir_Phoenix88 #66204` Red Mage table, `holyknight14 #65107` §VI, and Final Fantasy Wiki `Red Mage (Dimensions)`). Harmonized sibling Red Mage fusions `Magic Missile` (`Red Mage JLV 5`) and `Magic Bomb` (`Red Mage JLV 1`) for cross-job consistency.
-2. **Hecatoncheir Location & HP (`src/data/walkthroughData.ts`, `src/data/encyclopediaData.ts`):** Fixed wrong location `Mount Gulg` → **`Cave of Dread`** (`holyknight14 #65107` `{+2COD+}`, `Saerbam #78142`, and Final Fantasy Wiki `Hecatoncheir (Dimensions enemy)`). Removed the uncorroborated `~8,000 HP` estimate in favor of `HP unverified` (FF Wiki lists `6,000 HP`, while both GameFAQs walkthroughs leave HP blank — logged under §4.4). Visually highlighted Graham's Darkness finish in Stop 6 before the fight.
+2. **Hecatoncheir location and HP:** The fight takes place in the **Cave of Dread**, not Mount Gulg (`holyknight14 #65107` `{+2COD+}`, `Saerbam #78142`, and the stat page below). The wiki lists **6,000 HP** before regeneration (reported). Finish the fight with Graham’s Darkness.
 3. **Alexander Location (`src/data/walkthroughData.ts`, `src/data/collectiblesData.ts`, `src/data/encyclopediaData.ts`):** Fixed conflated `Massive Cavern / Castle of the Protector` → **`Castle of the Protector (beyond Mysidia Cavern Crystal Room)`** (`holyknight14 #65107` `{+4APS+}` and Final Fantasy Wiki `Eidolon (Dimensions)`). Massive Cavern unlocks Seer; Alexander waits behind Mysidia Cavern's Crystal Room once Holy is obtained (and remains accessible in World of Dusk).
 4. **The Dark Gate Four Void Portals (`src/data/walkthroughData.ts`, `src/data/encyclopediaData.ts`):** Fixed swapped NW/SE Void portal directions from `NW Suffering / SE Misery` → **`SW Despair, SE Suffering, NW Misery, NE Anguish`** (corroborated across `holyknight14 #65107` `{+4TDG+}`–`{+4TVM+}` and `Saerbam #78142` Void walkthrough).
-5. **Boss HP Placeholder Cleanup (`src/data/walkthroughData.ts`, `src/data/encyclopediaData.ts`):** Replaced all 10 placeholder HP strings (`Mid-game Boss`, `Ch. 2/3/4 Eidolon Boss`, `Ch. 3 Rematch`, `4 Realm Bosses`, etc.) with honest `HP unverified` labels (and removed uncited Lv. 2/3/4 superboss intermediate estimates), preserving verified HP numbers without fabricating unverified totals.
+5. **Adamant Robe:** The [Dimensions armor table](https://finalfantasy.fandom.com/wiki/Final_Fantasy_Dimensions_armor#Robes) lists **INT +5 and MND +5**, along with Defense 25, Magic Defense 25, and Magic Evasion 25, for the Adamantite Forge robe.
 
 ### 4.3 Per-Section Walkthrough & Reference Parity Ledger
 
@@ -72,37 +72,39 @@ The live GameFAQs iOS/Android index (`https://gamefaqs.gamespot.com/iphone/67235
 
 ---
 
+## Reported Boss HP
+
+These *Dimensions* stat pages list HP for the specific encounters below. The walkthrough and bestiary label each value `(reported)` because it was not checked in both the 2010 Japanese release and the 2012 mobile release.
+
+| Boss / Encounter | HP (reported) | Stat table |
+|---|---:|---|
+| Hecatoncheir (Cave of Dread) | 6,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Hecatoncheir_(Dimensions_enemy)#Stats) |
+| Conqueror (Anima Grove) | 21,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Conqueror_(Dimensions)#Stats) |
+| Mind Parasite (Tower of Trials; not the Elder) | 20,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Mind_Parasite#Stats) |
+| Shiva (Glacial Cave) | 12,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Shiva_(Dimensions_boss)#Stats) |
+| Ifrit (Cave of Perfervidity) | 16,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Ifrit_(Dimensions_boss)#Stats) |
+| Odin (Odin’s Castle) | 30,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Odin_(Dimensions_boss)#Stats) |
+| Leviathan (Abyssal Shrine) | 36,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Leviathan_(Dimensions_boss)#Stats) |
+| Diabolos (Lufenia Ruins) | 40,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Diabolos_(Dimensions_boss)#Stats) |
+| Alexander (Castle of the Protector) | 48,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Alexander_(Dimensions_boss)#Stats) |
+| Bahamut (Mountain of the Father) | 100,000 | [Boss stats](https://finalfantasy.fandom.com/wiki/Bahamut_(Dimensions_boss)#Stats) |
+
 ## Unknown / Unverified Data
 
-In accordance with the Player-Voice & Exact Reference Facts standard, no unverified stat, placeholder string (`HP unverified`), or single-source estimate is rendered in player-facing UI cards. Every omitted boss HP value, conflicting gear bonus, and edition-specific variance between the 2010 Japanese feature-phone episodic release (*Final Fantasy Legends*) and the 2012 global mobile release (*Final Fantasy Dimensions* iOS/Android) is recorded below.
-
-### Omitted Boss HP Values (Rendered Without HP Chip in UI)
-
-*Final Fantasy Dimensions* has **no in-game Bestiary menu**. While the White Magic spell `Libra` can reveal target HP during battle, neither completed GameFAQs walkthrough (`holyknight14` v1.30 and `Saerbam` v0.97) compiled a complete boss HP table for mid- and late-game bosses after Chapter 2 Asmodai, and available Japanese/English wikis either leave values blank or provide uncorroborated single-source numbers. Rather than presenting uncertain or single-source HP as fact, the HP field is omitted cleanly in `src/data/encyclopediaData.ts` and `src/data/walkthroughData.ts` for all bosses below:
+*Final Fantasy Dimensions* has no in-game Bestiary menu. The following fights still lack useful HP figures, so the guide gives tactics instead of a guessed stat.
 
 | Boss / Encounter | Scope & Chapter | Affected Entries | Why Exact HP Could Not Be Verified |
 |---|---|---|---|
 | **Vata (Rematches)** | Ch. 3 Fabrica Ship, Ch. 3 Mt. Wells, Ch. 4 Heliogabalus (2012 iOS/Android & 2010 JP) | `boss-03` (retains Ch. 2 `~9,300 HP`; omits Ch. 3–4 rematches) | Ch. 2 Highwind Tower HP is corroborated, but `holyknight14` and `Saerbam` leave all three Ch. 3–4 rematch HP totals blank. |
 | **Asmodai (Ch. 3 Rematch)** | Ch. 3 Underground Fort (2012 iOS/Android & 2010 JP) | `wt-08-ch3-dancer` boss card (`boss-04` retains Ch. 2 & Ch. 4 Undead HP) | Ch. 2 Yggdrasil (`~7,700–9,000 HP`) and Ch. 4 Undead (`~50,000 HP`) are corroborated, but Ch. 3 Underground Fort HP is blank across both full walkthroughs. |
 | **Styx (Ch. 3 Rematch)** | Ch. 3 Castle Burtgang (2012 iOS/Android & 2010 JP) | `wt-09-ch3-paladin` boss card (`boss-05` retains Ch. 2 & Ch. 4 Undead HP) | Ch. 2 Underwater Temple (`~10,000 HP`) and Ch. 4 Undead (`~50,000 HP`) are corroborated, but Ch. 3 Castle Burtgang HP is uncorroborated. |
-| **Hecatoncheir** | Ch. 2 Cave of Dread — Dark Knight (2012 iOS/Android & 2010 JP) | `boss-06`, `wt-06-ch2-dark-knight` | Final Fantasy Wiki cites `6,000 HP`, while both `holyknight14` and `Saerbam` leave HP blank; boss also regenerates repeatedly until guest Graham lands Darkness. |
-| **Conqueror** | Ch. 3 Anima Grove — Memorist (2012 iOS/Android & 2010 JP) | `boss-07`, `wt-07-ch3-memorist` | No multi-source verified HP in GameFAQs walkthroughs or JP boss logs. |
-| **Mind Parasite** | Ch. 3 Tower of Trials Revisited — Ninja (2012 iOS/Android & 2010 JP; 2 phases) | `boss-08`, `wt-10-ch3-ninja` | Neither Phase 1 (Elder) nor Phase 2 (Mind Parasite) has multi-source verified HP totals. |
-| **Shiva** | Ch. 2 Glacial Cave — Bard (2012 iOS/Android & 2010 JP) | `boss-11` | Self-Blizzara healing obscures manual damage counting and both GameFAQs walkthroughs omit exact HP. |
-| **Ifrit** | Ch. 2 Cave of Perfervidity — Dark Knight (2012 iOS/Android & 2010 JP) | `boss-12` | Omitted in both `holyknight14` and `Saerbam`; no >=2-source corroboration. |
-| **Odin** | Ch. 3 Odin's Castle — Dancer (2012 iOS/Android & 2010 JP) | `boss-13` | Omitted in both full walkthroughs; no >=2-source corroboration. |
-| **Leviathan** | Ch. 3 Abyssal Shrine — Ninja (2012 iOS/Android & 2010 JP) | `boss-14` | Omitted in both full walkthroughs; no >=2-source corroboration. |
-| **Diabolos** | Ch. 4 Lufenia Ruins — Hall of Demons (2012 iOS/Android & 2010 JP) | `boss-15` | Omitted in both full walkthroughs; no >=2-source corroboration. |
-| **Alexander** | Ch. 4 Castle of the Protector beyond Mysidia Cavern (2012 iOS/Android & 2010 JP) | `boss-16`, `wt-11-ch4-mysidia-lufenia` | Omitted in both full walkthroughs; no >=2-source corroboration. |
-| **Bahamut** | Ch. 4 Mountain of the Father (2012 iOS/Android & 2010 JP) | `boss-17` | Omitted in both full walkthroughs; no >=2-source corroboration. |
-| **Void Guardians (Despair, Suffering, Misery, Anguish)** | Ch. 4 The Void — Four Realms (2012 iOS/Android & 2010 JP) | `boss-19`, `wt-13-ch4-the-void-anguish` | Four distinct bosses whose exact HP totals are omitted in both `holyknight14` and `Saerbam` and lack >=2-source corroboration across independent guides. |
+| **Void Guardians (Despair, Suffering, Misery, Anguish)** | Ch. 4 The Void — Four Realms | `boss-19`, `wt-13-ch4-the-void-anguish` | Neither full walkthrough gives HP for these four fights. Keep Mighty Wall and Hastega up and use ranged attacks with Instant Death protection against Suffering. |
 | **Gladiators' Hall Superbosses (Intermediate Levels Lv. 1–Lv. 5)** | Postgame Gladiators' Hall — Adamantoise, Gigantuar, Ω Weapon (2012 iOS/Android & 2010 JP) | `boss-22`, `boss-23`, `boss-24` (retain Max Lv. 6 HP only) | Max Lv. 6 totals (`270,000` / `200,000` / `360,000` HP) are corroborated across multiple guides, whereas intermediate Lv. 1–Lv. 5 HP steps vary or are omitted across sources. |
 
 ### Other Unverified, Conflicting, or Edition-Dependent Values
 
 | Item / Mechanic | Scope & Edition | Why Omitted or Flagged |
 |---|---|---|
-| **Adamant Robe `MND +5` bonus** | Postgame Adamantite Forge (`vg-19` in `src/data/collectiblesData.ts`) — 2012 iOS/Android vs. 2010 JP | English guides list `DEF 25, RES 25, Magic Evasion +25, INT +5`, whereas some Japanese *Final Fantasy Legends* logs also note `MND +5`. Only the universally confirmed `INT +5` stat is shown in player-facing UI. |
 | **Colored Tail & Rare Enemy Drop Rates** | Ch. 2–4 rare encounters & Ch. 4 Coliseum 3-win rewards (2012 iOS/Android) | Exact drop-rate percentages/fractions have not been decompiled or multi-source verified for the mobile release; the guide notes them as rare drops improved by Thief's Item Finder / Treasure Band without fabricating percentages. |
 | **2010 Episodic Feature-Phone vs. 2012 iOS/Android Differences** | All chapters (`EDITION_META`, `MASTERY_SUMMARY.platformComparison`) | The 2010 Japanese i-mode/EZweb episodic service shut down in March 2018 and cannot be live-tested; edition comparisons rely on archived JP Seesaa wiki and 2012 patch logs (enforced per-chapter Job Level caps `5→8→11→14→17→19→20`, removed Challenge Dungeons & 9 Challenge Dungeon Moogle Coins vs. 10 overworld/Void coins in 2012, early Dancing Dagger redistribution to Matoya, 4-slot vs. 6-slot mastered Jobless cap, Light's first 5 JP timing at end of Tome of Dawn vs. Ch. 2 start, and the Oct 2012 fix for the launch iOS Excalibur King-ghost vanish bug). |
 | **Castle Avalon West-Wing Ice Puzzle Intermediate Tiles** | Ch. 4 Castle Avalon West Wing (`wt-12-ch4-world-of-dusk`) | `holyknight14` skips step numbers `7–9` and `14–18` in its numbered slide list; Stop 12 provides verified opening slides, corner chest landings, and the southwest exit landing without guessing omitted tile steps. |

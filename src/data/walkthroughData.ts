@@ -1272,8 +1272,10 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         area: 'Castle Avalon west wing: ice and Cocytus',
         details: [
           'Loot Remedy west, upstairs grab Murasame north, then take the 4th ice chute from the right → slide top/left for X-Potion and descend. Climb to the large sliding ice room. A fall sends you back just one floor.',
-          'From the left launch, slide down, right, then up to the northeast Elixir chest. Use the other tile beside that chest, slide down, then left, down, left, down to Dragon Claws.',
-          'Reach the solid southeast landing and take the stairs; slide up on the next floor for Misty Whip. Slide back down and descend. The southwest landing is the exit; climb there to Yoichi Bow and a save point.',
+          'Ice room — Leg 1 (Elixir): Stand on the northwest entrance ledge’s left launch spot (beside the western chasm) and slide Down → Right → Up, then walk right onto the northeast carpet for Elixir. Drop off the ledge and climb back up to the northwest entrance ledge to start Leg 2.',
+          'Ice room — Leg 2 (Dragon Claws): Stand on the northwest entrance ledge’s right launch spot and slide Down → Left → Down → Right → Down → Right → Down to land on the Dragon Claws carpet.',
+          'Ice room — Leg 3 (Misty Whip): From the Dragon Claws carpet, slide Up → Right → Down → Right to reach the solid southeast stone landing. Climb the southeast stairs, slide Up to open Misty Whip, then slide Down and head back down the stairs to the southeast landing.',
+          'Ice room — Leg 4 (Exit to Yoichi Bow): Walk to the northwest stone corner of the southeast landing and step Up onto the ice tile left of the pillar under the stairs, then slide Left → Up → Left → Down → Right → Down → Left → Up → Left → Down → Left to land on the solid southwest exit landing. Climb those stairs to Yoichi Bow, a save point, and Cocytus.',
           'Cocytus: weak Fire (absorbs Ice); use Fire. Shellshock strips Shell and lowers RES before Arctic Reverb, so run two fast healers; Benumb can Stop one. Restore Shell when it drops.',
         ],
       },

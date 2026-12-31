@@ -64,6 +64,11 @@ export interface BossGuide {
   strategy: string[];
 }
 
+export interface StopRouteSection {
+  area: string;
+  details: string[];
+}
+
 export interface WalkthroughStop {
   id: string;
   order: number;
@@ -74,9 +79,11 @@ export interface WalkthroughStop {
   title: string;
   spoilerTitle?: string;
   cutoffWarning?: string;
+  highlightCallout?: { label: string; text: string };
   versionDelta?: { mobileGlobal: string; jpFeaturePhone: string };
   summary: string;
   steps: string[];
+  routeSections?: StopRouteSection[];
   pickups: StopPickup[];
   boss?: BossGuide;
   inlineEnemies: string[];

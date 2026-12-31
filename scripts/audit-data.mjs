@@ -1,7 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 
 const root = process.cwd();
+const loadTsModule = async (rel) => {
+  const source = fs.readFileSync(path.join(root, rel), 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2022,
+    },
+  });
+  const encoded = Buffer.from(outputText, 'utf8').toString('base64');
+  return import(`data:text/javascript;base64,${encoded}`);
+};
 const files = [
   'src/data/walkthroughData.ts',
   'src/data/jobsFusionsData.ts',
@@ -46,7 +58,66 @@ if (tailCount !== 8) fail(`Expected 8 Colored Tails, found ${tailCount}`);
 if (bossCount < 20) fail(`Expected >= 20 Boss entries, found ${bossCount}`);
 if (msCount !== 12) fail(`Expected 12 Mastery Milestones, found ${msCount}`);
 
+const [{ WALKTHROUGH_STOPS }, { FUSION_ABILITIES }, { BESTIARY_ENTRIES }] = await Promise.all([
+  loadTsModule('src/data/walkthroughData.ts'),
+  loadTsModule('src/data/jobsFusionsData.ts'),
+  loadTsModule('src/data/encyclopediaData.ts'),
+]);
+
+const stopsWithRoutes = WALKTHROUGH_STOPS.filter(
+  (s) => Array.isArray(s.routeSections) && s.routeSections.length > 0,
+);
+if (stopsWithRoutes.length !== 16) {
+  fail(`Expected routeSections on all 16 walkthrough stops, found ${stopsWithRoutes.length}`);
+}
+
+const memoryHits = new Map();
+for (const stop of WALKTHROUGH_STOPS) {
+  const stopText = (stop.routeSections ?? [])
+    .flatMap((sec) => [sec.area, ...sec.details])
+    .join('\n');
+  for (const m of stopText.matchAll(/Memory #(\d+)/g)) {
+    const n = Number(m[1]);
+    memoryHits.set(n, [...(memoryHits.get(n) ?? []), stop.id]);
+  }
+}
+const missingMemories = [];
+const duplicateMemories = [];
+for (let i = 1; i <= 46; i += 1) {
+  const hits = memoryHits.get(i) ?? [];
+  if (hits.length === 0) missingMemories.push(i);
+  if (hits.length > 1) duplicateMemories.push(`#${i} (${hits.join(', ')})`);
+}
+if (missingMemories.length > 0) {
+  fail(`Walkthrough missing inlined Memory numbers: ${missingMemories.join(', ')}`);
+}
+if (duplicateMemories.length > 0) {
+  fail(`Walkthrough has duplicate inlined Memory numbers: ${duplicateMemories.join('; ')}`);
+}
+
+const magicBomb2 = FUSION_ABILITIES.find((fa) => fa.id === 'fa-03' && fa.name === 'Magic Bomb 2');
+if (
+  !magicBomb2 ||
+  !/Red Mage JLV 11\b/.test(magicBomb2.minJobPath) ||
+  !/White Mage JLV 7 \+ Black Mage JLV 7/.test(magicBomb2.minJobPath)
+) {
+  fail('Magic Bomb 2 minJobPath must specify Red Mage JLV 11 (or White Mage JLV 7 + Black Mage JLV 7)');
+}
+
+const placeholderHpRe =
+  /^(?:Mid-game Boss|Ch\.\s*[234]\s*(?:Endgame\s*)?Eidolon Boss|Ch\.\s*3 Rematch|4 Mandatory Void Seal Bosses|4 Realm Bosses|2-Phase (?:Climax )?Boss)/i;
+for (const stop of WALKTHROUGH_STOPS) {
+  if (stop.boss && placeholderHpRe.test(stop.boss.hp)) {
+    fail(`Placeholder boss HP label in walkthroughData.ts stop ${stop.id}: "${stop.boss.hp}"`);
+  }
+}
+for (const boss of BESTIARY_ENTRIES) {
+  if (placeholderHpRe.test(boss.hp)) {
+    fail(`Placeholder boss HP label in encyclopediaData.ts boss ${boss.id}: "${boss.hp}"`);
+  }
+}
+
 if (failed) process.exit(1);
 console.log(
-  `[audit:data] PASS — ${stopCount} stops, ${jobCount} Jobs, ${faCount} F-Abilities, ${eidCount} Eidolons, ${tailCount} Tails, ${bossCount} Bosses, ${msCount} Mastery Milestones.`,
+  `[audit:data] PASS — ${stopCount} stops (${stopsWithRoutes.length} detailed routes, ${memoryHits.size}/46 unique inlined Memories), ${jobCount} Jobs, ${faCount} F-Abilities, ${eidCount} Eidolons, ${tailCount} Tails, ${bossCount} Bosses, ${msCount} Mastery Milestones.`,
 );

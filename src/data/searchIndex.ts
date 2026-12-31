@@ -153,6 +153,12 @@ const HUB_DOCS: SearchDoc[] = [
 ];
 
 const WALKTHROUGH_DOCS: SearchDoc[] = WALKTHROUGH_STOPS.map((stop) => {
+  const routeText = (stop.routeSections ?? []).flatMap((sec) => [sec.area, ...sec.details]);
+  const extraBody = [
+    stop.highlightCallout?.label ?? '',
+    stop.highlightCallout?.text ?? '',
+    ...routeText,
+  ];
   const fullBody = [
     stop.actLabel,
     stop.partyBadge,
@@ -162,6 +168,7 @@ const WALKTHROUGH_DOCS: SearchDoc[] = WALKTHROUGH_STOPS.map((stop) => {
     stop.versionDelta?.mobileGlobal ?? '',
     stop.versionDelta?.jpFeaturePhone ?? '',
     ...stop.steps,
+    ...extraBody,
     ...stop.pickups.flatMap((p) => [p.name, p.location, p.missable ? 'missable cutoff' : '']),
     ...(stop.boss
       ? [
@@ -183,6 +190,7 @@ const WALKTHROUGH_DOCS: SearchDoc[] = WALKTHROUGH_STOPS.map((stop) => {
     stop.versionDelta?.mobileGlobal ?? '',
     stop.versionDelta?.jpFeaturePhone ?? '',
     ...stop.steps,
+    ...extraBody,
     ...stop.pickups.flatMap((p) => [p.name, p.location, p.missable ? 'missable cutoff' : '']),
     ...(stop.boss
       ? [

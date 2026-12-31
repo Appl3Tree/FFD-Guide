@@ -103,7 +103,7 @@ export const EIDOLONS: EidolonEntry[] = [
     ability: 'Divine Wrath',
     mp: 64,
     elementAndEffect: 'Holy magic damage (all foes); F-Ability pair for Dispelga',
-    unlockLocation: 'Defeat Alexander in Massive Cavern / Castle of the Protector (Ch. 4 — Mysidia / Light)',
+    unlockLocation: 'Defeat Alexander in Castle of the Protector (beyond Mysidia Cavern Crystal Room; Ch. 4 — opens after obtaining Holy and remains accessible in World of Dusk)',
   },
   {
     id: 'eid-diabolos',

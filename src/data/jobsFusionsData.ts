@@ -196,8 +196,8 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 8,
     faction: 'Shared',
     pairing: 'Poisona + Poison',
-    minJobPath: 'Red Mage (JLV 0) / WM 1 + BM 3',
-    effect: 'Single-target non-elemental magic damage (slightly stronger than Tier 1 Black Magic). Auto-learned by Light in Ch. 1 Mt. Liene.',
+    minJobPath: 'Red Mage JLV 5 (or White Mage JLV 1 + Black Mage JLV 3)',
+    effect: 'Single-target non-elemental magic damage (slightly stronger than Tier 1 Black Magic; also learnable via innate Red Magic while active as Red Mage). Auto-learned by Light in Ch. 1 Mt. Liene.',
   },
   {
     id: 'fa-02',
@@ -205,8 +205,8 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 10,
     faction: 'Shared',
     pairing: 'Cure + Fire',
-    minJobPath: 'Red Mage (JLV 0) / WM 1 + BM 1',
-    effect: 'Single-target non-elemental magic damage (slightly weaker than Tier 2 Black Magic).',
+    minJobPath: 'Red Mage JLV 1 (or White Mage JLV 1 + Black Mage JLV 1)',
+    effect: 'Single-target non-elemental magic damage (slightly weaker than Tier 2 Black Magic; also learnable via innate Red Magic while active as Red Mage).',
   },
   {
     id: 'fa-03',
@@ -214,8 +214,8 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 16,
     faction: 'Shared',
     pairing: 'Cura + Fira',
-    minJobPath: 'Red Mage (JLV 0) / WM 7 + BM 7',
-    effect: 'Single-target non-elemental magic damage (stronger than Tier 2 Black Magic; great vs. Ramuh).',
+    minJobPath: 'Red Mage JLV 11 (or White Mage JLV 7 + Black Mage JLV 7)',
+    effect: 'Single-target non-elemental magic damage (stronger than Tier 2 Black Magic; great vs. Ramuh; active Red Mages can also learn it via innate Red Magic Lv. 3).',
   },
   {
     id: 'fa-04',

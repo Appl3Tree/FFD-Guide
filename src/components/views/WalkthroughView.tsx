@@ -82,7 +82,16 @@ export function WalkthroughView({
     const timer = window.setTimeout(() => {
       const el =
         document.getElementById(targetId) ?? document.getElementById(`wt-pk-${targetId}`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (matchingStop && targetId === matchingStop.id) {
+        const routeEl = document.querySelector<HTMLDetailsElement>(
+          `details[data-stop-route="${matchingStop.id}"]`,
+        );
+        if (routeEl) routeEl.open = true;
+      }
+      el?.scrollIntoView({
+        behavior: 'smooth',
+        block: matchingStop && targetId === matchingStop.id ? 'start' : 'center',
+      });
       onClearFocus?.();
     }, 100);
     return () => window.clearTimeout(timer);
@@ -230,7 +239,7 @@ export function WalkthroughView({
             <article
               key={stop.id}
               id={stop.id}
-              className={`ffd-card rounded-2xl p-5 transition ${
+              className={`ffd-card scroll-mt-20 rounded-2xl p-5 transition ${
                 isDone ? 'border-[var(--accent-aether)]' : ''
               }`}
             >
@@ -275,6 +284,15 @@ export function WalkthroughView({
                 </div>
               )}
 
+              {stop.highlightCallout && (
+                <div className="ffd-callout-dark mt-3 rounded-xl px-3.5 py-2.5 text-xs text-[var(--ink-primary)]">
+                  <strong className="font-mono uppercase tracking-wider text-[var(--accent-dark)]">
+                    {stop.highlightCallout.label}:{' '}
+                  </strong>
+                  <SpoilerText text={stop.highlightCallout.text} spoilerSafe={spoilerSafe} />
+                </div>
+              )}
+
               {edNote && (
                 <div className="ffd-callout-aether mt-3 rounded-xl px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
                   <strong className="font-mono uppercase text-[var(--accent-aether)]">
@@ -295,6 +313,33 @@ export function WalkthroughView({
                   </li>
                 ))}
               </ol>
+
+              {stop.routeSections && stop.routeSections.length > 0 && (
+                <details
+                  data-stop-route={stop.id}
+                  className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3.5"
+                >
+                  <summary className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-light)]">
+                    Detailed Town, Dungeon, Treasure, Secret, Memory &amp; Fusion Route ({stop.routeSections.length} Areas)
+                  </summary>
+                  <div className="mt-3 space-y-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
+                    {stop.routeSections.map((sec, sIdx) => (
+                      <div key={sIdx} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
+                        <h3 className="font-display text-xs font-bold text-[var(--ink-primary)]">
+                          <SpoilerText text={sec.area} spoilerSafe={spoilerSafe} />
+                        </h3>
+                        <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[var(--ink-secondary)]">
+                          {sec.details.map((line, dIdx) => (
+                            <li key={dIdx} className="leading-relaxed">
+                              <SpoilerText text={line} spoilerSafe={spoilerSafe} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              )}
 
               {(displayPickups.length > 0 || hiddenOptional > 0) && (
                 <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3.5">

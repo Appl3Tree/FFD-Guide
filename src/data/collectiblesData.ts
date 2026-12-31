@@ -334,7 +334,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Omega Vault',
     name: 'God Hands (Claws)',
     costOrLimit: '1 only · Pick after defeating Ω Weapon',
-    statsAndEffects: '110 ATK · STR +2 · Demon, Human & Undead Killer — Monk endgame BiS.',
+    statsAndEffects: '110 ATK · STR +2 · Demon, Human & Undead Killer — strongest endgame Monk weapon.',
   },
   {
     id: 'vg-07',
@@ -355,7 +355,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Omega Vault',
     name: 'Heroic Shield (Shield)',
     costOrLimit: '1 only · Pick after defeating Ω Weapon',
-    statsAndEffects: '15 DEF, 45 EVA · Prevents ALL status ailments — frees an accessory slot on your Draw Attacks tank.',
+    statsAndEffects: '15 DEF, 45 Evasion · Prevents ALL status ailments — frees an accessory slot on your Draw Attacks tank.',
   },
   {
     id: 'vg-10',
@@ -385,7 +385,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Adamantite Forge',
     name: 'Adamant Shield',
     costOrLimit: '2 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'DEF 20, EVA +50 — top raw defensive shield.',
+    statsAndEffects: 'DEF 20, Evasion +50 — top raw defensive shield.',
   },
   {
     id: 'vg-14',
@@ -406,7 +406,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Adamantite Forge',
     name: 'Adamant Tiara',
     costOrLimit: '2 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'DEF 16, RES 20, MEV +10 · INT +3, MND +3.',
+    statsAndEffects: 'DEF 16, RES 20, Magic Evasion +10 · INT +3, MND +3.',
   },
   {
     id: 'vg-17',
@@ -420,14 +420,14 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Adamantite Forge',
     name: 'Adamant Vest',
     costOrLimit: '3 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'DEF 30, EVA +25, RES 15, MEV +5 — premier evasion light armor.',
+    statsAndEffects: 'DEF 30, Evasion +25, RES 15, Magic Evasion +5 — premier evasion light armor.',
   },
   {
     id: 'vg-19',
     source: 'Adamantite Forge',
     name: 'Adamant Robe',
     costOrLimit: '3 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'DEF 25, RES 25, MEV +25 · INT +5 (JP guides also note MND +5).',
+    statsAndEffects: 'DEF 25, RES 25, Magic Evasion +25 · INT +5.',
   },
   {
     id: 'vg-20',
@@ -441,7 +441,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Adamantite Forge',
     name: 'Adamant Bangle',
     costOrLimit: '1 Adamantite (Adamantoise drop)',
-    statsAndEffects: 'Accessory · DEF +12, RES +15, MEV +15.',
+    statsAndEffects: 'Accessory · DEF +12, RES +15, Magic Evasion +15.',
   },
 
   // 3 Headline Void / Final Dimension Ultimate Sets (total = 24)
@@ -457,7 +457,7 @@ export const VAULT_AND_ULTIMATE_GEAR: VaultGearEntry[] = [
     source: 'Void / Nil Ultimate',
     name: 'Stardust Rod & Zeus Mace',
     costOrLimit: '1 each · [[SPOILER:Final Dimension|World of Nil]]: Castle ([[SPOILER:Final Castle Protector|Nil Protector]] chests)',
-    statsAndEffects: 'Stardust Rod (Rod, 60 ATK, INT +12, Use: Comet — BiS Magus rod) & Zeus Mace (Staff, 75 ATK, MND +12, Use: Divine Shot — BiS Seer/White Mage staff).',
+    statsAndEffects: 'Stardust Rod (Rod, 60 ATK, INT +12, Use: Comet — strongest Magus rod) & Zeus Mace (Staff, 75 ATK, MND +12, Use: Divine Shot — strongest Seer/White Mage staff).',
   },
   {
     id: 'vg-24',

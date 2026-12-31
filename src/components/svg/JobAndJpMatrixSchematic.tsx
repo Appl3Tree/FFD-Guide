@@ -4,14 +4,14 @@ export function JobAndJpMatrixSchematic() {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-dark)]">
-            Verified 18-Job Faction Split &amp; JP Economy (69 Story + 30 Coins → Infinite Postgame)
+            18-Job Faction Split &amp; Job Points (69 Story + 30 from Coins → Infinite Postgame)
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Dragoon Is Light-Exclusive · Ranger Is Dark-Exclusive · 204 JP = 6-Slot Mastered Jobless
           </h3>
         </div>
         <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-          17 JP per Job (JLV 3→20)
+          17 JP per Job (Job Level 3→20)
         </span>
       </div>
 

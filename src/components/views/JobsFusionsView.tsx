@@ -74,7 +74,7 @@ export function JobsFusionsView({
           All 18 Jobs (8 Shared · 5 Light · 5 Dark) · JP Mastery · Complete 49 Fusion Abilities
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Job Registry ({jobsDone}/18) &amp; Complete 49 Fusion Abilities Codex
+          All 18 Jobs ({jobsDone}/18) &amp; 49 Fusion Abilities
         </h1>
 
         <div className="mt-3 flex flex-wrap gap-2">
@@ -210,7 +210,7 @@ export function JobsFusionsView({
               <p className="mt-1.5 font-mono text-[10.5px] text-[var(--accent-light)]">
                 Pair: {fa.pairing}
               </p>
-              <p className="font-mono text-[10px] text-[var(--ink-muted)]">Min JLV: {fa.minJobPath}</p>
+              <p className="font-mono text-[10px] text-[var(--ink-muted)]">Min Job Level: {fa.minJobPath}</p>
               <p className="mt-1 text-[var(--ink-secondary)]">
                 <SpoilerText text={fa.effect} spoilerSafe={spoilerSafe} />
               </p>
@@ -221,7 +221,7 @@ export function JobsFusionsView({
 
       <section id="jp-economy-notes" className="ffd-callout-aether rounded-2xl p-4 text-xs">
         <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-          Verified JP Economy, 6-Slot Jobless &amp; Passive Clarifications
+          Job Points (JP), 6-Slot Jobless &amp; Passive Ability Rules
         </h2>
         <ul className="mt-2 list-disc space-y-1 pl-4 text-[var(--ink-secondary)]">
           {JP_ECONOMY_NOTES.map((line, i) => (

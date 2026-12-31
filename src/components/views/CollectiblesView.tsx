@@ -115,7 +115,7 @@ export function CollectiblesView({
       {subTab === 'memories' && (
         <div className="space-y-4">
           <div className="ffd-callout-light rounded-2xl p-4 text-xs text-[var(--ink-primary)]">
-            <strong>Zero-Missable Verification:</strong> None of the 46 Memories (25 Small +3, 10
+            <strong>No Missable Memories:</strong> None of the 46 Memories (25 Small +3, 10
             Lovely +5, 11 Valuable +10 = <strong>235 stat pts</strong>) can be permanently missed!
             Put a <strong>Memorist</strong> in your active 5-member party to see sparkle tiles, and
             talk to <strong>Argy</strong> in the Airship cabin anytime to respec all allocated

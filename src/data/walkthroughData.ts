@@ -71,7 +71,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Northern Cave exit',
         details: [
-          'Elgo joins after Manatoise. Take the south-loop chest for Tent, then go past the exit moogle for Phoenix Down before doubling back to shop and leave. Stock up before the temple: the original Lux area is not available during the split chapters.',
+          'Elgo joins after Manatoise. Take the south-loop chest for Tent, then go past the exit moogle for Phoenix Down before doubling back to shop and leave. Stock up before the temple: you will not be able to return to Lux for a long stretch once you enter.',
         ],
       },
       {
@@ -90,8 +90,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     pickups: [
       {
         id: 'job-jobless',
-        name: 'Jobless (Starting Job)',
-        location: 'Automatic at Prologue start — gains +2 bonus ability slots (6 total) in 2012 mobile once all 12 jobs are mastered',
+        name: 'Jobless (Starting Class)',
+        location: 'Automatic at Prologue start — starting class able to equip any weapon or armor',
         category: 'job',
       },
     ],
@@ -105,7 +105,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Do not waste rare consumables here — Watchbeast concludes the Prologue once it casts Soul Despair.',
       ],
     },
-    inlineEnemies: ['Watchbeast'],
+    inlineEnemies: [],
     storyModeEssential: true,
   },
   {
@@ -117,8 +117,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     guestSlot: 'Elgo (Red Mage)',
     title: 'Ch. 1: Harmonia, The World Split & Imperial Warship',
     versionDelta: {
-      mobileGlobal: 'Light’s first 5 JP are awarded at the start of Ch. 2 (The Dragoon); per-chapter JLV caps are removed.',
-      jpFeaturePhone: 'Originally Tome of Dawn (Akatsuki no Shō); awarded Light’s first 5 JP at chapter’s end under a JLV 5 cap.',
+      mobileGlobal: '',
+      jpFeaturePhone: 'Originally Tome of Dawn (Akatsuki no Shō); awarded Light’s first 5 Job Points at the end of Chapter 1 under a Job Level 5 cap.',
     },
     highlightCallout: {
       label: 'Before boarding the Warship',
@@ -158,7 +158,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Watchbeast and Jobs',
         details: [
-          'Have Dusk cast Slow and keep a Potion ready for Soul Despair; Alba uses Fire. This time you must finish the fight after recovering. After the split, speak to Elgo, Sarah, Dusk and Elgo again; examine each shining shard and talk to Elgo to bring everyone back. Equip the seven base Jobs now, including a Summoner for Sylph’s party heal. For Magic Bomb, give the same hero access to Cure and Fire, then use a component spell in battle until the Fusion appears; Red Mage can do this without spending JP. Thief JLV 3 gives Flee; Red Mage JLV 3 gives HP +20%.',
+          'Have Dusk cast Slow and keep a Potion ready for Soul Despair; Alba uses Fire. This time you must finish the fight after recovering. The crystal shatters and splits the world in two — Sol, Aigis, Sarah, and Dusk become the Warriors of Light, while Nacht’s group is separated on the Dark side and you will alternate between both parties in the chapters ahead.',
+          'Speak to Elgo, Sarah, Dusk, and Elgo again, then examine each shining shard and talk to Elgo to unlock your first seven Jobs (plus the Sylph summon). Winning battles earns Ability Points (AP) that raise your current Job Level (capped at Job Level 3 for now) and teach new commands and passive skills. Open the Ability menu to equip learned skills into another Job’s Ability Slots so you can mix and match roles — good early picks are Summoner for Sylph’s party heal, Thief Job Level 3 for Flee, and Red Mage Job Level 3 for HP +20%.',
         ],
       },
       {
@@ -176,7 +177,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Mt. Liene ascent',
         details: [
-          'Speak to the man blocking the path. On the first screen detour east for Potion and then follow the western trail. On the next screen grab Oak Staff to the east; use the north exit for the bridge to Ether and the east exit for the upper trail. Cross west, climb, and take the south spur for Tent before entering the save room. Exit west for the automatic Magic Missile tutorial.',
+          'Speak to the man blocking the path. On the first screen detour east for Potion and then follow the western trail. On the next screen grab Oak Staff to the east; use the north exit for the bridge to Ether and the east exit for the upper trail. Cross west, climb, and take the south spur for Tent before entering the save room. Exit west for the story scene that introduces Fusion Abilities (F-Abilities) and teaches Magic Missile automatically.',
+          'How Fusion Abilities work: put both required skills on the same hero (built into their current Job or equipped in an Ability Slot), then use either skill in battle until the combined Fusion Ability triggers and is permanently learned. Once learned, that hero can cast it from the F-Ability command in any Job — try learning Magic Bomb (Cure + Fire) right away by having a Red Mage cast Cure or Fire in battle.',
         ],
       },
       {
@@ -243,7 +245,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Land Slow early and focus Fire / Fira casts while keeping Aigis covering low-HP allies.',
       ],
     },
-    inlineEnemies: ['Watchbeast', 'Baugauven'],
+    inlineEnemies: [],
     storyModeEssential: true,
   },
   {
@@ -255,8 +257,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     guestSlot: 'Barbara (Dragoon, Lv. 20)',
     title: 'Ch. 2: A Dragon’s Love — Deist, Ramuh & Highwind Tower',
     versionDelta: {
-      mobileGlobal: 'Starts with 5 JP (+9 JP during arc = 14 JP total); no JLV 8 cap and no chapter Challenge Dungeon.',
-      jpFeaturePhone: 'Tome of Light 1: Dragoon; enforced JLV 8 cap and featured a chapter-locked Challenge Dungeon.',
+      mobileGlobal: 'Light’s first 5 Job Points arrive right here at the start of Chapter 2 (+9 JP during this chapter = 14 JP total); per-chapter Job Level caps and Challenge Dungeons are removed.',
+      jpFeaturePhone: 'Tome of Light 1: Dragoon; Light received its first 5 JP at the end of Chapter 1, with a Job Level 8 cap and a chapter-locked Challenge Dungeon here.',
     },
     summary:
       'Cross into Deist and bring Barbara to Highwind Tower. The summit unlocks Dragoon; Ramuh’s cave is an optional side trip before the climb.',
@@ -268,7 +270,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Braska and job prep',
         details: [
-          'Start with 5 JP; buy status cures and replace weak gear only after checking the chests ahead. In Braska search the left house’s shelf for Hi-Potion, the crate in the trees further west for Phoenix Down, the pot above the gear shop for 50 gil and the crate east of that house for Potion. The Cave to Deist is west of town.',
+          'How Job Points (JP) work: you begin Chapter 2 with your first 5 JP. Every Job starts capped at Job Level 3, and spending 1 JP permanently raises one Job’s level cap by 1 (up to Job Level 20, costing 17 JP to master a Job). Spent JP cannot be refunded, so invest mainly in Jobs and skills you plan to keep using.',
+          'Buy status cures in Braska and wait to replace weak gear until after opening the chests ahead. Search the left house’s shelf for Hi-Potion, the crate in the trees further west for Phoenix Down, the pot above the gear shop for 50 gil, and the crate east of that house for Potion. The Cave to Deist is west of town.',
         ],
       },
       {
@@ -280,7 +283,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Cave to Deist exit',
         details: [
-          'In the last chamber climb the first ladder and take the east/south spur for 1,000 gil. Descend the next ladder for Poison Knuckles, then climb back and loop west/south for Ether. Save and survive the scripted Drake encounter; you can steal a Hi-Potion before it ends. Chimera on B1F rarely drops Red Tail; skip the early grind unless you want the challenge. In Chapter 4 fight Chimera on the overworld around Deist or clear a three-bout Coliseum entry for a chance at the tail.',
+          'In the last chamber climb the first ladder and take the east/south spur for 1,000 gil. Descend the next ladder for Poison Knuckles, then climb back and loop west/south for Ether. Save and survive the scripted Drake encounter; you can steal a Hi-Potion before it ends. If you run into a rare Chimera on B1F, skip farming it for now — it is much easier to hunt for rare drops in Chapter 4.',
         ],
       },
       {
@@ -292,7 +295,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Spell and Fusion prep',
         details: [
-          'Buy Cura and the -ra spells in Deist before heading northwest; for Magic Bomb 2, put Cura and Fira on the same hero, then use a component spell in battle until it fuses. To carry both spells into other jobs, train Red Mage to JLV 11 or White Mage and Black Mage to JLV 7 each. Ordinary Fira, Blizzara or Sylph work until your build is ready. The nearby white chocobo tops up MP.',
+          'Buy Cura and the -ra spells in Deist before heading northwest; for Magic Bomb 2, put Cura and Fira on the same hero, then use a component spell in battle until it fuses. To carry both spells into other jobs, train Red Mage to Job Level 11 or White Mage and Black Mage to Job Level 7 each. Ordinary Fira, Blizzara, or Sylph work fine until your build is ready. The nearby white chocobo tops up MP.',
         ],
       },
       {
@@ -340,7 +343,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Highwind Tower roof',
         details: [
-          'Survive the scripted Drake scene, then fight Vata. Use Barbara’s Jump and magic rather than trusting normal attacks against his evasion. Keep two sources of healing ready for Buffet’s Stun and for the combination of Sap and Tornado. Finish the scene to unlock Dragoon; start one Light hero toward Dragoon JLV 6 for Healing Breath and a future White Wind pairing.',
+          'Survive the scripted Drake scene, then fight Vata. Use Barbara’s Jump and magic rather than trusting normal attacks against his evasion. Keep two sources of healing ready for Buffet’s Stun and for the combination of Sap and Tornado. Finish the scene to unlock Dragoon, your first Light-exclusive Job. Start one Light hero toward Dragoon Job Level 6 for Healing Breath, which pairs with Monk’s Chakra (Job Level 13) for the party-healing White Wind Fusion Ability.',
         ],
       },
     ],
@@ -358,7 +361,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Rely on Barbara’s Jump, Magic Bomb 2, and non-Wind physical attacks to bypass Vata’s evasion.',
       ],
     },
-    inlineEnemies: ['Ramuh', 'Vata'],
+    inlineEnemies: ['Ramuh'],
     storyModeEssential: true,
   },
   {
@@ -379,7 +382,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Crystal Temple (Dark)',
         details: [
-          'Speak to all three allies, then touch the shards near the north opening for seven base Jobs, Sylph and 5 JP. Use the northern save room, descend by the second stair rather than the first and circle through the west/north rooms to the next stairs. Use the healing pot on the last floor, then go north to the Sunken Ship.',
+          'You now control Nacht’s Warriors of Darkness on the Dark side of the split world — their gear, Jobs, and Job Points stay separate from Sol’s party until both groups reunite later. Speak to all three allies, then touch the shards near the north opening for the seven base Jobs, Sylph, and 5 JP. Use the northern save room, descend by the second stair rather than the first, and circle through the west and north rooms to the next stairs. Use the healing pot on the last floor, then go north to the Sunken Ship.',
         ],
       },
       {
@@ -403,7 +406,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Verde and Forest Hut',
         details: [
-          'The north pot in the west cluster holds Ether; use the big house’s underpass to reach the 150-gil pot. Upstairs check the left room’s right shelf (200 gil), downstairs the elders’ pot (Eye Drops). The northern house has Hi-Potion in the left barrel and Golden Needle in the lower box. Talk to the running child for the maze directions. Leave north; at the hut to the east check the side barrel for Maiden’s Kiss, and optionally have Glaive inspect the rear shelf for a Dirty Magazine. Verde’s tavern is a future Dance of Veils stop.',
+          'The north pot in the west cluster holds Ether; use the big house’s underpass to reach the 150-gil pot. Upstairs check the left room’s right shelf (200 gil), downstairs the elders’ pot (Eye Drops). The northern house has Hi-Potion in the left barrel and Golden Needle in the lower box. Talk to the running child for the maze directions. Leave north; at the hut to the east check the side barrel for Maiden’s Kiss, and optionally have Glaive inspect the rear shelf for a Dirty Magazine.',
         ],
       },
       {
@@ -415,13 +418,13 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Mazewood second loop and guest',
         details: [
-          'Check the west Slasher and north Chainmail before leaving on the western trail. Grab Hi-Potion, pick up Orichalcum by the save point and return one screen south. Examine the fallen wolf to recruit Gramps, then head north with him. If a Dark Wolf appears in the clearing, you can Steal a Cottage. Optional: the side clearing off the save route has Torosaurus for a rare Green Tail; defer to Dusk if it is too strong. Re-enter the wolf scene clearing to check its visible beasts for the one-time Skull Eater and its Elven Bangle.',
+          'Check the west Slasher and north Chainmail before leaving on the western trail. Grab Hi-Potion, pick up Orichalcum by the save point, and return one screen south. Examine the fallen wolf to recruit Gramps, then head north with him. If a Dark Wolf appears in the clearing, you can Steal a Cottage. A tough rare Torosaurus spawns in the side clearing off the save route — skip it for now if it hits too hard, since you can hunt it much more safely in Chapter 4. Re-enter the wolf scene clearing to check its visible beasts for the one-time Skull Eater and its Elven Bangle.',
         ],
       },
       {
         area: 'Mazewood exit and Alfheim',
         details: [
-          'North of the save point, the east room has Steel Shield and across the bridge is 1,500 gil. Return to the large clearing, take Sacred Candle on the south spur, then leave northeast over the bridge. In Alfheim: entrance crate (10 gil), weapon shop barrel (Eye Drops), house beside the stove (Ether), garden bush (Echo Grass), barrel past the elf (Maiden’s Kiss) and item shop (Hi-Potion). Speak to the guards at the north gate, then walk back toward the main entrance to trigger the scene. Buy Cura and -ra magic; Thief JLV 3 and Red Mage JLV 3 remain inexpensive first targets.',
+          'North of the save point, the east room has Steel Shield and across the bridge is 1,500 gil. Return to the large clearing, take Sacred Candle on the south spur, then leave northeast over the bridge. In Alfheim: entrance crate (10 gil), weapon shop barrel (Eye Drops), house beside the stove (Ether), garden bush (Echo Grass), barrel past the elf (Maiden’s Kiss) and item shop (Hi-Potion). Speak to the guards at the north gate, then walk back toward the main entrance to trigger the scene. Buy Cura and -ra magic; Thief Job Level 3 and Red Mage Job Level 3 remain inexpensive first targets.',
         ],
       },
       {
@@ -463,7 +466,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Asmodai',
         details: [
-          'Re-equip your Wind spear or bow; Gramps and Gale Crescent (Kick + Sylph) put Asmodai’s weakness to use. Keep a second healer ready for Caustic Spittle and use Remedies/Esuna against Confuse from Forsaken. Afterward finish the Gramps scene for Ranger; Monk JLV 4 + Precise Shot is the optional Smash pairing, not a requirement.',
+          'Re-equip your Wind spear or bow; Gramps and Gale Crescent (Kick + Sylph) put Asmodai’s weakness to use. Keep a second healer ready for Caustic Spittle and use Remedies or Esuna against Confuse from Forsaken. Afterward finish the Gramps scene to unlock Ranger (a Dark-exclusive Job); Monk Job Level 4 + Precise Shot is an optional pairing for the Smash Fusion Ability, not a requirement.',
         ],
       },
     ],
@@ -481,7 +484,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Pack Esuna / Remedies for Confuse from Forsaken and re-haste anyone slowed by Caustic Spittle.',
       ],
     },
-    inlineEnemies: ['Titan', 'Asmodai'],
+    inlineEnemies: ['Titan'],
     storyModeEssential: true,
   },
   {
@@ -506,7 +509,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Deist to Capo',
         details: [
-          'Take the world map rift back to Dragon Roost if you want the Deist cave chests now: use the black chocobo to fly back to Deist, enter the wall-chain cave you opened earlier, and defeat the two Avengers guarding Sleep Blade and Protect Bangle (watch their final-attack Quake; Flee from random Avengers with Thief JLV 3). Back in Capo loot northwest crate (Potion), house right shelf (Tent), item-shop barrel (Hi-Potion), tavern pot (Ether), lone crate by the southernmost house (Echo Grass) and that house’s pot farthest from the clock (Eye Drops).',
+          'Take the world map rift back to Dragon Roost if you want the Deist cave chests now: use the black chocobo to fly back to Deist, enter the wall-chain cave you opened earlier, and defeat the two Avengers guarding Sleep Blade and Protect Bangle (watch their final-attack Quake; Flee from random Avengers with Thief Job Level 3). Back in Capo loot northwest crate (Potion), house right shelf (Tent), item-shop barrel (Hi-Potion), tavern pot (Ether), lone crate by the southernmost house (Echo Grass), and that house’s pot farthest from the clock (Eye Drops).',
         ],
       },
       {
@@ -518,7 +521,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Pirate Hideout and Bikke',
         details: [
-          'Search the inn’s southeast right barrel (Mallet), the west-of-stairs left barrel (Hi-Potion), the upstairs pot (Eye Drops) and the bottom pot in Bikke’s quarters (1,500 gil). Beat the four Pirates, then slow Bikke and clear his reinforcements with Ramuh or focus him down. Rest at the hideout inn, return to the dock and sail with Bikke to Rusalka. (Later, return by airship with a Memorist after unlocking Memorist; Stop 7 has the Memory return route.)',
+          'Search the inn’s southeast right barrel (Mallet), the west-of-stairs left barrel (Hi-Potion), the upstairs pot (Eye Drops), and the bottom pot in Bikke’s quarters (1,500 gil). Beat the four Pirates, then slow Bikke and clear his reinforcements with Ramuh or focus him down. Rest at the hideout inn, return to the dock, and sail with Bikke to Rusalka.',
         ],
       },
       {
@@ -536,7 +539,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Rusalka Sewers',
         details: [
-          'Stay free at the inn, examine the frog at the docks, then inspect the narrow opening north of the inn next morning to enter as frogs. Grab Hi-Potion on the stepped platform, then Silver Spectacle and Elixir in the west room off the next hall. Speak to the frog in the southern chamber to recruit Eduardo (3 JP) and walk back out. Speak to tavern patrons about the bubbling spot at the dock, then head north past Mt. Rusalka to Forest of the Fey. (Later, return to the sewers with a Memorist after unlocking Memorist; the story sewer entrance is different from the temple dock bubbles.)',
+          'Stay free at the inn, examine the frog at the docks, then inspect the narrow opening north of the inn next morning to enter as frogs. Grab Hi-Potion on the stepped platform, then Silver Spectacle and Elixir in the west room off the next hall. Speak to the frog in the southern chamber to recruit Eduardo (3 JP) and walk back out. Speak to tavern patrons about the bubbling spot at the dock, then head north past Mt. Rusalka to Forest of the Fey.',
         ],
       },
       {
@@ -544,7 +547,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         details: [
           'Go west for Mythril Axe, backtrack and take the first west spur for Hi-Potion and Potion, then follow the trail past the save point to the spring. Speak to the father and examine the boy in the water to defeat three Vorteces for the Bottle of Bubbly Water. Optional Gypsy Chests (not missable; still open in Chapter 4): leave and re-enter the clearing to find both fee chests by the man.',
           'Left chest (100 gil): Repeat this cheaper chest for Mini Dagger.',
-          'Right chest (1,000 gil): Target Golden Harp, Swift Shoes or Faerie Ring with this chest. Other documented prizes include White Cape, Star Pendant, Drowsy Ring and Small Fang. Neither chest guarantees its rare prize; you can save at the nearby save point before playing. From the save point go east/north for Lightning Bow (east) and Remedy (west), then exit to the world map. (Return later after unlocking Memorist; Stop 7 has the Memory return route.)',
+          'Right chest (1,000 gil): Target Golden Harp, Swift Shoes, or Faerie Ring with this chest. Other prizes include White Cape, Star Pendant, Drowsy Ring, and Small Fang. Neither chest guarantees its rare prize; save at the nearby save point before playing. From the save point go east and north for Lightning Bow (east) and Remedy (west), then exit to the world map.',
         ],
       },
       {
@@ -562,13 +565,13 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Underwater Temple',
         details: [
-          'Go north/center for Coral Sword (keep it for Styx), west for Tower Shield and east to 2F. Pick up Dream Harp, beat the first Nereid (watch Temptation Confuse) and talk to the mermaid. On 3F grab Mallet in the pot, loop past the Nereid for Cottage (pot) and Hell Claws (chest), defeat the Nereid and talk to the mermaid. On 4F (Aqua Rex rarely drops Blue Tail — easier in Ch. 4) take X-Potion down the east stairs and Barbut down the west stairs, defeat the south Nereid and talk to the mermaid.',
+          'Go north and center for Coral Sword (keep it for Styx), west for Tower Shield, and east to 2F. Pick up Dream Harp, beat the first Nereid (watch Temptation Confuse), and talk to the mermaid. On 3F grab Mallet in the pot, loop past the Nereid for Cottage (pot) and Hell Claws (chest), defeat the Nereid, and talk to the mermaid. On 4F skip farming the rare Aqua Rex for now (it is much easier to hunt in Chapter 4); take X-Potion down the east stairs and Barbut down the west stairs, defeat the south Nereid, and talk to the mermaid.',
         ],
       },
       {
         area: 'Underwater Temple candle puzzle and Styx',
         details: [
-          'In the lit chamber pick up the west, east and south candles and place all three in the empty northern holders to open the path past the fourth Nereid. On the bottom floor take Pinwheel east and Dry Ether west before saving. Against Styx do not cast Lightning spells or summon Ramuh (she counters with AoE Stun Discharge) — equip Coral Sword + Warrior Strike or Thunder Slash physical hits instead, heal after Undine Cry, and carry Maiden’s Kisses and Mallets for Toad and Mini. Take the escape tile, surface and survive the scripted Lorelei’s Tears rematch to unlock Bard (train toward Bard JLV 14 for Hastega once Haste is available in the Paladin chapter).',
+          'In the lit chamber pick up the west, east, and south candles and place all three in the empty northern holders to open the path past the fourth Nereid. On the bottom floor take Pinwheel east and Dry Ether west before saving. Against Styx do not cast Lightning spells or summon Ramuh (she counters with AoE Stun Discharge) — equip Coral Sword with Warrior’s Strike or Thunder Slash physical hits instead, heal after Undine Cry, and carry Maiden’s Kisses and Mallets for Toad and Mini. Take the escape tile, surface, and survive the scripted Lorelei’s Tears rematch to unlock Bard (a Light-exclusive support Job; raising Bard to Job Level 14 learns Swift Shanty, which later pairs with Haste for party-wide Hastega).',
         ],
       },
     ],
@@ -586,7 +589,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         'Use Eduardo’s songs for buffs/regen and cure Confuse immediately if Temptation lands.',
       ],
     },
-    inlineEnemies: ['Shiva', 'Styx'],
+    inlineEnemies: ['Shiva'],
     storyModeEssential: true,
   },
   {
@@ -617,7 +620,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Umberwood',
         details: [
-          'Go west for 2,000 gil, then east into the side screen for Mythril Armlet. Return north for Ether (left) and Phoenix Down (northeast), then west past the scene. At the fork go east for Hi-Potion, south for Gaia Gear and west to Remedy before moving on. Cross the east bridge for Mythril Knife, take the north spur for Sacred Candle, cross the west bridge for Cottage, and take the northwest branch on the next screen for an X-Potion; save it for the Chapter 3 Gardenia Slums task. Continue northeast out to Aulë.',
+          'Go west for 2,000 gil, then east into the side screen for Mythril Armlet. Return north for Ether (left) and Phoenix Down (northeast), then west past the scene. At the fork go east for Hi-Potion, south for Gaia Gear, and west to Remedy before moving on. Cross the east bridge for Mythril Knife, take the north spur for Sacred Candle, cross the west bridge for Cottage, and take the northwest branch on the next screen for an X-Potion — keep one X-Potion in your bag for a Chapter 3 side request. Continue northeast out to Aulë.',
         ],
       },
       {
@@ -651,9 +654,9 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         ],
       },
       {
-        area: 'Passage and Gorging Bunny note',
+        area: 'Passage and Black Chocobo',
         details: [
-          'Grab Hi-Potion in the northwest pot, wade south for Tent, cross the bridge for Ice Bow and continue to Cottage before saving. Take the west hidden passage near Dundoth for Kris, beat the Commander & 2 Lancers, unlock the east shortcut back to the castle healing pot, and exit north. Optional Grey Tail note: the Chocobo Forest northeast has a Black Chocobo; flying to the circular spit west of Umberwood spawns rare Gorging Bunny (Grey Tail → 9,999-breaking Valhalla), though Ch. 4 World of Dusk or Coliseum is far safer.',
+          'Grab Hi-Potion in the northwest pot, wade south for Tent, cross the bridge for Ice Bow, and continue to Cottage before saving. Take the west hidden passage near Dundoth for Kris, beat the Commander and 2 Lancers, unlock the east shortcut back to the castle healing pot, and exit north. The Chocobo Forest northeast of here has a Black Chocobo that flies over shallow water; if you spot the rare Gorging Bunny on the circular strip of land west of Umberwood, skip farming it until Chapter 4 when it is much safer.',
         ],
       },
       {
@@ -671,7 +674,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Baugauven rematch',
         details: [
-          'Use Blizzara and Ice Knuckles. Keep a second healer available for Burning Slash and Heat Wave. Deal damage until Final Backdraft ends the fight; no need to spend rare supplies on Graham’s scripted solo stand. The chapter awards Graham’s Sword, Sigurd’s Armor and the Dark Knight job. On a Dark hero, train Dark Knight JLV 3 for Curse and pair it with Cura to learn Dark.',
+          'Use Blizzara and Ice Knuckles. Keep a second healer available for Burning Slash and Heat Wave. Deal damage until Final Backdraft ends the fight; no need to spend rare supplies on Graham’s scripted solo stand. The chapter awards Graham’s Sword, Sigurd’s Armor, and the Dark-exclusive Dark Knight Job. On a Dark hero, train Dark Knight to Job Level 3 for Curse and pair it with Cura to learn the Dark Fusion Ability.',
         ],
       },
     ],
@@ -681,9 +684,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Hecatoncheir',
-      hp: 'HP unverified (Cave of Dread; regenerates until Graham lands Darkness)',
       weakness: 'Dark',
-      threats: 'Immune to Slow, 3× physical hits, Curse Breath, Quake.',
+      threats: 'Regenerates until Graham lands Darkness; immune to Slow, 3× physical hits, Curse Breath, Quake.',
       strategy: [
         'Equip Mythril Bangles (Curse protection), keep Protect up, and attack through Regenerate and Hyper Regenerate until Graham steps in.',
         'Finish Hecatoncheir with Graham’s Darkness command to halt its regeneration loop.',
@@ -728,7 +730,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Anima Grove (optional — Phoenix)',
         details: [
-          'Fly south over shoals and land south of the forest clearing. Loot Phoenix Down (east/north/west), X-Potion (west/north), Phoenix Down (northwest) and Faerie Robe (east) before saving. Note: Great Avian rarely drops Yellow Tail here (easier in Ch. 4). Against Conqueror (weak to Fire), favor Fire/Fira to limit Poison/Confuse Bite counters, have Argy open with War Cry if using melee and refresh Protect after DEF-down Pox. After winning Phoenix, Teleport out and re-enter. The fallen bird no longer blocks the east path to the Fey Staff chest. Deal with status-prone encounters quickly; keep a Thief if you want the rare equipment drops.',
+          'Fly south over shoals and land south of the forest clearing. Loot Phoenix Down (east, north, then west), X-Potion (west then north), Phoenix Down (northwest), and Faerie Robe (east) before saving. A rare Great Avian can appear here, though it is much easier to hunt in Chapter 4. Against Conqueror (weak to Fire), favor Fire and Fira to limit Poison/Confuse Bite counters, have Argy open with War Cry if using melee, and refresh Protect after DEF-down Pox. After winning Phoenix, Teleport out and re-enter: the fallen bird no longer blocks the east path to the Fey Staff chest.',
         ],
       },
       {
@@ -752,7 +754,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'First Memory sweep',
         details: [
-          'After the last Heliogabalus scenes as you start the Paladin chapter, put a Light hero in Memorist in an active slot. Re-enter each screen and tap the three-star sparkle. Backtrack via the chapter rifts when available; if a route has closed, revisit by airship in Chapter 4. None of these Memories is permanently missable.',
+          'How Memorist & Memories work: Memorist has zero Ability Slots of its own, but keeping a Memorist in your active party reveals glowing blue three-star Memories on the ground at key story locations. Using a Memory from your Items menu adds bonus stat points (Small +3, Lovely +5, Valuable +10) to STR, SPD, VIT, INT, or MND for any Memorist — and once you reach Memorist Job Level 20, you can equip Recollect to carry those custom stats into other Jobs (you can also reset spent points for free later).',
+          'After the last Heliogabalus scenes, put a Light hero in Memorist in an active slot, re-enter each screen below, and tap the blue sparkle. Backtrack through the chapter rifts when available; if a route has closed, you can revisit by airship in Chapter 4 — none of the 46 Memories can be permanently missed.',
         ],
       },
       {
@@ -792,7 +795,6 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Conqueror',
-      hp: 'HP unverified',
       weakness: 'Fire',
       threats: 'Bite physical counter (Poison + Confuse), Pox (~600 dmg + DEF Down).',
       strategy: [
@@ -829,7 +831,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Kaklim Desert & Oasis',
         details: [
-          'From the starting camp (remember this unmarked camp north of the Coliseum — it holds a Ch. 4 Moogle Coin!) head southeast into Kaklim Desert. Take the north branch for Cottage, drop down the first and right sandfalls, grab Wind Spear south, drop again and climb the west walkways past Hi-Potion to the Oasis (full shops/inn). Beyond the Oasis grab Golden Needle south, take the nearest sandfall to Poison Rod, drop again for 2,000 gil. Take the northeast side room for Rune Bangle, then go southeast to Ether and down the walkway for Eye Drops before exiting north to Gardenia.',
+          'From the starting camp, head southeast into Kaklim Desert. Take the north branch for Cottage, drop down the first and right sandfalls, grab Wind Spear south, drop again, and climb the west walkways past Hi-Potion to the Oasis (full shops and inn). Beyond the Oasis grab Golden Needle south, take the nearest sandfall to Poison Rod, and drop again for 2,000 gil. Take the northeast side room for Rune Bangle, then go southeast to Ether and down the walkway for Eye Drops before exiting north to Gardenia.',
         ],
       },
       {
@@ -877,7 +879,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Underground Fort & Asmodai',
         details: [
-          'Enter the cave west of Odin’s Castle. Grab Remedy near entry, Sacred Candle west and Scholar’s Hat in the west alcove before descending. Next floor: east/north room for Baleen, chest at split for Elixir, follow past the save point, take the west hidden passage for Burning Knuckles, skip the first east ladder to take the second ladder down for Greataxe, then use the first ladder for Golden Needle, Ether and east room Fey Staff. Cross the obstacle room to save. Against Asmodai (weak to Wind): keep Shell up and heal through Upheaval with Curaja. Keep Matoya free of long dances so she can cast Third Eye whenever Return to Darkness cloaks him. Clearing unlocks Dancer (+5 JP; aim for Dancer JLV 20 Trance later for Phantom Rush).',
+          'Enter the cave west of Odin’s Castle. Grab Remedy near entry, Sacred Candle west, and Scholar’s Hat in the west alcove before descending. Next floor: east/north room for Baleen, chest at split for Elixir, follow past the save point, take the west hidden passage for Burning Knuckles, skip the first east ladder to take the second ladder down for Greataxe, then use the first ladder for Golden Needle, Ether, and east room Fey Staff. Cross the obstacle room to save. Against Asmodai (weak to Wind): keep Shell up and heal through Upheaval with Curaja. Keep Matoya free of long dances so she can cast Third Eye whenever Return to Darkness cloaks him. Clearing unlocks Dancer (+5 JP; aim for Dancer Job Level 20 Trance later for Phantom Rush).',
         ],
       },
     ],
@@ -887,7 +889,6 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Asmodai',
-      hp: 'HP unverified',
       weakness: 'Wind',
       threats: 'Return to Darkness (untargetable cloak until Matoya uses Third Eye), Upheaval (~1,400 AoE).',
       strategy: [
@@ -932,19 +933,19 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Berth Split & Solo Sarah Mt. Burtgang',
         details: [
-          'Rest at Berth Inn for the split (re-enter later with a Memorist and check the bottom-left bed for Memory #17, Small +3), then talk to Dr. Lugae twice at the docks. If Sarah is a fragile caster, temporarily switch her to Monk/Warrior or Flee battles with Thief JLV 3. Inside Mt. Burtgang: grab Cottage near entry, Glass Hauberk on the next level, use the healing pot (revisit with a Memorist for Memory #20 [Lovely +5]), climb past the flashback, enter the door, head west and climb the second steps for X-Potion before descending the first steps to exit. Walk to Castle Burtgang and go inside for the scene, then switch to the trio.',
+          'Rest at Berth Inn for the split (re-enter later with a Memorist and check the bottom-left bed for Memory #17, Small +3), then talk to Dr. Lugae twice at the docks. If Sarah is a fragile caster, temporarily switch her to Monk or Warrior, or Flee battles with Thief Job Level 3. Inside Mt. Burtgang: grab Cottage near entry, Glass Hauberk on the next level, use the healing pot (revisit with a Memorist for Memory #20 [Lovely +5]), climb past the flashback, enter the door, head west, and climb the second steps for X-Potion before descending the first steps to exit. Walk to Castle Burtgang and go inside for the scene, then switch to the trio.',
         ],
       },
       {
         area: '3-Hero Underwater Cave',
         details: [
-          'Assign a backup healer if Sarah was your main healer. On B3F check the right-side chest for X-Potion before using the first two currents. On B1F take the north branch for Diamond Armlet before going south into the next current. Check the upper branch on B2F for Antidote, then use the west current and the northwest branch to Lamia’s Tiara. Return and take the other current into Castle Burtgang. Coralites and Sea Flowers are vulnerable to Lightning; the former carry Maiden’s Kisses. Pull the wall chain for the hidden passage, reach Sarah’s hall and survive until Gawain (Lv. 55) arrives with Wide Slash (+5 JP). Exit south and re-enter the main hall with a Memorist for Memory #21 [Lovely +5] (also collectable in Void Castle Burtgang).',
+          'Assign a backup healer if Sarah was your main healer. On B3F check the right-side chest for X-Potion before using the first two currents. On B1F take the north branch for Diamond Armlet before going south into the next current. Check the upper branch on B2F for Antidote, then use the west current and the northwest branch to Lamia’s Tiara. Return and take the other current into Castle Burtgang. Coralites and Sea Flowers are vulnerable to Lightning; the former carry Maiden’s Kisses. Pull the wall chain for the hidden passage, reach Sarah’s hall, and survive until Gawain (Lv. 55) arrives with Wide Slash (+5 JP). Exit south and re-enter the main hall with a Memorist for Memory #21 [Lovely +5] (if missed here, it can still be collected later in Chapter 4).',
         ],
       },
       {
         area: 'Burtgang town sweep & Haste',
         details: [
-          'Loot the moogle tower’s top crate (White Cape), far-east barrel (2,000 gil), north-center house pots (Phoenix Down by bed, Golden Needle 3rd from left), magic shop back pot (Echo Grass) and right barrel (Ether), small house south of magic shop (Mallet) and SW house pot (Sacred Candle). Buy Haste and tier-three attack spells if you can afford them. Haste + Swift Shanty (Bard JLV 14) can teach Hastega. Unlock the Black Chocobo NW of town.',
+          'Loot the moogle tower’s top crate (White Cape), far-east barrel (2,000 gil), north-center house pots (Phoenix Down by bed, Golden Needle 3rd from left), magic shop back pot (Echo Grass) and right barrel (Ether), small house south of magic shop (Mallet), and SW house pot (Sacred Candle). Buy Haste and tier-three attack spells if you can afford them. Haste + Swift Shanty (Bard Job Level 14) teaches Hastega. Unlock the Black Chocobo NW of town.',
         ],
       },
       {
@@ -956,13 +957,13 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Castle Burtgang Towers & Skull Secrets',
         details: [
-          'From Sarah’s hall climb the east tower (outside steps: Remedy; top: defeat Ghost Knight & flip switch; Teleport out to rest), then climb the west tower (Elixir inside, Ether on outside steps; optional Magic Pots offer extra EXP or AP if they accept the requested items; top: defeat Ghost Rider & flip switch). Pass the save point to loot SW Sacred Candle, NW top pot Eye Drops, SE Gaia’s Hammer and NE X-Potion. Pull both wall chains (left and right) to open the northern passage. In the next hall’s side rooms, tap both skulls on the walls to unlock secret doors to the two chests from the prior hall: Rising Sun (west) and Gold Hairpin (east). (Gold Dragon rarely drops Gold Tail here; easier in Ch. 4.)',
+          'From Sarah’s hall climb the east tower (outside steps: Remedy; top: defeat Ghost Knight and flip switch; Teleport out to rest), then climb the west tower (Elixir inside, Ether on outside steps; optional Magic Pots offer extra EXP or AP if given the requested items; top: defeat Ghost Rider and flip switch). Pass the save point to loot SW Sacred Candle, NW top pot Eye Drops, SE Gaia’s Hammer, and NE X-Potion. Pull both wall chains (left and right) to open the northern passage. In the next hall’s side rooms, tap both skulls on the walls to unlock secret doors to the two chests from the prior hall: Rising Sun (west) and Gold Hairpin (east). A rare Gold Dragon can spawn here, though it is much easier to hunt in Chapter 4.',
         ],
       },
       {
         area: 'Styx Rematch & Paladin Unlock',
         details: [
-          'Save and fight Styx: open with Gawain’s Mighty Guard (Protect + Shell) and Haste your healer, summon Unicorn whenever Temptation Confuses the party, and stick to physical Lightning strikes (no Lightning magic) to avoid Discharge counters. Receive Galantine (keep it for the Void Excalibur upgrade), survive the scripted exit fight and unlock Paladin (+5 JP; key milestones: JLV 7 Mighty Guard → Warrior 15 + Paladin 7 Mighty Wall, and JLV 14 Doublehand).',
+          'Save and fight Styx: open with Gawain’s Mighty Guard (Protect + Shell) and Haste your healer, summon Unicorn whenever Temptation Confuses the party, and stick to physical Lightning strikes (no Lightning magic) to avoid Discharge counters. Receive Galantine — do not sell it, because you can upgrade it into a stronger sword in Chapter 4 — survive the scripted exit fight, and unlock Paladin (+5 JP; key milestones: Job Level 7 Mighty Guard for Mighty Wall with Warrior Job Level 15 War Cry, and Job Level 14 Doublehand).',
         ],
       },
     ],
@@ -972,7 +973,6 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Styx',
-      hp: 'HP unverified',
       weakness: 'Lightning (physical weapons only)',
       threats: 'Temptation (AoE Confuse), Undine Cry (Sap), Discharge counter vs. Lightning magic.',
       strategy: [
@@ -1026,7 +1026,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Akame Valley & Tower of Trials Visit 1',
         details: [
-          'Follow north split (Wizard’s Rod), east dead end (Shuriken), first stairs + near stairs (Heavy Lance), past save point east (Diamond Bangle), past Jinnai SE steps (Cottage), next screen Ether and west lower path (Shuriken) before exiting south to Tower of Trials. (Silver Dragon rarely drops Silver Tail here; defer to Ch. 4.) Beat 4 Lesser Ninjas, clear Jinnai’s solo flashback (use Healing Pill vs. the Knight) to recruit Jinnai (+5 JP), then unlock the Black Chocobo NW of the Tower before heading SW to Underwater Tunnel.',
+          'Follow the north split (Wizard’s Rod), east dead end (Shuriken), first stairs + near stairs (Heavy Lance), past the save point east (Diamond Bangle), past Jinnai SE steps (Cottage), next screen Ether, and west lower path (Shuriken) before exiting south to Tower of Trials. A rare Silver Dragon can spawn here, though it is much easier to hunt in Chapter 4. Beat 4 Lesser Ninjas, clear Jinnai’s solo flashback (use Healing Pill against the Knight) to recruit Jinnai (+5 JP), then unlock the Black Chocobo NW of the Tower before heading SW to Underwater Tunnel.',
         ],
       },
       {
@@ -1060,7 +1060,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Tobikage ×4 & Elder / Mind Parasite',
         details: [
-          'Outside, hit all four Tobikages together to expose the real one between Displacements. Each clone can counter; hold Curaja or Cure Waltz ready before using the area attack and use a strong single-target move on the survivor. Next floor: east path → climb first chain rope & hit switch → backtrack west path → climb rope for Platinum Armor → return east and climb second rope to the final save point. Equip Ogrekiller and Asura (Human Killer), keep Shell up, heal immediately after the Elder’s Great Gale and Mind Parasite’s Soul Purge, and cure Forsaken Confuse / Mind Blast Paralyze. After the fight unlock Ninja. Its innate Dual Wield is available now; JLV 20 lets other jobs equip it. For Midareyuki, train Ninja JLV 18 and Ranger JLV 20 on the same Dark hero and use Assassinate and Spreadshot.',
+          'Outside, hit all four Tobikages together to expose the real one between Displacements. Each clone can counter; hold Curaja or Cure Waltz ready before using the area attack and use a strong single-target move on the survivor. Next floor: take the east path, climb the first chain rope, and hit the switch; backtrack to the west path and climb the rope for Platinum Armor; then return east and climb the second rope to the final save point. Equip Ogrekiller and Asura (Human Killer), keep Shell up, heal immediately after the Elder’s Great Gale and Mind Parasite’s Soul Purge, and cure Forsaken Confuse and Mind Blast Paralyze. After the fight unlock Ninja: its built-in Dual Wield works right away, and Job Level 20 lets other jobs equip Dual Wield. For Midareyuki, train Ninja to Job Level 18 and Ranger to Job Level 20 on the same Dark hero and use Assassinate or Spreadshot.',
         ],
       },
     ],
@@ -1070,9 +1070,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Mind Parasite',
-      hp: 'HP unverified · 2 phases',
       weakness: 'None (vulnerable to Human-Killer weapons)',
-      threats: 'Phase 1 Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ AoE).',
+      threats: '2-phase fight — Phase 1 Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ AoE).',
       strategy: [
         'Equip Human-Killer weapons like Ogrekiller and Asura to tear through both phases.',
         'Maintain Shell and Cura/Cure Waltz to stabilize immediately after Great Gale and Soul Purge.',
@@ -1144,7 +1143,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'After recruitment: start the endgame Fusions',
         details: [
-          'On a Light hero with Monk JLV 20, pair Earthshatterer with Holy on Seer or on a Light White Mage with Lv. 8 magic for Final Heaven. On Dark heroes, pair Meteor with Ebony Slash (Dark Knight JLV 20) for Dark Star, or cast Flare for neutral damage. Take the escape tile by Alexander’s save point to finish the detour.',
+          'On a Light hero with Monk Job Level 20, pair Earthshatterer with Holy on Seer or on a Light White Mage with Lv. 8 magic for Final Heaven. On Dark heroes, pair Meteor with Ebony Slash (Dark Knight Job Level 20) for Dark Star, or cast Flare for neutral damage. Take the escape tile by Alexander’s save point to finish the detour.',
         ],
       },
     ],
@@ -1156,7 +1155,6 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Alexander',
-      hp: 'HP unverified',
       weakness: 'Dark',
       threats: 'Acts 2×/turn, Dispelga, Protect/Shell counters, Divine Wrath (~2,200 AoE).',
       strategy: [
@@ -1193,8 +1191,8 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Deist Forest (Dark Matter 1/8) & Moogle Cave',
         details: [
-          'Fly west from Mysidia to Braska/Deist Forest: loot Remedy (left), Elixir (center), 12,800 gil (south) and Large Fang (west), enter the rift (Teleport disabled inside rifts!), beat Imperial Elites & Weresoldier Zs for Dark Matter #1, and return to Dr. Lugae for full World Map airship control! Immediately fly to Moogle Cave (NW of Castle Avalon — selectable on World Map): buy the best gil-purchasable gear, Dry Ethers & Remedies, and meet the Moogle JP Exchanger (one coin grants 3 JP to all eight heroes), the Fang Gnome and the Tail Collector. Reserve 100,000 gil for Fabrica, or get the chest in Mathel before shopping.',
-          'Fang trade: Turn in Small Fangs, Fangs, Large Fangs and Giant Fangs for 10, 20, 30 and 40 points. Buy Expertise Band for AP or Treasure Band for rare drops; the former costs 300 points and the latter 200.',
+          'Fly west from Mysidia to Braska and Deist Forest: loot Remedy (left), Elixir (center), 12,800 gil (south), and Large Fang (west), enter the rift (Teleport is disabled inside rifts), beat Imperial Elites and Weresoldier Zs for Dark Matter #1, and return to Dr. Lugae for full World Map airship control. Fly to Moogle Cave (northwest of Castle Avalon — selectable on the World Map) to buy the best shop gear, Dry Ethers, and Remedies. Reserve 100,000 gil for Fabrica, or grab the 100,000-gil chest in Mathel before shopping.',
+          'How Moogle Coins & Moogle Cave trades work: Moogle Coins are rare collectible coins hidden across the world — giving 1 Moogle Coin to the Moogle here permanently grants +3 Job Points (JP) to all eight heroes at once (10 coins are hidden before the ending for +30 JP per hero). The same cave also holds the Fang Gnome (trade Small/Regular/Large/Giant Fangs for 10/20/30/40 points toward Expertise Band for AP [300 pts] or Treasure Band for rare drops [200 pts]) and the Tail Collector (trade the 8 rare Colored Tails for exclusive weapons).',
         ],
       },
       {
@@ -1207,7 +1205,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         area: 'World of Dusk overworld treasures and three hidden shrines',
         details: [
           'Sweep these high-value spots right away:',
-          'Deist (west chest): Holy Lance. Crystal Temple: Tetra Bangle. Mathel (back chest): 100,000 gil. Harmonia (NW chest): Bunny Ears (the locked northeast house opens in postgame for the Developers’ Room). Lufenia (back): free character-rename Moogle.',
+          'Deist (west chest): Holy Lance. Crystal Temple: Tetra Bangle. Mathel (back chest): 100,000 gil. Harmonia (NW chest): Bunny Ears (the locked northeast house opens after you clear the main story). Lufenia (back): free character-rename Moogle.',
           'Hidden Shrine #1 (NE of Harmonia): land on the tiny NE sliver of land on Harmonia’s island and walk until entering the shrine; beat Talos for Reflect Bangle.',
           'Hidden Shrine #2 (West of Castle Avalon): land on grass by the mountain-ringed desert directly west of Castle Avalon and walk the desert; beat Earth Eater (clear its Absorb Magic with a cheap spell before casting heals) for Moogle Charm (turns off random encounters; useful for the Memory and coin sweep).',
           'Hidden Shrine #3 (East of Burtgang Checkpoint): land by the scattered trees east of Burtgang Checkpoint and step into the clearing 2 tiles south of the lone tree; beat Elder Dragon (watch Pandemonium) for Regen Bangle.',
@@ -1257,7 +1255,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Avalon party prep',
         details: [
-          'Give one hero Hastega (Swift Shanty at Bard JLV 14 + Haste), one Mighty Wall (Warrior JLV 15 War Cry + Paladin JLV 7 Mighty Guard), and a high-HP Light hero White Wind (Monk JLV 13 Chakra + Dragoon JLV 6 Healing Breath). Bring a second healer for Shellshock; keep Dark and Holy weapons in your bag for the center fight. Take your best Fusions, such as Final Heaven from Stop 11, or Phantom Rush (Monk JLV 17 Dropkick + Dancer JLV 20 Trance).',
+          'Give one hero Hastega (Swift Shanty at Bard Job Level 14 + Haste), one Mighty Wall (Warrior Job Level 15 War Cry + Paladin Job Level 7 Mighty Guard), and a high-HP Light hero White Wind (Monk Job Level 13 Chakra + Dragoon Job Level 6 Healing Breath). Bring a second healer for Shellshock; keep Dark and Holy weapons in your bag for the center fight. Take your best Fusions, such as Final Heaven from Stop 11, or Phantom Rush (Monk Job Level 17 Dropkick + Dancer Job Level 20 Trance).',
         ],
       },
       {
@@ -1323,7 +1321,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     cutoffWarning:
       'PERMANENT MISSABLE CUTOFF — WORLD OF ANGUISH: Entering the Void Castle Burtgang throne portal leads to World of Anguish. Once you defeat Anguish and step onto the post-boss escape tile, World of Anguish PERMANENTLY SEALS! Loot Genji Helm, Genji Armor, Moogle Coin, AND the Masamune chest right behind Anguish BEFORE stepping on the exit tile!',
     versionDelta: {
-      mobileGlobal: 'Excalibur King-ghost vanish bug from iOS v1.0.x was patched in Oct 2012, though speaking to the King twice immediately with Galantine unequipped remains best practice.',
+      mobileGlobal: 'The Excalibur King-ghost vanish bug from the original 2012 iOS launch version was patched in Oct 2012, though speaking to the King twice immediately with Galantine unequipped remains best practice.',
       jpFeaturePhone: 'All 4 Void Realms and the 3 Void Moogle Coins follow the same seal rule in World of Anguish.',
     },
     summary:
@@ -1365,7 +1363,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
           'Follow the corridor to the overworld and walk north across the bridges into Alfheim. Use Rest Here? at its campfire save point, then leave and re-enter the screen with a Memorist for Memory #41 (Small +3). Exit north to World of Suffering.',
           'Second clearing: before taking the bone road, loop to the northwest corner for Tetra Bangle. At the island junction take the upper bridge for Dry Ether and the left fork beyond the island for Fuuga Shuriken.',
           'Third clearing: take the northeast spur for Glass Mask, backtrack to the other branch and use its first bone road to Mirage Vest. Take the last spur before the exit for Cottage and save. Use Shell/Baraero against Enaero and carry protection against Blaster’s Instant Death. Use magic or accurate ranged Fusions rather than normal attacks. Open Earthbreaker after the fight.',
-          'Optional: return to Alfheim, put a mastered Bard (JLV 20) at the head of the party and speak to the elf by the unlit campfire for Heroic Hymn. Outside the north exit, walk west then south to the Forest of the Spirits to fight Soul Eater for Miracle Shoes; Final Heaven can make it split. Return via Alfheim’s teleporter.',
+          'Optional: return to Alfheim, put a mastered Bard (Job Level 20) at the head of the party, and speak to the elf by the unlit campfire for Heroic Hymn. Outside the north exit, walk west then south to the Forest of the Spirits to fight Soul Eater for Miracle Shoes; Final Heaven can make it split. Return via Alfheim’s teleporter.',
         ],
       },
       {
@@ -1416,7 +1414,6 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     boss: {
       name: 'Void Guardians',
-      hp: 'HP unverified · 4 bosses',
       weakness: 'None',
       threats: 'Despair Quake/Caustic Spittle; Suffering Enaero (3,000+ Aero) & Blaster Instant Death; Anguish Claw counters & Dark Breath; Misery Bite/Roar/Pox.',
       strategy: [
@@ -1474,7 +1471,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Post-Bahamut Fusions',
         details: [
-          'For Mega Raise, train a Light hero to Seer JLV 20 for Araise and pair it with Bahamut (for example, a Summoner with Araise equipped). For Gigaflare, use Flare + Bahamut on a Dark hero: train Magus to JLV 18 for equippable Black Magic Lv. 8 or Summoner to JLV 20 for equippable Summon Lv. 7. Gigaflare targets all foes despite the single-target tooltip and can break 9,999. Return to the Dark Gate and use the center portal.',
+          'For Mega Raise, train a Light hero to Seer Job Level 20 for Araise and pair it with Bahamut (for example, a Summoner with Araise equipped). For Gigaflare, use Flare + Bahamut on a Dark hero: train Magus to Job Level 18 for equippable Black Magic Lv. 8 or Summoner to Job Level 20 for equippable Summon Lv. 7. Gigaflare targets all foes despite the single-target tooltip and can break 9,999. Return to the Dark Gate and use the center portal.',
         ],
       },
     ],
@@ -1555,7 +1552,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         area: 'Edge and Throne approach',
         details: [
           'Jump into the void south of Dark Avatar, use the eastern trail and pass through the portal. There is a save point and escape portal before the throne. Finish equipment and Eidolon detours now: after beating the throne boss you cannot return to World of Dusk until after the finale.',
-          'Bring two healers, Shell, Haste, a source of party-wide healing and revival, and Dry Ethers or Elixirs. Full Cure (Curaga + Dragoon JLV 20 Dragon Soul), White Wind or Argy are good emergency recovery. The Hermes’ Sandals you just picked up help keep a key character fast.',
+          'Bring two healers, Shell, Haste, a source of party-wide healing and revival, and Dry Ethers or Elixirs. Full Cure (Curaga + Dragoon Job Level 20 Dragon Soul), White Wind, or Argy are good emergency recovery. The Hermes’ Sandals you just picked up help keep a key character fast.',
         ],
       },
       {
@@ -1627,9 +1624,10 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Gladiators’ Hall approach and service loop',
         details: [
-          'Return to the Dark Gate and take the southwest teleporter next to the Despair portal to Void Castle Lux. In the castle’s main hall take the northwest room, speak to the rearmost of the three moogles and agree to warp.',
-          'The central moogle explains the arena; heal at the pot and save. The south pad returns to Castle Lux. The southeast supplies vendor has Elixirs and Fuuga Shurikens for 50,000 gil each, plus Dry Ethers, X-Potions, Cottages, status cures and cheaper shurikens. Mog beside the vendor trades a Moogle Coin for 3 JP for all eight heroes.',
-          'Visit the southwest dwarf with Adamantite. Armlet and Bangle cost 1 each; Shield, Helm, Hat and Tiara cost 2 each; Armor, Vest and Robe cost 3 each (19 pieces total for all nine). Start with protection for the tank and the most fragile healer.',
+          'How Gladiators’ Hall works: this postgame arena houses three repeatable superboss doors that permanently grow stronger from Lv. 1 to Lv. 6 as you defeat them. Winning drops Adamantite for ultimate armor, infinite Moogle Coins (letting you reach 204 JP to master every Job and unlock 6-slot Jobless on 2012 mobile), and one Vault treasure per Ω Weapon victory.',
+          'Return to the Dark Gate and take the southwest teleporter next to the Despair portal to Void Castle Lux. In the castle’s main hall take the northwest room, speak to the rearmost of the three moogles, and agree to warp.',
+          'The central moogle explains the arena; heal at the pot and save. The south pad returns to Castle Lux. The southeast supplies vendor has Elixirs and Fuuga Shurikens for 50,000 gil each, plus Dry Ethers, X-Potions, Cottages, status cures, and cheaper shurikens. Mog beside the vendor trades 1 Moogle Coin for +3 JP for all eight heroes.',
+          'Visit the southwest dwarf with Adamantite. Armlet and Bangle cost 1 each; Shield, Helm, Hat, and Tiara cost 2 each; Armor, Vest, and Robe cost 3 each (19 pieces total for all nine). Start with protection for the tank and the most fragile healer.',
         ],
       },
       {

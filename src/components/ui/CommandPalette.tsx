@@ -244,7 +244,7 @@ export function CommandPalette({
           <span>
             {loadingExt
               ? 'Loading 18 Jobs, 49 F-Abilities, 14 Eidolons & Bosses…'
-              : `${allDocs.length} indexed entries`}
+              : `${allDocs.length} searchable entries`}
           </span>
           <span className="font-mono">↑↓ navigate · Enter open</span>
         </div>

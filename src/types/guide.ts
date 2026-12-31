@@ -58,7 +58,7 @@ export interface StopPickup {
 export interface BossGuide {
   name: string;
   spoilerAlias?: string;
-  hp: string;
+  hp?: string;
   weakness: string;
   threats: string;
   strategy: string[];
@@ -152,7 +152,7 @@ export interface BossBestiaryEntry {
   spoilerAlias?: string;
   category: 'Story Boss' | 'Eidolon Boss' | 'Endgame Boss' | 'Postgame Superboss';
   location: string;
-  hp: string;
+  hp?: string;
   weakness: string;
   keyAttacks: string;
   tactics: string;

@@ -58,7 +58,7 @@ export function CodexView({
           Story, Eidolon, Four Divine Generals &amp; 3 Gladiators’ Hall Lv. 1–6 Superbosses
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          Boss Strategy Dossiers ({filteredBosses.length}) &amp; Postgame Arena
+          Boss Strategy Guides ({filteredBosses.length}) &amp; Postgame Arena
         </h1>
 
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -84,7 +84,7 @@ export function CodexView({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter bosses by name, chapter, weakness, or counter mechanic…"
-          aria-label="Filter boss dossiers"
+          aria-label="Filter boss guides"
           className="ffd-input mt-3 w-full rounded-xl px-3.5 py-2 text-xs"
         />
       </div>
@@ -103,9 +103,11 @@ export function CodexView({
                 <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
                   <SpoilerText text={safeName} spoilerSafe={spoilerSafe} />
                 </h2>
-                <span className="ffd-badge-danger rounded px-2 py-0.5 font-mono text-[10px] font-bold">
-                  <SpoilerText text={b.hp} spoilerSafe={spoilerSafe} />
-                </span>
+                {b.hp && (
+                  <span className="ffd-badge-danger rounded px-2 py-0.5 font-mono text-[10px] font-bold">
+                    <SpoilerText text={b.hp} spoilerSafe={spoilerSafe} />
+                  </span>
+                )}
               </div>
               <p className="mt-1 font-mono text-[10.5px] text-[var(--accent-light)]">
                 {b.category} · <SpoilerText text={b.location} spoilerSafe={spoilerSafe} /> · Weak: {b.weakness}

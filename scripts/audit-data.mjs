@@ -98,21 +98,23 @@ if (duplicateMemories.length > 0) {
 const magicBomb2 = FUSION_ABILITIES.find((fa) => fa.id === 'fa-03' && fa.name === 'Magic Bomb 2');
 if (
   !magicBomb2 ||
-  !/Red Mage JLV 11\b/.test(magicBomb2.minJobPath) ||
-  !/White Mage JLV 7 \+ Black Mage JLV 7/.test(magicBomb2.minJobPath)
+  !/Red Mage Job Level 11\b/.test(magicBomb2.minJobPath) ||
+  !/White Mage Job Level 7 \+ Black Mage Job Level 7/.test(magicBomb2.minJobPath)
 ) {
-  fail('Magic Bomb 2 minJobPath must specify Red Mage JLV 11 (or White Mage JLV 7 + Black Mage JLV 7)');
+  fail(
+    'Magic Bomb 2 minJobPath must specify Red Mage Job Level 11 (or White Mage Job Level 7 + Black Mage Job Level 7)',
+  );
 }
 
 const placeholderHpRe =
-  /^(?:Mid-game Boss|Ch\.\s*[234]\s*(?:Endgame\s*)?Eidolon Boss|Ch\.\s*3 Rematch|4 Mandatory Void Seal Bosses|4 Realm Bosses|2-Phase (?:Climax )?Boss)/i;
+  /^(?:Mid-game Boss|Ch\.\s*[234]\s*(?:Endgame\s*)?Eidolon Boss|Ch\.\s*3 Rematch|4 Mandatory Void Seal Bosses|4 Realm Bosses|2-Phase (?:Climax )?Boss|HP unverified)/i;
 for (const stop of WALKTHROUGH_STOPS) {
-  if (stop.boss && placeholderHpRe.test(stop.boss.hp)) {
+  if (stop.boss?.hp && placeholderHpRe.test(stop.boss.hp)) {
     fail(`Placeholder boss HP label in walkthroughData.ts stop ${stop.id}: "${stop.boss.hp}"`);
   }
 }
 for (const boss of BESTIARY_ENTRIES) {
-  if (placeholderHpRe.test(boss.hp)) {
+  if (boss.hp && placeholderHpRe.test(boss.hp)) {
     fail(`Placeholder boss HP label in encyclopediaData.ts boss ${boss.id}: "${boss.hp}"`);
   }
 }

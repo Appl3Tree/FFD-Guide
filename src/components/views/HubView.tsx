@@ -56,7 +56,7 @@ export function HubView({
             <p className="text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
               Definitive 100% companion for the <strong>Warriors of Light</strong> &amp;{' '}
               <strong>Warriors of Darkness</strong>: all <strong>18 Jobs</strong> (8 Shared + 5 Light
-              incl. Dragoon + 5 Dark incl. Ranger), all <strong>49 verified Fusion Abilities</strong>,{' '}
+              incl. Dragoon + 5 Dark incl. Ranger), all <strong>49 Fusion Abilities</strong>,{' '}
               <strong>14 Eidolons</strong>, <strong>46 Memorist Memories</strong>,{' '}
               <strong>8 Colored Tails</strong>, the <strong>World of Anguish</strong> permanent cutoff,
               and <strong>Gladiators’ Hall</strong> (Adamantoise, Gigantuar &amp; Ω Weapon Lv. 1–6).
@@ -221,14 +221,14 @@ export function HubView({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-aether)]">
-              Act-by-Act Completion Telemetry
+              Act-by-Act Progress
             </p>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
               Prologue, Chapters 1–4 &amp; Gladiators’ Hall Postgame
             </h2>
           </div>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            Click any Act to jump straight into its chapters &amp; boss dossiers
+            Click any Act to jump straight into its chapters &amp; boss guides
           </span>
         </div>
 

@@ -19,7 +19,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,790 AP',
-    keyAbilities: 'Innate Battle Arts (Strike) & Counter; JLV 13 STR +20%; JLV 15 War Cry (Mighty Wall); JLV 17 Assault (Valiant Blow).',
+    keyAbilities: 'Innate Battle Arts (Strike) & Counter; Job Level 13 STR +20%; Job Level 15 War Cry (Mighty Wall); Job Level 17 Assault (Valiant Blow).',
     endgameRole: 'Early physical backbone and mandatory F-Ability bridge for Mighty Wall, Valiant Blow, Boost Jump, and Taunt.',
   },
   {
@@ -29,7 +29,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,790 AP',
-    keyAbilities: 'Innate Martial Arts (Kick) & Focus; JLV 8 VIT +20%; JLV 13 Chakra (White Wind); JLV 17 Dropkick (Phantom Rush); JLV 20 Earthshatterer (Final Heaven).',
+    keyAbilities: 'Innate Martial Arts (Kick) & Focus; Job Level 8 VIT +20%; Job Level 13 Chakra (White Wind); Job Level 17 Dropkick (Phantom Rush); Job Level 20 Earthshatterer (Final Heaven).',
     endgameRole: 'Mandatory mastery for BOTH factions — unlocks Final Heaven (Light), Phantom Rush (Dark), White Wind, and high HP/VIT scaling.',
   },
   {
@@ -39,7 +39,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,480 AP',
-    keyAbilities: 'Innate Steal, Item Finder & Vigilance; JLV 14 SPD +10%; JLV 16 Mug.',
+    keyAbilities: 'Innate Steal, Item Finder & Vigilance; Job Level 14 SPD +10%; Job Level 16 Mug.',
     endgameRole: 'Utility & rare-drop farming specialist (Item Finder) plus SPD +10% passive for outspeeding Lv. 6 superbosses.',
   },
   {
@@ -49,8 +49,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '5,540 AP',
-    keyAbilities: 'Innate Red Magic Lv. 4; JLV 3 HP +20%; JLV 16 Magic Blade; JLV 20 Chain Magic (Dualcast).',
-    endgameRole: 'Top-priority caster mastery — JLV 3 HP +20% saves mages early, and JLV 20 Chain Magic (Dualcast) powers Doublecast Meteor/Curaga.',
+    keyAbilities: 'Innate Red Magic Lv. 4; Job Level 3 HP +20%; Job Level 16 Magic Blade; Job Level 20 Chain Magic (Dualcast).',
+    endgameRole: 'Top-priority caster mastery — Job Level 3 HP +20% saves mages early, and Job Level 20 Chain Magic (Dualcast) powers Doublecast Meteor/Curaga.',
   },
   {
     id: 'job-white-mage',
@@ -59,7 +59,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,350 AP',
-    keyAbilities: 'Innate White Magic Lv. 7; JLV 5 MND +20%; JLV 18 Curaga; JLV 20 Mental Discipline.',
+    keyAbilities: 'Innate White Magic Lv. 7; Job Level 5 MND +20%; Job Level 18 Curaga; Job Level 20 Mental Discipline.',
     endgameRole: 'Core healer for Dark Party (who lack Seer) and prerequisite for Hastega, Esunaga, Full Cure, and MND +20%.',
   },
   {
@@ -69,8 +69,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,350 AP',
-    keyAbilities: 'Innate Black Magic Lv. 7; JLV 5 INT +20%; JLV 15 -aga spells; JLV 20 Magic Font (1.5× spell power).',
-    endgameRole: 'Essential JLV 20 Magic Font (1.5× magic damage) passive for endgame Meteor, Ultima, and Gigaflare nukers.',
+    keyAbilities: 'Innate Black Magic Lv. 7; Job Level 5 INT +20%; Job Level 15 -aga spells; Job Level 20 Magic Font (1.5× spell power).',
+    endgameRole: 'Essential Job Level 20 Magic Font (1.5× magic damage) passive for endgame Meteor, Ultima, and Gigaflare nukers.',
   },
   {
     id: 'job-summoner',
@@ -79,7 +79,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Shared',
     unlockChapter: 'Ch. 1 (Light) / Ch. 2 The Ranger (Dark)',
     apToMaster: '4,930 AP',
-    keyAbilities: 'Innate Summon Lv. 7; JLV 5 MP +20%; JLV 18 Call (Moogle Dance); equips Argy & Bahamut.',
+    keyAbilities: 'Innate Summon Lv. 7; Job Level 5 MP +20%; Job Level 18 Call (Moogle Dance); equips Argy & Bahamut.',
     endgameRole: 'Endgame support/nuke pillar via Argy (party heal + buff recovery after dispels) and Bahamut pairings (Mega Raise, Gigaflare).',
   },
 
@@ -91,8 +91,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Light-Exclusive',
     unlockChapter: 'Ch. 2 (The Dragoon)',
     apToMaster: '5,450 AP',
-    keyAbilities: 'Innate Dragon Arts (Fire Breath) & Jump; JLV 6 Healing Breath (White Wind); JLV 13 Lancet (White Draw); JLV 20 Dragon Soul (Full Cure).',
-    endgameRole: 'Light-exclusive (NOT shared!). Essential for White Wind and Full Cure (JLV 20), plus wielding Longinus (reduces cast/wait time).',
+    keyAbilities: 'Innate Dragon Arts (Fire Breath) & Jump; Job Level 6 Healing Breath (White Wind); Job Level 13 Lancet (White Draw); Job Level 20 Dragon Soul (Full Cure).',
+    endgameRole: 'Light-exclusive (NOT shared!). Essential for White Wind and Full Cure (Job Level 20), plus wielding Longinus (reduces cast/wait time).',
   },
   {
     id: 'job-bard',
@@ -101,8 +101,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Light-Exclusive',
     unlockChapter: 'Ch. 2 (The Bard)',
     apToMaster: '5,335 AP',
-    keyAbilities: 'Innate Bardsong (Lovely Lullaby); JLV 5 Brave Ballad (Aura); JLV 14 Swift Shanty (Hastega); JLV 17 Angelic Aria (Esunaga); JLV 20 Dire Dirge (Shock).',
-    endgameRole: 'Light’s premier buffer — mandatory JLV 14 for Hastega and JLV 17 for Esunaga, plus Heroic Hymn from Void Alfheim.',
+    keyAbilities: 'Innate Bardsong (Lovely Lullaby); Job Level 5 Brave Ballad (Aura); Job Level 14 Swift Shanty (Hastega); Job Level 17 Angelic Aria (Esunaga); Job Level 20 Dire Dirge (Shock).',
+    endgameRole: 'Light’s premier buffer — mandatory Job Level 14 for Hastega and Job Level 17 for Esunaga, plus Heroic Hymn from Void Alfheim.',
   },
   {
     id: 'job-memorist',
@@ -111,8 +111,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Light-Exclusive',
     unlockChapter: 'Ch. 3 (The Memorist)',
     apToMaster: '5,550 AP',
-    keyAbilities: '0 ability slots; no +1%/JLV bonus. Reveals all 46 Memories (+235 pts); JLV 10 Memorandom; JLV 20 Recollect (3-slot passive).',
-    endgameRole: 'Breaks Light’s stat ceiling: master to JLV 20 and slot Recollect onto 6-slot Jobless (or Seer/Paladin) for massive custom STR/SPD/INT/MND.',
+    keyAbilities: '0 ability slots; no +1% per Job Level bonus. Reveals all 46 Memories (+235 pts); Job Level 10 Memorandom; Job Level 20 Recollect (3-slot passive).',
+    endgameRole: 'Breaks Light’s stat ceiling: master to Job Level 20 and slot Recollect onto 6-slot Jobless (or Seer/Paladin) for massive custom STR/SPD/INT/MND.',
   },
   {
     id: 'job-paladin',
@@ -121,8 +121,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Light-Exclusive',
     unlockChapter: 'Ch. 3 (The Paladin)',
     apToMaster: '5,535 AP',
-    keyAbilities: 'Innate Holy Blade (Charge) & Cover; JLV 7 Mighty Guard (Mighty Wall); JLV 14 Doublehand (2 slots, 1.5× physical dmg); JLV 17 Wide Slash (Shock).',
-    endgameRole: 'Premier Light tank and damage multiplier — Mighty Wall (JLV 7) and Doublehand (JLV 14) are cornerstones for Lv. 6 superbosses.',
+    keyAbilities: 'Innate Holy Blade (Charge) & Cover; Job Level 7 Mighty Guard (Mighty Wall); Job Level 14 Doublehand (2 slots, 1.5× physical dmg); Job Level 17 Wide Slash (Shock).',
+    endgameRole: 'Premier Light tank and damage multiplier — Mighty Wall (Job Level 7) and Doublehand (Job Level 14) are cornerstones for Lv. 6 superbosses.',
   },
   {
     id: 'job-seer',
@@ -131,8 +131,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Light-Exclusive',
     unlockChapter: 'Ch. 4 (Twilight — Mysidia)',
     apToMaster: '5,780 AP',
-    keyAbilities: 'Innate White Magic Lv. 8 & Benediction; JLV 1 Dispel (Dispelga); Holy (Final Heaven); JLV 20 Araise (Mega Raise).',
-    endgameRole: 'Definitive endgame healer — unlocks Final Heaven (via Holy), Dispelga, and Mega Raise (JLV 20 Araise + Bahamut).',
+    keyAbilities: 'Innate White Magic Lv. 8 & Benediction; Job Level 1 Dispel (Dispelga); Holy (Final Heaven); Job Level 20 Araise (Mega Raise).',
+    endgameRole: 'Definitive endgame healer — unlocks Final Heaven (via Holy), Dispelga, and Mega Raise (Job Level 20 Araise + Bahamut).',
   },
 
   // Dark-Exclusive (5)
@@ -143,8 +143,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Dark-Exclusive',
     unlockChapter: 'Ch. 2 (The Ranger)',
     apToMaster: '5,450 AP',
-    keyAbilities: 'Innate Aim (Precise Shot) & Recover; JLV 18 Alchemy (W-Item); JLV 20 Spreadshot (4 hits — 8 hits w/ Dual Wield; unlocks Midareyuki).',
-    endgameRole: 'Dark-exclusive (NOT shared!). JLV 18 Alchemy and JLV 20 Spreadshot (Midareyuki prerequisite) make Ranger an endgame Dark staple.',
+    keyAbilities: 'Innate Aim (Precise Shot) & Recover; Job Level 18 Alchemy (W-Item); Job Level 20 Spreadshot (4 hits — 8 hits w/ Dual Wield; unlocks Midareyuki).',
+    endgameRole: 'Dark-exclusive (NOT shared!). Job Level 18 Alchemy and Job Level 20 Spreadshot (Midareyuki prerequisite) make Ranger an endgame Dark staple.',
   },
   {
     id: 'job-dark-knight',
@@ -153,7 +153,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Dark-Exclusive',
     unlockChapter: 'Ch. 2 (The Dark Knight)',
     apToMaster: '5,535 AP',
-    keyAbilities: 'Innate Dark Blade (Darkness) & Draw Attacks; JLV 7 Backliner; JLV 14 Last Resort; JLV 20 Ebony Slash (Dark Star).',
+    keyAbilities: 'Innate Dark Blade (Darkness) & Draw Attacks; Job Level 7 Backliner; Job Level 14 Last Resort; Job Level 20 Ebony Slash (Dark Star).',
     endgameRole: 'Best postgame physical tank: Draw Attacks + Heroic Shield/Ribbon reliably soaks Ω Weapon’s Light Pillar & Terra Break and Adamantoise’s Bites.',
   },
   {
@@ -163,8 +163,8 @@ export const JOBS: JobEntry[] = [
     faction: 'Dark-Exclusive',
     unlockChapter: 'Ch. 3 (The Dancer)',
     apToMaster: '5,335 AP',
-    keyAbilities: 'Innate Dance (Cure Waltz); JLV 5 Frailty Polka (Moogle Dance); JLV 16 Wonder Step (Malediction); JLV 20 Trance (Phantom Rush).',
-    endgameRole: 'High-value midgame healer (Cure Waltz) and mandatory JLV 20 mastery to unlock Phantom Rush for Dark melee attackers.',
+    keyAbilities: 'Innate Dance (Cure Waltz); Job Level 5 Frailty Polka (Moogle Dance); Job Level 16 Wonder Step (Malediction); Job Level 20 Trance (Phantom Rush).',
+    endgameRole: 'High-value midgame healer (Cure Waltz) and mandatory Job Level 20 mastery to unlock Phantom Rush for Dark melee attackers.',
   },
   {
     id: 'job-ninja',
@@ -173,7 +173,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Dark-Exclusive',
     unlockChapter: 'Ch. 3 (The Ninja)',
     apToMaster: '5,550 AP',
-    keyAbilities: 'Innate Ninjutsu & Dual Wield (0.75× per hand = 1.5× total); JLV 11 Throw (Fuuga Shurikens); JLV 18 Assassinate (Midareyuki); JLV 20 equippable Dual Wield.',
+    keyAbilities: 'Innate Ninjutsu & Dual Wield (0.75× per hand = 1.5× total); Job Level 11 Throw (Fuuga Shurikens); Job Level 18 Assassinate (Midareyuki); Job Level 20 equippable Dual Wield.',
     endgameRole: 'Top Dark DPS engine — Dual Wield doubles Midareyuki (3→6 hits) and Spreadshot (4→8 hits), with elite natural Speed.',
   },
   {
@@ -183,7 +183,7 @@ export const JOBS: JobEntry[] = [
     faction: 'Dark-Exclusive',
     unlockChapter: 'Ch. 4 (Twilight — Lufenia)',
     apToMaster: '5,780 AP',
-    keyAbilities: 'Innate Black Magic Lv. 8 & Clarity; JLV 1 Flare (Gigaflare); Meteor (Dark Star); JLV 20 Ultima.',
+    keyAbilities: 'Innate Black Magic Lv. 8 & Clarity; Job Level 1 Flare (Gigaflare); Meteor (Dark Star); Job Level 20 Ultima.',
     endgameRole: 'Peak magical nuker — combines Chain Magic + Magic Font with Doublecast Meteor, Dark Star, and 9,999-breaking Gigaflare.',
   },
 ];
@@ -196,7 +196,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 8,
     faction: 'Shared',
     pairing: 'Poisona + Poison',
-    minJobPath: 'Red Mage JLV 5 (or White Mage JLV 1 + Black Mage JLV 3)',
+    minJobPath: 'Red Mage Job Level 5 (or White Mage Job Level 1 + Black Mage Job Level 3)',
     effect: 'Single-target non-elemental magic damage (slightly stronger than Tier 1 Black Magic; also learnable via innate Red Magic while active as Red Mage). Auto-learned by Light in Ch. 1 Mt. Liene.',
   },
   {
@@ -205,7 +205,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 10,
     faction: 'Shared',
     pairing: 'Cure + Fire',
-    minJobPath: 'Red Mage JLV 1 (or White Mage JLV 1 + Black Mage JLV 1)',
+    minJobPath: 'Red Mage Job Level 1 (or White Mage Job Level 1 + Black Mage Job Level 1)',
     effect: 'Single-target non-elemental magic damage (slightly weaker than Tier 2 Black Magic; also learnable via innate Red Magic while active as Red Mage).',
   },
   {
@@ -214,7 +214,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 16,
     faction: 'Shared',
     pairing: 'Cura + Fira',
-    minJobPath: 'Red Mage JLV 11 (or White Mage JLV 7 + Black Mage JLV 7)',
+    minJobPath: 'Red Mage Job Level 11 (or White Mage Job Level 7 + Black Mage Job Level 7)',
     effect: 'Single-target non-elemental magic damage (stronger than Tier 2 Black Magic; great vs. Ramuh; active Red Mages can also learn it via innate Red Magic Lv. 3).',
   },
   {
@@ -223,7 +223,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 48,
     faction: 'Shared',
     pairing: 'Curaga + Firaga',
-    minJobPath: 'WM 18 + BM 0 (or BM 15 + WM 0)',
+    minJobPath: 'White Mage 18 + Black Mage 0 (or Black Mage 15 + White Mage 0)',
     effect: 'Single-target non-elemental magic damage (~1.85× Tier 3 Black Magic, slightly stronger than Comet).',
   },
   {
@@ -241,7 +241,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 9,
     faction: 'Shared',
     pairing: 'Strike + Thunder',
-    minJobPath: 'Warrior 1 + BM/RM 0',
+    minJobPath: 'Warrior 1 + Black/Red Mage 0',
     effect: 'Single-target Lightning physical strike (1.20×); hits twice with Dual Wield and bypasses Styx’s spell counter.',
   },
   {
@@ -268,7 +268,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 88,
     faction: 'Shared',
     pairing: 'Focus + Firaga',
-    minJobPath: 'Monk 3 + Black Mage 0 (or BM 15)',
+    minJobPath: 'Monk 3 + Black Mage 0 (or Black Mage 15)',
     effect: 'Deals single-target damage equal to caster’s current HP and KOs the caster.',
   },
   {
@@ -277,7 +277,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 38,
     faction: 'Shared',
     pairing: 'Stop + Shiva',
-    minJobPath: 'BM 12 + Summoner 0 (or Summoner 9)',
+    minJobPath: 'Black Mage 12 + Summoner 0 (or Summoner 9)',
     effect: 'Single-target heavy Ice magic damage (~1.4× Blizzaga single-target power) plus Stop.',
   },
   {
@@ -286,7 +286,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 54,
     faction: 'Shared',
     pairing: 'Thundaga + Ramuh',
-    minJobPath: 'BM 15 + Summoner 0 (or Summoner 7)',
+    minJobPath: 'Black Mage 15 + Summoner 0 (or Summoner 7)',
     effect: 'Unreflectable all-enemy Lightning magic damage plus Paralyze (JP: Grand Trine).',
   },
   {
@@ -295,7 +295,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 45,
     faction: 'Shared',
     pairing: 'Berserk + Ifrit',
-    minJobPath: 'WM 15 + Summoner 0 (or Summoner 9)',
+    minJobPath: 'White Mage 15 + Summoner 0 (or Summoner 9)',
     effect: 'Unreflectable Fire magic damage to all enemies and allies (half damage to allies).',
   },
   {
@@ -316,7 +316,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Light-Exclusive',
     pairing: 'Enrage + Jump',
     minJobPath: 'Warrior 7 + Dragoon 0 (or Dragoon 8)',
-    effect: 'Single-target ranged aerial attack (2.33× dmg, untargetable airborne, slow 3.08 CT).',
+    effect: 'Single-target ranged aerial attack (2.33× dmg, untargetable airborne, slow 3.08 charge time).',
   },
   {
     id: 'fa-15',
@@ -324,7 +324,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 22,
     faction: 'Light-Exclusive',
     pairing: 'Blizzara + Blizzard Breath',
-    minJobPath: 'BM/RM 0 + Dragoon 2',
+    minJobPath: 'Black/Red Mage 0 + Dragoon 2',
     effect: 'Unreflectable all-enemy Water magic damage.',
   },
   {
@@ -342,7 +342,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 16,
     faction: 'Light-Exclusive',
     pairing: 'Protect + Brave Ballad',
-    minJobPath: 'WM/RM 0 + Bard 5 (or Bard 7)',
+    minJobPath: 'White/Red Mage 0 + Bard 5 (or Bard 7)',
     effect: 'Applies Protect + ATK Up to a single ally.',
   },
   {
@@ -360,7 +360,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 12,
     faction: 'Light-Exclusive',
     pairing: 'Blink + Lancet',
-    minJobPath: 'WM/Seer 0 + Dragoon 13',
+    minJobPath: 'White Mage/Seer 0 + Dragoon 13',
     effect: 'Spends 12 MP to restore MP to all allies (~25% of caster’s MND).',
   },
   {
@@ -379,8 +379,8 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 64,
     faction: 'Light-Exclusive',
     pairing: 'Haste + Swift Shanty',
-    minJobPath: 'WM/Seer 0 + Bard 14',
-    effect: 'Applies Haste (+50% ATB & charge speed) to all allies (1.80 CT).',
+    minJobPath: 'White Mage/Seer 0 + Bard 14',
+    effect: 'Applies Haste (+50% ATB & charge speed) to all allies (1.80 charge time).',
     staple: true,
   },
   {
@@ -408,7 +408,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Light-Exclusive',
     pairing: 'War Cry + Mighty Guard',
     minJobPath: 'Warrior 15 + Paladin 7',
-    effect: 'Applies Protect + Shell + ATK Up to all allies simultaneously (2.00 CT).',
+    effect: 'Applies Protect + Shell + ATK Up to all allies simultaneously (2.00 charge time).',
     staple: true,
   },
   {
@@ -417,7 +417,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 82,
     faction: 'Light-Exclusive',
     pairing: 'Esuna + Angelic Aria',
-    minJobPath: 'WM/Seer 0 + Bard 17',
+    minJobPath: 'White Mage/Seer 0 + Bard 17',
     effect: 'Cures all non-KO status ailments across the entire party.',
   },
   {
@@ -445,7 +445,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Light-Exclusive',
     pairing: 'Dire Dirge + Wide Slash',
     minJobPath: 'Bard 20 + Paladin 17',
-    effect: 'Fast (1.00 CT) unreflectable all-enemy hybrid attack scaling with weapon ATK + INT.',
+    effect: 'Fast (1.00 charge time) unreflectable all-enemy hybrid attack scaling with weapon ATK + INT.',
   },
   {
     id: 'fa-29',
@@ -453,8 +453,8 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 35,
     faction: 'Light-Exclusive',
     pairing: 'Earthshatterer + Holy',
-    minJobPath: 'Monk 20 + Seer 0 (or WM Lv. 8)',
-    effect: 'Light’s #1 melee nuke: 2.50× Holy physical hit, 100% accurate, ranged (ignores row), fast 1.25 CT; breaks 9,999 with Ultima Weapon!',
+    minJobPath: 'Monk 20 + Seer 0 (or White Magic Lv. 8)',
+    effect: 'Light’s #1 melee nuke: 2.50× Holy physical hit, 100% accurate, ranged (ignores row), fast 1.25 charge time; breaks 9,999 with Ultima Weapon!',
     staple: true,
   },
   {
@@ -463,7 +463,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 150,
     faction: 'Light-Exclusive',
     pairing: 'Curaga + Dragon Soul',
-    minJobPath: 'WM/Seer 0 + Dragoon 20',
+    minJobPath: 'White Mage/Seer 0 + Dragoon 20',
     effect: 'Restores 100% HP and cures all non-KO ailments for the entire party.',
     staple: true,
   },
@@ -486,7 +486,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Dark-Exclusive',
     pairing: 'Lotus Strike + Precise Shot',
     minJobPath: 'Monk 4 + Ranger 0 (or Ranger 1)',
-    effect: 'Single-target 1.80× physical attack that delays the user’s next turn (2.00 CT).',
+    effect: 'Single-target 1.80× physical attack that delays the user’s next turn (2.00 charge time).',
   },
   {
     id: 'fa-33',
@@ -503,7 +503,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 1,
     faction: 'Dark-Exclusive',
     pairing: 'Riposte + Darkness',
-    minJobPath: 'Monk 11 + Dark Knight 0 (or DK 1)',
+    minJobPath: 'Monk 11 + Dark Knight 0 (or Dark Knight 1)',
     effect: 'Stance until next turn: either nullifies normal hits or takes heavy damage and counters fiercely.',
   },
   {
@@ -512,7 +512,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 32,
     faction: 'Dark-Exclusive',
     pairing: 'Cura + Curse',
-    minJobPath: 'WM/RM 0 + Dark Knight 3',
+    minJobPath: 'White/Red Mage 0 + Dark Knight 3',
     effect: 'Single/all-target Dark magic damage (~1.5× Tier 2 Black Magic; ignores Silence).',
   },
   {
@@ -521,7 +521,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     mp: 16,
     faction: 'Dark-Exclusive',
     pairing: 'Bash + Draw Attacks',
-    minJobPath: 'Warrior 3 + Dark Knight 0 (or DK 9)',
+    minJobPath: 'Warrior 3 + Dark Knight 0 (or Dark Knight 9)',
     effect: 'Inflicts Berserk on all enemies and draws enemy attacks onto the user.',
   },
   {
@@ -531,7 +531,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Dark-Exclusive',
     pairing: 'Enrage + Backup',
     minJobPath: 'Warrior 7 + Ranger 14',
-    effect: 'Fast (1.00 CT) 100%-accurate ranged 1.66× physical attack that swaps the user’s row.',
+    effect: 'Fast (1.00 charge time) 100%-accurate ranged 1.66× physical attack that swaps the user’s row.',
   },
   {
     id: 'fa-38',
@@ -622,7 +622,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Dark-Exclusive',
     pairing: 'Meteor + Ebony Slash',
     minJobPath: 'Magus 0 + Dark Knight 20',
-    effect: 'Unreflectable all-enemy Dark magic nuke — both stronger and faster (1.60 CT) than Ultima.',
+    effect: 'Unreflectable all-enemy Dark magic nuke — both stronger and faster (1.60 charge time) than Ultima.',
     staple: true,
   },
   {
@@ -632,7 +632,7 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
     faction: 'Dark-Exclusive',
     pairing: 'Dropkick + Trance',
     minJobPath: 'Monk 17 + Dancer 20',
-    effect: 'Fast (1.20 CT) 6-hit 100%-accurate single-target physical attack (2.37× total; stays 6 hits with Dual Wield, stacking elemental/killer bonuses).',
+    effect: 'Fast (1.20 charge time) 6-hit 100%-accurate single-target physical attack (2.37× total; stays 6 hits with Dual Wield, stacking elemental/killer bonuses).',
     staple: true,
   },
   {
@@ -649,9 +649,9 @@ export const FUSION_ABILITIES: FusionAbilityEntry[] = [
 
 export const JP_ECONOMY_NOTES: string[] = [
   'Pre-Postgame JP Cap = 99 JP per Hero (2012 iOS/Android): Every hero earns 69 JP from story milestones (enough for 4 mastered jobs = 68 JP + 1 spare) plus 30 JP from 10 finite Moogle Coins (7 in World of Dusk + 3 in The Void; 1 coin = +3 JP to all 8 heroes).',
-  'Full Mastery Math: Every levelable job starts at JLV 0 / cap JLV 3. Raising one job to JLV 20 costs 17 JP; mastering all 12 levelable jobs on one character requires 204 JP total.',
+  'Full Mastery Math: Every levelable job starts at Job Level 0 with a cap of Job Level 3. Raising one job to Job Level 20 costs 17 JP; mastering all 12 levelable jobs on one character requires 204 JP total.',
   '2012 Mobile 6-Slot Jobless Bonus: Mastering all 12 levelable jobs on a hero grants Jobless +2 ability slots (6 total instead of 4; 2010 JP feature-phone stayed at 4). Only 6-slot Jobless can stack Recollect (3) + Doublehand (2) simultaneously.',
   'Postgame Infinite JP & Gigantuar Trap: Gladiators’ Hall Gigantuar drops 1–3 Moogle Coins per kill (3–9 JP to all 8 heroes) infinitely — BUT JP allocation is irreversible and Gigantuar permanently scales Lv. 1 → Lv. 6 every 3 kills. Invest your 69–99 pre-postgame JP into core endgame jobs (Monk, Red Mage, Memorist/Paladin/Seer, Ninja/Ranger/Dancer/Magus) first!',
-  'Passive vs. F-Ability Myth Buster: Doublehand (Paladin JLV 14, 2 slots, 1.5× dmg), Dual Wield (Ninja innate/JLV 20, 0.75× per hand = 1.5× total), and Recollect (Memorist JLV 20, 3 slots) are Passive Abilities, NOT Fusion Abilities. “Recast” does NOT exist in Final Fantasy Dimensions (frequently conflated with Red Mage’s Chain Magic or Memorist’s Recollect).',
+  'Passive vs. F-Ability Myth Buster: Doublehand (Paladin Job Level 14, 2 slots, 1.5× dmg), Dual Wield (Ninja innate/Job Level 20, 0.75× per hand = 1.5× total), and Recollect (Memorist Job Level 20, 3 slots) are Passive Abilities, NOT Fusion Abilities. “Recast” does NOT exist in Final Fantasy Dimensions (frequently conflated with Red Mage’s Chain Magic or Memorist’s Recollect).',
   'F-Ability Learning Rule: Equip both paired skills (innate or slotted) and use either in battle for a random chance to permanently learn the F-Ability on that hero; once learned, it stays usable via F-Ability in any job (even 0-slot Memorist).',
 ];

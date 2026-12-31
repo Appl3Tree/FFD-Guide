@@ -28,7 +28,7 @@ const AchievementsView = lazy(() =>
 function ViewFallback() {
   return (
     <div className="ffd-card rounded-2xl p-8 text-center text-sm text-[var(--ink-secondary)]">
-      Loading Light &amp; Dark Grimoire module…
+      Loading guide section…
     </div>
   );
 }

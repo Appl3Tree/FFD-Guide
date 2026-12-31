@@ -33,7 +33,7 @@ export function AchievementsView({
     <div className="space-y-5">
       <div className="ffd-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-light)]">
-          Platform Trophy Note &amp; Definitive 100% Dimensions Mastery Ledger
+          Platform Trophy Note &amp; 100% Dimensions Mastery Checklist
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
           100% Completionist Milestones ({doneCount}/{MASTERY_MILESTONES.length})

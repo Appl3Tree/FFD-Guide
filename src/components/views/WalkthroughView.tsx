@@ -320,7 +320,7 @@ export function WalkthroughView({
                   className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3.5"
                 >
                   <summary className="cursor-pointer select-none font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-light)]">
-                    Detailed Town, Dungeon, Treasure, Secret, Memory &amp; Fusion Route ({stop.routeSections.length} Areas)
+                    Step-by-Step Town, Dungeon &amp; Treasure Route ({stop.routeSections.length} Areas)
                   </summary>
                   <div className="mt-3 space-y-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
                     {stop.routeSections.map((sec, sIdx) => (
@@ -409,10 +409,15 @@ export function WalkthroughView({
                       />
                     ) : (
                       stop.boss.name
-                    )}{' '}
-                    <span className="font-mono text-[11px] font-normal text-[var(--accent-light)]">
-                      (<SpoilerText text={stop.boss.hp} spoilerSafe={spoilerSafe} />)
-                    </span>
+                    )}
+                    {stop.boss.hp && (
+                      <>
+                        {' '}
+                        <span className="font-mono text-[11px] font-normal text-[var(--accent-light)]">
+                          (<SpoilerText text={stop.boss.hp} spoilerSafe={spoilerSafe} />)
+                        </span>
+                      </>
+                    )}
                   </h3>
                   <div className="mt-2 grid gap-2 text-xs text-[var(--ink-secondary)] sm:grid-cols-2">
                     <p>
@@ -492,19 +497,24 @@ export function WalkthroughView({
                                 onClick={() => void ensureBestiaryLoaded()}
                                 className="text-left font-semibold text-[var(--accent-danger)] underline"
                               >
-                                Offline — could not load Boss Codex chunk. Click to retry.
+                                Offline — could not load boss details. Click to retry.
                               </button>
                             ) : (
                               <p className="text-[var(--ink-muted)]">
-                                {loadingBestiary ? 'Loading Boss Codex…' : `No entry for ${fallbackAlias}.`}
+                                {loadingBestiary ? 'Loading boss details…' : `No entry for ${fallbackAlias}.`}
                               </p>
                             )
                           ) : (
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="font-bold text-[var(--ink-primary)]">
-                                  <SpoilerText text={safeName} spoilerSafe={spoilerSafe} /> —{' '}
-                                  <SpoilerText text={entry.hp} spoilerSafe={spoilerSafe} />
+                                  <SpoilerText text={safeName} spoilerSafe={spoilerSafe} />
+                                  {entry.hp && (
+                                    <>
+                                      {' — '}
+                                      <SpoilerText text={entry.hp} spoilerSafe={spoilerSafe} />
+                                    </>
+                                  )}
                                 </span>
                                 <span className="font-mono text-[10px] text-[var(--accent-light)]">
                                   Weak: {entry.weakness}

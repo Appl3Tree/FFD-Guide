@@ -40,6 +40,18 @@ function sanitizeTelemetry(input: Partial<PartyTelemetry>): PartyTelemetry {
   };
 }
 
+function formatBackupError(rawError: string): string {
+  if (rawError.includes('empty')) return 'The selected backup file is empty.';
+  if (rawError.includes('512 KiB')) return 'That backup file is too large to load.';
+  if (rawError.includes('belongs to')) {
+    return 'This backup file belongs to a different Final Fantasy guide, not Final Fantasy Dimensions.';
+  }
+  if (/unsupported/i.test(rawError)) {
+    return 'This backup file uses an unsupported format.';
+  }
+  return 'Invalid backup file — please choose a backup file saved from this guide.';
+}
+
 function loadTelemetry(uid: string | null): PartyTelemetry {
   try {
     const raw = window.localStorage.getItem(rosterKeyForUid(uid));
@@ -152,7 +164,7 @@ export function NotesView({
     a.download = `ffd-grimoire-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatusMessage('Exported Final Fantasy Dimensions backup JSON.');
+    setStatusMessage('Saved your Final Fantasy Dimensions backup file.');
   };
 
   const handleImportFile = async (file: File | undefined) => {
@@ -160,7 +172,7 @@ export function NotesView({
     setStatusMessage(null);
     setErrorMessage(null);
     if (file.size > 512 * 1024) {
-      setErrorMessage('Backup file exceeds 512 KiB safety limit.');
+      setErrorMessage('That backup file is too large to load.');
       return;
     }
     try {
@@ -169,7 +181,7 @@ export function NotesView({
       if (ownerUidRef.current !== importOwnerUid) return;
       const result = parseBackupJson(raw, allowedIds);
       if (!result.ok) {
-        setErrorMessage(result.error);
+        setErrorMessage(formatBackupError(result.error));
         return;
       }
       const applied = onReplaceState(result.state, importOwnerUid);
@@ -185,7 +197,7 @@ export function NotesView({
         }
       }
       setStatusMessage(
-        `Imported ${Object.keys(result.state.checked).length} tracked Dimensions milestones.`,
+        `Loaded ${Object.keys(result.state.checked).length} saved checklist items.`,
       );
     } catch {
       setErrorMessage('Could not read the selected backup file.');
@@ -196,16 +208,16 @@ export function NotesView({
     <div className="space-y-5">
       <div className="ffd-card rounded-2xl p-5">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-light)]">
-          Party Journal · JP &amp; Memory Telemetry · JSON Backup &amp; Cloud Sync
+          Party Journal · Party Tracker · Backup File &amp; Cloud Sync
         </p>
         <h1 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-          8-Hero Roster Console &amp; Backup Manager
+          Party Journal &amp; Backup
         </h1>
       </div>
 
       <section className="ffd-card rounded-2xl p-5">
         <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-          Active Party Telemetry (Saved Per-Account on This Device)
+          Active Party Tracker (Saved on This Device)
         </h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="block text-xs">
@@ -290,18 +302,18 @@ export function NotesView({
 
       <section className="ffd-card rounded-2xl p-5">
         <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-          JSON Backup, Cloud Sync &amp; Reset
+          Backup File, Cloud Sync &amp; Reset
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={handleExport} className="btn-primary rounded-xl px-4 py-2 text-xs font-semibold">
-            Export JSON Backup
+            Save Backup File
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="btn-secondary rounded-xl px-4 py-2 text-xs font-semibold"
           >
-            Import JSON Backup
+            Load Backup File
           </button>
           <input
             ref={fileInputRef}
@@ -342,7 +354,7 @@ export function NotesView({
                     // ignore
                   }
                   setConfirmReset(false);
-                  setStatusMessage('Progress and party telemetry reset cleanly.');
+                  setStatusMessage('Progress and party tracker reset cleanly.');
                 }}
                 className="ffd-btn-danger-solid rounded-xl px-4 py-2 text-xs font-bold"
               >

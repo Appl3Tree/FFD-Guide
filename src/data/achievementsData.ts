@@ -31,12 +31,12 @@ export const MASTERY_SUMMARY: MasterySummary = {
     {
       feature: 'Distribution Model',
       jp2010: 'Monthly episodic portal (~13 standalone chapters at ¥315–¥525 each after a free Prologue).',
-      mobile2012: 'iOS: Free Prologue + 4 bundled Chapter IAPs (or All Chapters bundle). Android: Single upfront complete paid app.',
+      mobile2012: 'iOS: Free Prologue + 4 bundled Chapter purchases (or All Chapters bundle). Android: Single upfront complete paid app.',
     },
     {
-      feature: 'Chapter JLV Caps',
-      jp2010: 'Enforced per-chapter JLV caps (5 → 8 → 11 → 14 → 17 → 19 → 20); Light received its first 5 JP at end of Tome of Dawn.',
-      mobile2012: 'Per-chapter JLV caps completely removed — master any job to JLV 20 as soon as you hold 17 JP; Light’s first 5 JP arrive at Ch. 2 start.',
+      feature: 'Chapter Job Level Caps',
+      jp2010: 'Enforced per-chapter Job Level caps (5 → 8 → 11 → 14 → 17 → 19 → 20); Light received its first 5 JP at the end of Chapter 1.',
+      mobile2012: 'Per-chapter Job Level caps completely removed — master any job to Job Level 20 as soon as you hold 17 JP; Light’s first 5 JP arrive at Chapter 2 start.',
     },
     {
       feature: 'Challenge Dungeons & Coins',
@@ -50,13 +50,13 @@ export const MASTERY_SUMMARY: MasterySummary = {
     },
     {
       feature: 'Sprites, Audio & Saves',
-      jp2010: '16-bit-style pixel art, keypad UI, Naoshi Mizuta synth OST, instrumental ending theme.',
-      mobile2012: 'Redrawn high-res job sprites, touch/slide-pad + auto-battle, Arranged OST + vocal ending (“Sekai no Yukue” by riya), paid Chiptune BGM DLC, v1.1.4 cloud saves.',
+      jp2010: '16-bit-style pixel art, keypad menus, Naoshi Mizuta synth soundtrack, instrumental ending theme.',
+      mobile2012: 'Redrawn high-res job sprites, touch/slide-pad + auto-battle, arranged soundtrack + vocal ending (“Sekai no Yukue” by riya), optional paid Chiptune music add-on, built-in cloud saves.',
     },
     {
       feature: 'Achievements & Bug Fixes',
       jp2010: 'No achievement system and no Bestiary menu.',
-      mobile2012: '0 Game Center / 0 Google Play achievements, no Bestiary menu; Oct 2012 patch fixed the v1.0.x Excalibur King-ghost vanish bug.',
+      mobile2012: '0 Game Center / 0 Google Play achievements, no Bestiary menu; Oct 2012 update fixed the launch Excalibur King-ghost vanish bug.',
     },
   ],
 };
@@ -131,8 +131,8 @@ export const MASTERY_MILESTONES: MasteryMilestoneEntry[] = [
     name: '6-Slot Jobless Grandmaster (204 JP)',
     tier: 'Mastery',
     requirement:
-      'Farm Gigantuar Moogle Coins to reach 204 JP, master all 12 levelable jobs (JLV 20) on a hero, and unlock the 2012 mobile 6-slot Jobless bonus.',
-    tip: '1 Moogle Coin = +3 JP for ALL 8 heroes at once (35 coins beyond your 99 pre-postgame JP hits 204 JP). Pair Cactuar Island (100 AP/Cactuar) + Expertise Band to cap JLV 20 rapidly.',
+      'Farm Gigantuar Moogle Coins to reach 204 JP, master all 12 levelable jobs (Job Level 20) on a hero, and unlock the 2012 mobile 6-slot Jobless bonus.',
+    tip: '1 Moogle Coin = +3 JP for ALL 8 heroes at once (35 coins beyond your 99 pre-postgame JP hits 204 JP). Pair Cactuar Island (100 AP/Cactuar) + Expertise Band to reach Job Level 20 rapidly.',
   },
   {
     id: 'ms-10',

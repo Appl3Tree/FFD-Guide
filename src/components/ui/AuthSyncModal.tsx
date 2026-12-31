@@ -177,7 +177,7 @@ export function AuthSyncModal({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-light)]">
-              FF-Guides Suite Cloud Sync
+              Cloud Account Sync
             </p>
             <h2 id="auth-modal-title" className="font-display text-xl font-bold text-[var(--ink-primary)]">
               {user ? 'Cloud Sync Active' : 'Sign In to Sync Progress'}
@@ -196,11 +196,11 @@ export function AuthSyncModal({
 
         {!isFirebaseConfigured ? (
           <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-xs text-[var(--ink-secondary)]">
-            <p className="font-semibold text-[var(--ink-primary)]">Local-Only Offline Mode</p>
+            <p className="font-semibold text-[var(--ink-primary)]">Saved on This Device</p>
             <p className="mt-1">
-              Firebase credentials are not configured in this build. All checklist progress,
-              JP notes, and Party Journal data are saved safely in your browser and can be backed
-              up via JSON Export/Import.
+              Cloud sign-in is not available right now. All checklist progress, Job Point notes,
+              and Party Journal entries are saved safely on this device and can be backed up or
+              restored with a backup file.
             </p>
           </div>
         ) : user ? (
@@ -208,13 +208,17 @@ export function AuthSyncModal({
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-xs">
               <p className="text-[var(--ink-muted)]">Signed in as</p>
               <p className="mt-0.5 font-mono text-sm font-semibold text-[var(--ink-primary)]">
-                {user.email ?? user.displayName ?? 'Authenticated Account'}
+                {user.email ?? user.displayName ?? 'Signed-In Account'}
               </p>
               <p className="mt-2 text-[var(--ink-secondary)]">
-                Sync Status: <strong className="uppercase">{syncStatus}</strong>
+                Sync Status:{' '}
+                <strong className="uppercase">
+                  {syncStatus === 'local-only' ? 'Saved Locally' : syncStatus}
+                </strong>
               </p>
               <p className="mt-1 text-[11px] text-[var(--ink-muted)]">
-                Path: <code>/users/&#123;uid&#125;/guides/ff-dimensions</code>
+                Your Final Fantasy Dimensions progress and Party Journal sync automatically to your
+                cloud account.
               </p>
             </div>
             {syncError && (

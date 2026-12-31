@@ -11,8 +11,8 @@ export function LightDarkSplitRoadmapSchematic({
 
   const nodes = [
     { id: 'n1', stopId: 'wt-01-prologue-lux', title: 'Prologue & Ch. 1', sub: 'Lux · Harmonia · Split', badge: '7 Shared Jobs Unlock', x: 18, y: 46, w: 180, accent: 'var(--accent-aether)' },
-    { id: 'n2', stopId: 'wt-03-ch2-dragoon', title: 'Ch. 2–3 · Light Party', sub: 'Sol · Aigis · Dusk · Sarah', badge: 'Dragoon·Bard·Mem·Pal', x: 214, y: 46, w: 230, accent: 'var(--accent-light)' },
-    { id: 'n3', stopId: 'wt-04-ch2-ranger', title: 'Ch. 2–3 · Dark Party', sub: 'Nacht · Alba · Glaive · Diana', badge: 'Ranger·DK·Dancer·Ninja', x: 214, y: 152, w: 230, accent: 'var(--accent-dark)' },
+    { id: 'n2', stopId: 'wt-03-ch2-dragoon', title: 'Ch. 2–3 · Light Party', sub: 'Sol · Aigis · Dusk · Sarah', badge: 'Dragoon·Bard·Memorist·Paladin', x: 214, y: 46, w: 230, accent: 'var(--accent-light)' },
+    { id: 'n3', stopId: 'wt-04-ch2-ranger', title: 'Ch. 2–3 · Dark Party', sub: 'Nacht · Alba · Glaive · Diana', badge: 'Ranger·Dark Knight·Dancer·Ninja', x: 214, y: 152, w: 230, accent: 'var(--accent-dark)' },
     { id: 'n4', stopId: 'wt-11-ch4-mysidia-lufenia', title: 'Ch. 4 · Reunion', sub: 'Seer & Magus · 8 Heroes', badge: 'World of Dusk · 10 Coins', x: 466, y: 98, w: 222, accent: 'var(--accent-aether)' },
     { id: 'n5', stopId: 'wt-13-ch4-the-void-anguish', title: 'The Void & Finale', sub: finaleSub, badge: 'ANGUISH MISSABLE!', x: 708, y: 46, w: 234, accent: 'var(--accent-danger)' },
     { id: 'n6', stopId: 'wt-16-postgame-gladiators-hall', title: 'Gladiators’ Hall', sub: 'Adamantoise · Gigantuar · Ω', badge: 'Infinite JP · Ultima Wpn', x: 708, y: 152, w: 234, accent: 'var(--accent-light)' },
@@ -23,7 +23,7 @@ export function LightDarkSplitRoadmapSchematic({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-light)]">
-            Verified Split-World Episode Architecture &amp; Reunion Schematic
+            Split-World Chapter Roadmap &amp; Party Reunion
           </p>
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Parallel Light &amp; Dark Parties Merge in Chapter 4 (5 Active + 3 Reserves · 0 Reserve EXP/AP)

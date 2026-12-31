@@ -154,7 +154,7 @@ export function useGuideProgress() {
         if (!cancelled && authSeqRef.current === mySeq) {
           syncBlockedRef.current = true;
           setSyncStatus('error');
-          setSyncError('Could not reach cloud save — running safely in local-only mode.');
+          setSyncError('Could not reach your cloud save — your progress is safely saved on this device.');
         }
         return;
       }
@@ -168,7 +168,7 @@ export function useGuideProgress() {
         syncBlockedRef.current = true;
         setSyncStatus('error');
         setSyncError(
-          'Cloud save uses an incompatible schema version — kept safely intact in local-only mode.',
+          'Your cloud save uses a newer format than this guide supports — your cloud save was left untouched, and progress is saved safely on this device.',
         );
         return;
       }
@@ -181,7 +181,7 @@ export function useGuideProgress() {
           } catch {
             if (!cancelled && authSeqRef.current === mySeq) {
               setSyncStatus('error');
-              setSyncError('Saved locally; initial cloud push will retry on next edit.');
+              setSyncError('Saved on this device; cloud sync will retry on your next edit.');
             }
             return;
           }
@@ -260,7 +260,7 @@ export function useGuideProgress() {
       } catch {
         if (authSeqRef.current !== resolveSeq || userRef.current?.uid !== activeUser.uid) return;
         setSyncStatus('error');
-        setSyncError('Resolved locally; cloud push will retry on next edit.');
+        setSyncError('Saved on this device; cloud sync will retry on your next edit.');
       } finally {
         resolvingConflictRef.current = false;
       }

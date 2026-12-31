@@ -173,7 +173,7 @@ const WALKTHROUGH_DOCS: SearchDoc[] = WALKTHROUGH_STOPS.map((stop) => {
     ...(stop.boss
       ? [
           stop.boss.name,
-          stop.boss.hp,
+          stop.boss.hp ?? '',
           stop.boss.weakness,
           stop.boss.threats,
           ...stop.boss.strategy,
@@ -195,7 +195,7 @@ const WALKTHROUGH_DOCS: SearchDoc[] = WALKTHROUGH_STOPS.map((stop) => {
     ...(stop.boss
       ? [
           stop.boss.spoilerAlias ?? stop.boss.name,
-          stop.boss.hp,
+          stop.boss.hp ?? '',
           stop.boss.weakness,
           stop.boss.threats,
           ...stop.boss.strategy,
@@ -354,12 +354,12 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
               category: boss.category,
               title: boss.name,
               safeTitleOverride: boss.spoilerAlias,
-              subtitle: `${boss.category} · ${boss.hp} · ${boss.location}`,
+              subtitle: [boss.category, boss.hp, boss.location].filter(Boolean).join(' · '),
               body: [
                 boss.name,
                 boss.category,
                 boss.location,
-                boss.hp,
+                boss.hp ?? '',
                 boss.weakness,
                 boss.keyAttacks,
                 boss.tactics,
@@ -368,7 +368,7 @@ export function loadExtendedSearchDocs(): Promise<SearchDoc[]> {
                 boss.spoilerAlias ?? boss.name,
                 boss.category,
                 boss.location,
-                boss.hp,
+                boss.hp ?? '',
                 boss.weakness,
                 boss.keyAttacks,
                 boss.tactics,

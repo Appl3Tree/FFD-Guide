@@ -155,7 +155,65 @@ export interface BossBestiaryEntry {
   hp?: string;
   weakness: string;
   keyAttacks: string;
+  stealOrDrop?: string;
   tactics: string;
+}
+
+export interface ZoneEnemyHighlight {
+  name: string;
+  weaknessAndThreats: string;
+  steal?: string;
+  drops?: string;
+}
+
+export interface ZoneBestiaryEntry {
+  id: string;
+  stopId: string;
+  actId: ActId;
+  actLabel: string;
+  zoneName: string;
+  partyTag: 'Shared' | 'Light' | 'Dark' | 'Merged';
+  oneVisitWarning?: string;
+  highlights: string;
+  enemies: ZoneEnemyHighlight[];
+}
+
+export interface TailMonsterDossier {
+  id: string;
+  tailName: string;
+  rareEnemy: string;
+  earlyLocation: string;
+  ch4Locations: string;
+  weaknessAndThreats: string;
+  steal: string;
+  drops: string;
+  tradeReward: string;
+}
+
+export interface FangTradeEntry {
+  id: string;
+  itemName: string;
+  costFp: string;
+  effect: string;
+  note?: string;
+}
+
+export interface ColiseumBossPool {
+  id: string;
+  bossName: string;
+  attacksAndTip: string;
+  steal: string;
+  prizes: string;
+}
+
+export interface ColiseumGuide {
+  locationAndRules: string;
+  round1And2Formations: string;
+  midBosses: string;
+  bossPools: ColiseumBossPool[];
+  repeatableAccessories: string;
+  consumableBundles: string;
+  dropRateNote: string;
 }
 
 export interface MasteryMilestoneEntry {

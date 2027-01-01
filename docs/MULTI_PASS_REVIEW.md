@@ -36,3 +36,15 @@ Every review pass was executed independently (`FfdReviewer6P` for Passes 1, 2, 3
 | --- | --- | --- | --- |
 | **Medium** | `Ctrl+K` could open `CommandPalette` over `AuthSyncModal` or `SyncConflictModal`, conflicting focus traps and double-dismissing on `Escape`. | `src/App.tsx` | Guarded `Ctrl+K` against active `conflict`, ensured mutual exclusion between `CommandPalette` and `AuthSyncModal`, and auto-closed both when `conflict` triggers. |
 | **Low** | Revealing `<SpoilerText>` dropped keyboard focus to `document.body`; `CommandPalette` focus restoration could cancel `scrollTo(0, 0)`. | `SpoilerText.tsx`, `CommandPalette.tsx` | Focused revealed spoiler `<span>` (`tabIndex={-1}`, `{ preventScroll: true }`) and used `{ preventScroll: true }` + `#main-content` focus after CommandPalette navigation. |
+
+---
+
+## Tier 2-10 Independent Review & Remediation (`FFDT210Reviewer` + `FFDT210SecReviewer`)
+
+| Severity | Finding | Location | Remediation & Verification |
+| --- | --- | --- | --- |
+| **Critical** | `CodexView.tsx` and `searchIndex.ts` referenced nonexistent `TailMonsterDossier` properties (`monsterName`, `weaponReward`, `chapterRegions`, `threats`) instead of `rareEnemy`, `earlyLocation`, `ch4Locations`, `weaknessAndThreats`, `tradeReward`. | `CodexView.tsx`, `searchIndex.ts` | Updated both files to use the exact `TailMonsterDossier` schema; verified `tsc -b`, `vitest`, and live Chromium **Tails & Fangs** + `CommandPalette` deep-linking. |
+| **Medium** | `CodexView.tsx` rendered `{zone.actLabel}` directly without `<SpoilerText>`, exposing raw `[[SPOILER:Final Dimension|World of Nil]]` on `zone-40`/`zone-41`. | `CodexView.tsx` | Wrapped `zone.actLabel` in `<SpoilerText>`; verified `zone40ActLabelSpoilerSafe: true` and `0` leaks in Chromium QA. |
+| **Medium** | `CodexView` sub-tab switcher declared `role="tablist"`/`role="tab"` without `role="tabpanel"` or arrow-key navigation, diverging from `JobsFusionsView` & `CollectiblesView`. | `CodexView.tsx` | Aligned sub-tab switcher to `role="group"` + `aria-pressed={subTab === id}`, matching the rest of `FFD-Guide`. |
+| **Medium (Unit Test)** | Stop 13 `walkthroughData.ts` had unredacted `"Followers of Nil"`, triggering a `World of Nil` token match in spoiler-safe `searchDocs`. | `src/data/walkthroughData.ts` | Wrapped as `[[SPOILER:Void Cultists|Followers of Nil]]`; `encyclopedia.test.ts` search spoiler-safety suite and live `CommandPalette` confirmed `0` hits. |
+| **Low** | Missing empty-state cards on `Bosses` and `Tails & Fangs` filters; anachronistic Ch. 4 `Ribbons` note on Ch. 2 `Nereid`; minor `tail-yellow` edition & Moogle Cave collector wording alignment; `#coliseum-guide` `scrollIntoView` block alignment. | `CodexView.tsx`, `encyclopediaData.ts`, `collectiblesData.ts`, `walkthroughData.ts` | Remediated all four items and verified empty-state rendering, deep-link scrolling, and `0 copy candidates` in `audit-player-voice.mjs --check`. |

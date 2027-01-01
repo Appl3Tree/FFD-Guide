@@ -243,7 +243,7 @@ export function CommandPalette({
         <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
           <span>
             {loadingExt
-              ? 'Loading 18 Jobs, 49 F-Abilities, 14 Eidolons & Bosses…'
+              ? 'Loading Jobs, F-Abilities, Eidolons, Area Enemies & Coliseum…'
               : `${allDocs.length} searchable entries`}
           </span>
           <span className="font-mono">↑↓ navigate · Enter open</span>

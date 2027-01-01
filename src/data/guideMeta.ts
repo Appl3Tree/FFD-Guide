@@ -63,7 +63,7 @@ export const NAV_TABS: {
   { id: 'walkthrough', label: 'Episodic Walkthrough', shortLabel: 'Walkthrough', description: '16 stops across Light/Dark arcs, 5th Guests, Void & Postgame' },
   { id: 'jobs-fusions', label: '18 Jobs & 49 F-Abilities', shortLabel: 'Jobs & F-Skills', description: '8 Shared, 5 Light, 5 Dark Jobs, JP economy & all 49 Fusion Abilities' },
   { id: 'collectibles', label: 'Eidolons, Memories & Gear', shortLabel: 'Collectibles', description: '14 Eidolons, 46 Memories, 8 Tails, 9 Adamantite & Ω Weapon Vault' },
-  { id: 'codex', label: 'Bosses & Gladiators’ Hall', shortLabel: 'Bosses', description: 'Story, Eidolon, Endgame & 3 Lv. 1–6 Postgame Superboss guides' },
+  { id: 'codex', label: 'Enemies, Bosses & Coliseum', shortLabel: 'Bestiary', description: 'Area enemies, steals, rare drops, 8 Tails, 9 Fang trades, Ch. 4 Coliseum & all 24 Bosses' },
   { id: 'achievements', label: '100% Mastery Milestones', shortLabel: 'Mastery', description: '12 definitive Dimensions 100% Milestones & 2010 vs 2012 comparison' },
   { id: 'notes', label: 'Party Journal', shortLabel: 'Journal', description: 'Per-account JP/Party tracker, synced notes, backup files & Cloud Sync' },
 ];

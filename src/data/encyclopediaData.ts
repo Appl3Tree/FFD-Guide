@@ -1,4 +1,12 @@
-import type { BossBestiaryEntry } from '../types/guide';
+import type {
+  BossBestiaryEntry,
+  ColiseumBossPool,
+  ColiseumGuide,
+  FangTradeEntry,
+  TailMonsterDossier,
+  ZoneBestiaryEntry,
+  ZoneEnemyHighlight,
+} from '../types/guide';
 
 export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
   // Story Bosses (1–8)
@@ -19,7 +27,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Imperial Warship (Ch. 1) · Mt. Gulg (Ch. 2) · Castle Falgabard (Ch. 4 Undead)',
     hp: 'Unwinnable (Ch. 1) · ~12,000–12,500 HP (Ch. 2) · ~50,000 HP (Ch. 4 Undead)',
     weakness: 'Ice / Water',
-    keyAttacks: 'Burning Slash (600 × 2), Heat Wave, Pox, Roar, Firaga counters (Undead), Final Backdraft (up to 4,000 dmg).',
+    keyAttacks: 'Burning Slash (600 × 2), Heat Wave, Pox, Roar, Firaga counters (Undead), Final Backdraft (up to 4,000 damage).',
     tactics: 'Spam Blizzara/Blizzaga and Ice Knuckles. In the Ch. 4 Undead rematch (immune to Slow/Stop), keep Mighty Wall + Shell up to survive Final Backdraft.',
   },
   {
@@ -27,10 +35,10 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     name: 'Vata',
     category: 'Story Boss',
     location: 'Highwind Tower (Ch. 2) · Fabrica Ship & Mt. Wells (Ch. 3) · Heliogabalus (Ch. 4)',
-    hp: '~9,300 HP (Ch. 2)',
+    hp: '~9,300 HP (Ch. 2) · ~35,000 HP (Ch. 4 Heliogabalus, reported)',
     weakness: 'None (absorbs Wind from 2nd battle onward)',
-    keyAttacks: 'Buffet (AoE + Stun), Howling Gale (Sap), Tornado, high-evasion Jump (exceeds 2,000 dmg in Ch. 3), Thunder Breath & Holy Breath (Ch. 4).',
-    tactics: 'Bring 2 healers and non-Wind weapons from Ch. 3 onward. Use Jump, Magic Bomb 2, and guaranteed-hit F-Abilities to bypass his high evasion.',
+    keyAttacks: 'Buffet (hits all allies + Stun), Howling Gale (Sap), Tornado, high-evasion Jump (exceeds 2,000 damage in Ch. 3), Wild Dance & Holy Breath (Ch. 4).',
+    tactics: 'Bring 2 healers and non-Wind weapons from Ch. 3 onward. Use Jump, Magic Bomb 2, and guaranteed-hit Fusion Abilities to bypass his high evasion.',
   },
   {
     id: 'boss-04',
@@ -39,7 +47,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Yggdrasil (Ch. 2) · Underground Fort (Ch. 3) · Yggdrasil (Ch. 4 Undead)',
     hp: '~7,700–9,000 HP (Ch. 2) · ~50,000 HP (Ch. 4 Undead)',
     weakness: 'Wind',
-    keyAttacks: 'Caustic Spittle (Sap/Slow/Poison), Forsaken (MP drain + Confuse), Return to Darkness (Ch. 3 cloak), Upheaval (1,400+ AoE), Sickly Miasma & Comet counters (Ch. 4).',
+    keyAttacks: 'Caustic Spittle (Sap/Slow/Poison), Forsaken (MP drain + Confuse), Return to Darkness (Ch. 3 cloak), Upheaval (1,400+ party-wide), Sickly Miasma & Comet counters (Ch. 4).',
     tactics: 'In Ch. 3, keep Matoya out of long dances so she immediately casts Third Eye when he cloaks. In Ch. 4, bring Ribbon/status cures against Sickly Miasma and punish with Wind.',
   },
   {
@@ -48,9 +56,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     category: 'Story Boss',
     location: 'Underwater Temple (Ch. 2) · Castle Burtgang (Ch. 3) · Rusalka (Ch. 4 Undead)',
     hp: '~10,000 HP (Ch. 2) · ~50,000 HP (Ch. 4 Undead)',
-    weakness: 'Lightning (avoid Lightning spells in Ch. 2–3!)',
-    keyAttacks: 'Discharge counter (AoE Stun vs. Lightning magic), Undine Cry (Sap), Temptation (AoE Confuse), Waterga / Tidal Wave (Ch. 4).',
-    tactics: 'Hit her Lightning weakness with physical Lightning weapons (Coral Sword + Strike / Thunder Slash) instead of spells, and summon Unicorn or wear Ribbon/Chouchou against Temptation.',
+    weakness: 'Lightning (avoid Lightning spells — Discharge counters magic even in Ch. 4 Undead!)',
+    keyAttacks: 'Discharge counter (party-wide Stun against magic, still active in the Ch. 4 Undead rematch), Undine Cry (Sap), Temptation (party-wide Confuse), Waterga / Tidal Wave (Ch. 4).',
+    tactics: 'Hit her Lightning weakness with physical Lightning weapons (Coral Sword + Strike / Thunder Slash) instead of spells in every encounter including Ch. 4 Undead, and summon Unicorn or wear Ribbon/Chouchou against Temptation.',
   },
   {
     id: 'boss-06',
@@ -69,7 +77,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Anima Grove (Ch. 3 — Memorist)',
     hp: '21,000 (reported)',
     weakness: 'Fire',
-    keyAttacks: 'Bite physical counter (Poison + Confuse), Pox (~600 dmg + DEF Down), Thwack, Roar.',
+    keyAttacks: 'Bite physical counter (Poison + Confuse), Pox (~600 damage + Defense Down), Thwack, Roar.',
     tactics: 'Focus Fire magic to minimize physical Bite counters, have Argy open with War Cry if fielding melee, and refresh Protect whenever Pox drops Defense.',
   },
   {
@@ -79,7 +87,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Tower of Trials Revisited (Ch. 3 — Ninja)',
     hp: '20,000 (reported)',
     weakness: 'None (vulnerable to Human-Killer weapons)',
-    keyAttacks: '2-phase fight — Phase 1 Ninjutsu & Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ AoE).',
+    keyAttacks: '2-phase fight — Phase 1 Ninjutsu & Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ party-wide).',
     tactics: 'The listed HP is for Mind Parasite, not the Elder you fight first. Equip Human-Killer weapons (Ogrekiller from Underwater Tunnel waterfall, Asura from Abyssal Shrine), keep Shell active, and heal immediately after Great Gale and Soul Purge.',
   },
 
@@ -92,6 +100,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     hp: '~7,200 HP',
     weakness: 'None (absorbs Lightning)',
     keyAttacks: 'Thunderbolt (heavy single-target), Sleep & Osmose counters, Judgment Bolt.',
+    stealOrDrop: 'Steal: Potion',
     tactics: 'Equip HP +20% (Red Mage Job Level 3) and Drowsy Ring on mages, inflict Slow, and burst with Magic Bomb 2 (Red Mage Job Level 11 or White Mage Job Level 7 + Black Mage Job Level 7) or non-Lightning -ra spells.',
   },
   {
@@ -101,8 +110,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Cave of Convulsion (Ch. 2 — Ranger)',
     hp: '~8,700 HP',
     weakness: 'Wind',
-    keyAttacks: 'High physical DEF, frequent counters to all attacks, Bear Hug (Sap), Body Slam (Confuse), Gaia’s Wrath.',
-    tactics: 'Run a mage-heavy lineup (2 Black Mages + Red/White Mage keeping Slow & Protect up) or Wind weapons to pierce his high physical DEF.',
+    keyAttacks: 'High Physical Defense, frequent counters to all attacks, Bear Hug (Sap), Body Slam (Confuse), Gaia’s Wrath.',
+    stealOrDrop: 'Steal: Ether',
+    tactics: 'Run a mage-heavy lineup (2 Black Mages + Red/White Mage keeping Slow & Protect up) or Wind weapons to pierce his high Physical Defense.',
   },
   {
     id: 'boss-11',
@@ -111,8 +121,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Glacial Cave (Ch. 2 — Bard)',
     hp: '12,000 (reported)',
     weakness: 'Fire',
-    keyAttacks: 'Self-Blizzara (heals + buffs MAG), Silence, Diamond Dust (~600 AoE).',
-    tactics: 'Keep Cura/Sylph ready for Diamond Dust and aggressively spam Fira so her MAG-buff cycle never snowballs.',
+    keyAttacks: 'Self-Blizzara (heals + boosts Magic), Silence, Diamond Dust (~600 party-wide).',
+    stealOrDrop: 'Steal: Ether',
+    tactics: 'Keep Cura/Sylph ready for Diamond Dust and aggressively spam Fira so her Magic-buff cycle never snowballs.',
   },
   {
     id: 'boss-12',
@@ -121,7 +132,8 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Cave of Perfervidity (Ch. 2 — Dark Knight)',
     hp: '16,000 (reported)',
     weakness: 'Ice',
-    keyAttacks: 'Whack (Confuse), Fira, Heat Up (telegraphs ~650 AoE Hellfire), Thwack.',
+    keyAttacks: 'Whack (Confuse), Fira, Heat Up (telegraphs ~650 party-wide Hellfire), Thwack.',
+    stealOrDrop: 'Steal: Ether',
     tactics: 'Top off HP immediately whenever Ifrit uses Heat Up and burst him down with Blizzara and Ice Knuckles (looted inside this cave).',
   },
   {
@@ -129,9 +141,10 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     name: 'Odin',
     category: 'Eidolon Boss',
     location: 'Odin’s Castle (Ch. 3 — Dancer)',
-    hp: '30,000 (reported)',
+    hp: '30,000 (reported; ~20,000 in JP guides)',
     weakness: 'Lightning',
-    keyAttacks: 'Gungnir (~1,400 single-target), Slice ’n Dice, 5-count (then 3-count after 2nd cast) countdown to Zantetsuken (critical HP / KO).',
+    keyAttacks: 'Gungnir (~1,400 single-target), Slice ’n Dice, 5-count (some guides note 3-count after 2nd cast) countdown to Zantetsuken (critical HP / KO).',
+    stealOrDrop: 'Steal: Ether',
     tactics: 'Time Matoya’s Cure Waltz / Curaja to resolve right after count 0 and hammer his Lightning weakness with Thundara between countdowns.',
   },
   {
@@ -141,8 +154,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Abyssal Shrine (Ch. 3 — Ninja)',
     hp: '36,000 (reported)',
     weakness: 'Lightning',
-    keyAttacks: 'Opening Tidal Wave (~1,600 AoE), Binding Attack (Paralyze), Waterga, Aqua Breath, Slow counter vs. physicals.',
-    tactics: 'Survive turn-1 Tidal Wave with Hi/X-Potions while your healer casts Haste, bring Paralyze cures, and exploit his low Magic DEF with Thundaga and Blast Knuckles.',
+    keyAttacks: 'Opening Tidal Wave (~1,600 party-wide), Binding Attack (Paralyze), Waterga, Aqua Breath, Slow counter vs. physicals.',
+    stealOrDrop: 'Steal: Potion',
+    tactics: 'Survive turn-1 Tidal Wave with Hi/X-Potions while your healer casts Haste, bring Paralyze cures, and exploit his low Magic Defense with Thundaga and Blast Knuckles.',
   },
   {
     id: 'boss-15',
@@ -151,7 +165,8 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Lufenia Ruins — Hall of Demons (Ch. 4 — Dark)',
     hp: '40,000 (reported)',
     weakness: 'Holy',
-    keyAttacks: 'Near-constant Mind Blast counters (Paralyze), Comet, Evil Messenger / Dark Breath (~1,600 AoE).',
+    keyAttacks: 'Near-constant Mind Blast counters (Paralyze), Comet, Evil Messenger / Dark Breath (~1,600 party-wide).',
+    stealOrDrop: 'Steal: Dry Ether',
     tactics: 'Maintain Shell and Haste, and keep Remedies / Basuna ready on a fast ally (or The Mask) to clear Paralyze counters while bursting with Flare and Comet.',
   },
   {
@@ -161,8 +176,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Castle of the Protector (beyond Mysidia Cavern Crystal Room, Ch. 4)',
     hp: '48,000 (reported)',
     weakness: 'Dark',
-    keyAttacks: 'Acts 2×/turn, Dispelga, Body Slam (Confuse), Shell counter vs. magic, Protect counter vs. physicals, Holy, Divine Wrath (~2,200 AoE).',
-    tactics: 'Skip buffing since Dispelga strips it; wear Confuse protection, keep HP above 2,400, and burst with Dark swords, Diabolos, Flare, and high-tier F-Abilities.',
+    keyAttacks: 'Acts 2×/turn, Dispelga, Body Slam (Confuse), Shell counter vs. magic, Protect counter vs. physicals, Holy, Divine Wrath (~2,200 party-wide).',
+    stealOrDrop: 'Steal: Dry Ether',
+    tactics: 'Skip buffing since Dispelga strips it; wear Confuse protection, keep HP above 2,400, and burst with Dark swords, Diabolos, Flare, and high-tier Fusion Abilities.',
   },
   {
     id: 'boss-17',
@@ -170,9 +186,10 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     category: 'Eidolon Boss',
     location: 'Mountain of the Father (Ch. 4 — Dark Gate north portal)',
     hp: '100,000 (reported)',
-    weakness: 'None',
-    keyAttacks: 'Countdown to Mega Flare (~4,000 unprotected), Tri-Breath (~2,000 AoE), Devil Claw counter (dispels buffs + random debuff incl. RES Down).',
-    tactics: 'Bring 2 healers — one dedicated to Curaga / Full Cure and a second dedicated to re-applying Shell / Mighty Wall immediately after Devil Claw dispels.',
+    weakness: 'No elemental weakness (Dragon-type — vulnerable to Dragon Killer weapons like Wyvern Lance, Durandal, and Dragon Beard)',
+    keyAttacks: 'Countdown to Mega Flare (~4,000 unprotected), Tri-Breath (~2,000 party-wide), Devil Claw counter (dispels buffs + random debuff including Magic Defense Down).',
+    stealOrDrop: 'Steal: Elixir',
+    tactics: 'Steal his Elixir early, equip Dragon Killer weapons (Wyvern Lance, Dragon Claws, Durandal, or Dragon Beard), and bring 2 healers — one dedicated to Curaga / Full Cure and a second dedicated to re-applying Shell / Mighty Wall immediately after Devil Claw dispels.',
   },
 
   // Endgame Story Bosses (18–21)
@@ -181,9 +198,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     name: 'Four Divine Generals',
     category: 'Endgame Boss',
     location: 'Castle Avalon (Ch. 4 — World of Dusk)',
-    hp: 'Cocytus ~65,000 · Shango ~70,000 · Imperio ~40,000 → Gehenna ~40,000',
+    hp: 'Cocytus ~65,000 · Shango ~70,000 · Imperio ~35,000–40,000 → Gehenna ~40,000',
     weakness: 'Cocytus: Fire (absorbs Ice) · Shango: None (absorbs Lightning) · Imperio: Dark · Gehenna: Holy',
-    keyAttacks: 'Cocytus: Shellshock → Arctic Reverb (~2,500+ AoE), Benumb (~3,000 + Stop). Shango: 2–3× hits (~2,000), Voltage Cross, Divine Storm (~2,500 AoE). Imperio/Gehenna: Shellshock → Divine Shot/Flare, then Comet counters, Blindga & Dark Star.',
+    keyAttacks: 'Cocytus: Shellshock → Arctic Reverb (~2,500+ party-wide), Benumb (~3,000 + Stop). Shango: 2–3× hits (~2,000), Voltage Cross, Divine Storm (~2,500 party-wide). Imperio/Gehenna: Shellshock → Divine Shot/Flare, then Comet counters, Blindga & Dark Star.',
     tactics: 'Run 2 Hasted healers (Hastega + Mighty Wall) to instantly reapply Shell after Shellshock. Against Imperio/Gehenna, swap Dark weapons to Holy mid-battle.',
   },
   {
@@ -193,7 +210,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'The Void — Four Realms (SW Despair, SE Suffering, NW Misery, NE Anguish)',
     weakness: 'None',
     keyAttacks: 'Despair: Quake & Caustic Spittle. Suffering: Enaero → ~3,000+ Aero & Blaster (Instant Death). Anguish: high Speed, Claw counters & Dark Breath. Misery: Bite, Roar & Pox.',
-    tactics: 'There is no in-game Bestiary, and HP is not confirmed for these four fights. Keep Mighty Wall and Hastega up throughout. Use magic or ranged skills and Instant Death protection against Suffering. Loot the Genji Helm, Moogle Coin, Genji Armor, and Masamune before leaving World of Anguish.',
+    tactics: 'There is no in-game Bestiary, and HP is not confirmed across English guides for these four fights. Keep Mighty Wall and Hastega up throughout. Use magic or ranged skills and Instant Death protection against Suffering. Loot the Genji Helm, Moogle Coin, Genji Armor, and Masamune before leaving World of Anguish.',
   },
   {
     id: 'boss-20',
@@ -203,7 +220,7 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'The Dark Gate (Ch. 4 — The Void)',
     hp: '~110,000 HP',
     weakness: 'None',
-    keyAttacks: 'Extended scripted color-shift Gravity phase (unkillable until final shift completes), post-shift Jump (4,000+) & Buffet (3,000 AoE + Stun).',
+    keyAttacks: 'Extended scripted color-shift Gravity phase (unkillable until final shift completes), post-shift Jump (4,000+) & Buffet (3,000 party-wide + Stun).',
     tactics: 'Hold steady with buffs and light heals during the scripted Gravity color shifts. Once the final shift ends, unload Final Heaven, Phantom Rush, and Midareyuki while keeping Full Cure / Argy ready.',
   },
   {
@@ -212,9 +229,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     spoilerAlias: 'Final Dimensional Boss',
     category: 'Endgame Boss',
     location: '[[SPOILER:Final Dimension: Edge & Throne|World of Nil: Edge & Throne]] (Ch. 4 Finale)',
-    hp: 'Phase 1 [[SPOILER:the Betrayer|Elgo]]: 131,072 HP · Final Form: 200,000 HP',
+    hp: 'Phase 1 [[SPOILER:the Betrayer|Elgo]]: ~131,072 HP (reported in English guides; JP guides list 60,000 + 60,000 = 120,000 HP) · Final Form: ~200,000 HP',
     weakness: 'Phase 1: None · Final Form varies (Dark: Holy · Light: Dark · Normal: Neutral)',
-    keyAttacks: 'Phase 1: Flare, Holy, Comet, Pandora’s Box (Fire/Ice+Stop/Lightning+Stun), Ultima (~3,000–4,000 AoE). Final Form: Grand Wall (~3,000), Eclipse (Curse/Gradual Petrify), Black Hole (party dispel), White Form (5,000 heal + buffs), <50% HP 10000 G’s → Big Bang (~4,500 AoE + Sap).',
+    keyAttacks: 'Phase 1: Flare, Holy, Comet, Pandora’s Box (Fire/Ice+Stop/Lightning+Stun), Ultima (~3,000–4,000 party-wide). Final Form: Grand Wall (~3,000), Eclipse (Curse/Gradual Petrify), Black Hole (party dispel), White Form (5,000 heal + buffs), <50% HP 10000 G’s → Big Bang (~4,500 party-wide + Sap).',
     tactics: 'Lv. 70+ with 2 healers (Seer w/ Full Cure + Mega Raise & Summoner w/ Argy to heal + re-buff right after Black Hole), Hermes’ Sandals, Tetra Bangles, Mighty Wall, Hastega, and neutral or form-swapped weapons.',
   },
 
@@ -225,9 +242,10 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     category: 'Postgame Superboss',
     location: 'Gladiators’ Hall — Left Door (Postgame; Void Castle Lux NW Moogle Room)',
     hp: '270,000 HP (Max Lv. 6; scales Lv. 1 → Lv. 6)',
-    weakness: 'None (very high DEF at Lv. 6)',
-    keyAttacks: 'Acts 2×/turn; Bite physical counter (Poison + Confuse); Brain Crush magic counter (Berserk + Confuse); Roar (Stun); Quake; <50% HP Temblor (~5,000+ AoE + Stun, long recovery).',
-    tactics: 'Run a Draw Attacks tank with Heroic Shield/Ribbon, keep Mighty Wall + Hastega active, pierce its massive Lv. 6 DEF with Final Heaven + Doublecast Meteor (Magic Font), and keep Full Cure / White Wind / Argy ready for Temblor. Drops 1–3 Adamantite.',
+    weakness: 'None (very high Physical Defense at Lv. 6)',
+    keyAttacks: 'Acts 2×/turn; Bite physical counter (Poison + Confuse); Brain Crush magic counter (Berserk + Confuse); Roar (Stun); Quake; <50% HP Temblor (~5,000+ party-wide + Stun, long recovery).',
+    stealOrDrop: 'Drop: 1–3 Adamantite',
+    tactics: 'Run a Draw Attacks tank with Heroic Shield/Ribbon, keep Mighty Wall + Hastega active, pierce its massive Lv. 6 Defense with Final Heaven + Doublecast Meteor (Magic Font), and keep Full Cure / White Wind / Argy ready for Temblor. Drops 1–3 Adamantite.',
   },
   {
     id: 'boss-23',
@@ -236,8 +254,9 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Gladiators’ Hall — Right Door (Postgame; Void Castle Lux NW Moogle Room)',
     hp: '200,000 HP (Max Lv. 6; scales Lv. 1 → Lv. 6)',
     weakness: 'None (extreme Speed & Evasion at Lv. 6)',
-    keyAttacks: 'Multi-hit fixed 1000 Needles (+ Stun; counters nearly every hit with 1× 1000 Needles), 10000 Needles (10× 1000), massive AoE physical Knockdown (can double-cast at low HP).',
-    tactics: 'Skip Shell — maintain Protect + back row for Knockdown! Use 100%-accurate Fusion Abilities (Final Heaven, Phantom Rush, Midareyuki, Gigaflare) instead of miss-prone spells, bring 2 fast healers, and DPS-race its low-HP phase. Drops 1–3 Moogle Coins (infinite JP).',
+    keyAttacks: 'Multi-hit fixed 1000 Needles (+ Stun; counters nearly every hit with 1× 1000 Needles), 10000 Needles (10× 1000), massive party-wide physical Knockdown (can double-cast at low HP).',
+    stealOrDrop: 'Drop: 1–3 Moogle Coins',
+    tactics: 'Skip Shell — maintain Protect + back row for Knockdown! Use 100%-accurate Fusion Abilities (Final Heaven, Phantom Rush, Midareyuki, Gigaflare) instead of miss-prone spells, bring 2 fast healers, and race down its low-HP phase. Drops 1–3 Moogle Coins (infinite JP).',
   },
   {
     id: 'boss-24',
@@ -246,7 +265,8 @@ export const BESTIARY_ENTRIES: BossBestiaryEntry[] = [
     location: 'Gladiators’ Hall — Center Door (Postgame; guards 12-item Vault)',
     hp: '360,000 HP (Max Lv. 6; scales Lv. 1 → Lv. 6)',
     weakness: 'None',
-    keyAttacks: '>50% HP Magic Phase: chaotic 2–3× Ultima, Holy, Meteor, Blaster (Paralyze/Death). At 50% HP: Soul Despair (<10 HP to all) → fixed Physical Phase: Light Pillar (9,999 KO) → Terra Break (16 random hits) → Omega Drive (heavy single-target + AoE) → Dispelga → 2× attacks.',
+    keyAttacks: '>50% HP Magic Phase: chaotic 2–3× Ultima, Holy, Meteor, Blaster (Paralyze/Death). At 50% HP: Soul Despair (<10 HP to all) → Physical Phase: Light Pillar (9,999 KO) → Terra Break (16 random hits) → Omega Drive (heavy single-target + hits all allies) → Dispelga → 2× attacks.',
+    stealOrDrop: 'Reward: 1 Vault chest per win',
     tactics: 'Lv. 99 + max HP/SPD, Ribbons/Heroic Shield, Hermes’ Sandals. Use a Dark Knight with Draw Attacks to eat Light Pillar & Terra Break, prioritize Shell in Phase 1 and Protect + Defend ahead of Omega Drive in Phase 2, and break 9,999 with Ultima Weapon + War Cry + Final Heaven. Pick 1 Vault item per win!',
   },
 ];
@@ -257,3 +277,1649 @@ export const SUPERBOSS_SCALING_NOTES: string[] = [
   'Gladiators’ Hall Exclusive Shop: The postgame hall houses the ONLY merchant in the game selling Elixirs (50,000 gil) and Fuuga Shurikens (50,000 gil), alongside a Recovery Pot, Save Point, Dwarf Adamantite Armorer, and Moogle JP Exchanger (1 Moogle Coin = +3 JP to all 8 heroes).',
   'Optimal Postgame Kill Order: Win early Lv. 1–2 Ω Weapon fights for Ultima Weapon (breaks 9,999!) and Heroic Shield + Ribbons/Hermes’ Sandals, forge Adamant Armor/Vest/Shield from Adamantoise, and farm Gigantuar Moogle Coins to reach 204 JP (6-slot Jobless) before tackling Lv. 6 Ω Weapon.',
 ];
+
+// ============================================================================
+// Zone-by-Zone Ordinary Enemy, Steal & Rare-Drop Encyclopedia (42 Zones)
+// Covering all 16 WALKTHROUGH_STOPS (wt-01 through wt-16).
+// Ordinary enemy HP totals are omitted because FFD has no in-game Bestiary
+// and displays no enemy HP values in battle.
+// ============================================================================
+
+export const ZONE_BESTIARY_ENTRIES: ZoneBestiaryEntry[] = [
+  // Stop 1 — wt-01-prologue-lux
+  {
+    id: 'zone-01',
+    stopId: 'wt-01-prologue-lux',
+    actId: 'prologue-ch1',
+    actLabel: 'Prologue: Lux & Crystal Temple',
+    zoneName: 'Lux Overworld, Below Castle Lux, Northern Cave & Crystal Temple',
+    partyTag: 'Shared',
+    oneVisitWarning: 'Below Castle Lux cannot be revisited once you leave the Prologue, though it has no exclusive steals or rare drops (Thief is not unlocked yet).',
+    highlights: 'Bring Antidotes and Maiden’s Kiss before entering Northern Cave, and keep Fire spells ready for physical-immune Red Mousses inside the Crystal Temple.',
+    enemies: [
+      {
+        name: 'Killer Bee & Death Flower',
+        weaknessAndThreats: 'Lux Overworld. Killer Bee is weak to Wind and uses Poison Barb and Death Needle (critical HP). Death Flower is weak to Fire and counters non-physicals with Pollen (Blind).',
+        drops: 'Death Flower: Eye Drops · Goblin / Leaf Bunny: Potion (rare Leather Hat / Hi-Potion)',
+      },
+      {
+        name: 'Wererat, Alacran & Steel Bat',
+        weaknessAndThreats: 'Below Castle Lux. Wererat and Alacran inflict Poison/Venom; Steel Bat is weak to Fire and Wind and drains HP with Bloodfeast.',
+        drops: 'Wererat / Alacran: Antidote (Alacran rare: Hi-Potion) · Steel Bat: Potion',
+      },
+      {
+        name: 'Python, Gigantoad & Carbuncle',
+        weaknessAndThreats: 'Northern Cave. Python and Gigantoad (plus Ankheg) are weak to Ice; Gigantoad casts Toad. Carbuncle has high Physical Defense and uses party-wide Sleep (Gaze).',
+        drops: 'Gigantoad: Maiden’s Kiss',
+      },
+      {
+        name: 'Red Mousse',
+        weaknessAndThreats: 'Crystal Temple. Virtually immune to physical attacks and weak to Fire — finish it with Fire (or any elemental spell).',
+      },
+      {
+        name: 'Cursed Bronze',
+        weaknessAndThreats: 'Crystal Temple. High Physical Defense, weak to Lightning, and uses Cursed Gaze.',
+        drops: 'Common: Potion · Rare: Bronze Hauberk',
+      },
+      {
+        name: 'Stunner, Imp & Vassago',
+        weaknessAndThreats: 'Crystal Temple. Stunner inflicts Paralyze; Imp spawns in the back row and casts Confuse; Vassago is weak to Holy/Light and casts Fire.',
+        drops: 'Stunner: Potion / rare Tent · Imp: Sacred Candle / rare Leather Shoes · Vassago: Potion / rare Dagger',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 2 — wt-02-ch1-reckoning
+  {
+    id: 'zone-02',
+    stopId: 'wt-02-ch1-reckoning',
+    actId: 'prologue-ch1',
+    actLabel: 'Ch. 1: Reckoning',
+    zoneName: 'Mt. Lux & Crystal Temple (Nacht’s Route)',
+    partyTag: 'Dark',
+    oneVisitWarning: 'Mt. Lux is crossed once before the world splits into Light and Dark; Thief is not yet unlocked during Nacht’s climb.',
+    highlights: 'Killer Mantis and Bomb are the biggest early spikes — heal immediately if Antares lands Death Needle and burst Bombs before low-HP Self-Destruct.',
+    enemies: [
+      {
+        name: 'Cockatrice & Basilisk',
+        weaknessAndThreats: 'Cockatrice is weak to Wind; both inflict Gradual Petrify with Beak or Petrifying Gaze. Carry Golden Needles.',
+        drops: 'Cockatrice: Golden Needle / rare Feathered Cap · Basilisk: Potion / rare Iron Bangle',
+      },
+      {
+        name: 'Bomb & Killer Mantis',
+        weaknessAndThreats: 'Bomb is weak to Wind and uses Self-Destruct at low HP. Killer Mantis is the deadliest mountain foe, hitting twice hard with Kama.',
+        drops: 'Killer Mantis: Potion / rare Phoenix Down · Hobgoblin: Potion / rare Iron Bangle',
+      },
+      {
+        name: 'Antares',
+        weaknessAndThreats: 'Uses Death Needle (drops an ally to critical HP) and Poison Barb.',
+      },
+      {
+        name: 'Mud Golem & Lesser Lopros',
+        weaknessAndThreats: 'Crystal Temple (Nacht). Mud Golem is weak to Fire and uses Headbutt (Confuse); Lesser Lopros is weak to Wind and uses Blight Wing.',
+        drops: 'Mud Golem: Tent / rare Bronze Armor · Lesser Lopros: Potion / rare Main Gauche',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-03',
+    stopId: 'wt-02-ch1-reckoning',
+    actId: 'prologue-ch1',
+    actLabel: 'Ch. 1: Reckoning',
+    zoneName: 'Mt. Liene & Castle Liene',
+    partyTag: 'Light',
+    highlights: 'Thief unlocks here! Farm Hi-Potions from Gargoyles and Lamias, and watch for Statue’s rare Giant’s Armlet drop inside Castle Liene.',
+    enemies: [
+      {
+        name: 'Lamia',
+        weaknessAndThreats: 'Mt. Liene. Weak to Fire and vulnerable to Toad. Casts Confuse, counters physical hits with Constrict, and counters non-physicals with Entice (Confuse).',
+        steal: 'Hi-Potion',
+        drops: 'Common: Maiden’s Kiss · Rare: Remedy',
+      },
+      {
+        name: 'Flamehound & Lesser Lopros',
+        weaknessAndThreats: 'Mt. Liene. Flamehound absorbs Fire and is weak to Ice; Lesser Lopros is weak to Wind.',
+        steal: 'Hi-Potion (both; Mud Golem: Tent · Hobgoblin: Leather Shoes)',
+        drops: 'Lesser Lopros: Potion / rare Main Gauche',
+      },
+      {
+        name: 'Yellow Jelly',
+        weaknessAndThreats: 'Castle Liene. Extreme Physical Defense; weak to Lightning and vulnerable to Toad — kill with Thunder spells.',
+      },
+      {
+        name: 'Gargoyle',
+        weaknessAndThreats: 'Castle Liene. Weak to Holy/Light; counters physical hits with Wing. Prime early Hi-Potion steal target.',
+        steal: 'Hi-Potion',
+      },
+      {
+        name: 'Statue',
+        weaknessAndThreats: 'Castle Liene. High Physical Defense, weak to Lightning, vulnerable to Mini; uses Petrifying Gaze and Whack (Confuse).',
+        steal: 'Hi-Potion',
+        drops: 'Common: Golden Needle · Rare: Giant’s Armlet (major early-game drop!)',
+      },
+      {
+        name: 'Phalanx & Sergeant',
+        weaknessAndThreats: 'Castle Liene. Phalanx deals heavy Takedown and Roundhouse (Stun) damage.',
+        drops: 'Phalanx: Bronze Shield / rare Battleaxe · Sergeant: Hi-Potion / rare Bronze Helm',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-04',
+    stopId: 'wt-02-ch1-reckoning',
+    actId: 'prologue-ch1',
+    actLabel: 'Ch. 1: Reckoning',
+    zoneName: 'Imperial Warship',
+    partyTag: 'Dark',
+    oneVisitWarning: 'One-visit dungeon! Once you finish the warship sequence after Baugauven, you can never board it again — steal Broadswords and Rods and loot every chest before escaping.',
+    highlights: 'Every human Imperial soldier aboard the ship is vulnerable to Toad and Mini; Silence Battlemages so they cannot cast party-wide Fire or Toad.',
+    enemies: [
+      {
+        name: 'Sergeant Major & Swordsman',
+        weaknessAndThreats: 'Vulnerable to Toad and Mini. Swordsman always counters and uses Pommel (Paralyze); Sergeant Major may flee.',
+        steal: 'Sergeant Major: Broadsword',
+        drops: 'Common: Broadsword · Rare: Iron Sword',
+      },
+      {
+        name: 'Battlemage',
+        weaknessAndThreats: 'Casts Poison, Toad, and single/party Fire; vulnerable to Silence, Toad, and Mini.',
+        steal: 'Rod',
+        drops: 'Common: Cotton Robe · Rare: Metal Rod',
+      },
+      {
+        name: 'Cavalier',
+        weaknessAndThreats: 'Heavy Takedown physicals; vulnerable to Toad and Mini.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Bronze Armor · Rare: Iron Armor',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 3 — wt-03-ch2-dragoon
+  {
+    id: 'zone-05',
+    stopId: 'wt-03-ch2-dragoon',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dragoon (Light)',
+    zoneName: 'Cave to Deist & Deist Hidden Cave',
+    partyTag: 'Light',
+    highlights: 'Home to the first Colored-Tail monster (Chimera in the empty B1F side room) and Deist’s hidden Avenger cave — note that Sleep Blade and Protect Bangle are inside Avenger’s chests, not monster drops.',
+    enemies: [
+      {
+        name: 'Pineapple',
+        weaknessAndThreats: 'Weak to Wind. Below roughly half HP it counters attacks with Self-Destruct (dealing damage equal to total damage taken so far); Steal and Mug do not trigger the counter.',
+      },
+      {
+        name: 'Tunneler, Cait Sith & Cave Turtle',
+        weaknessAndThreats: 'Tunneler counters with Earthquake; Cait Sith is weak to Fire and casts Confuse (wear Headbands); Cave Turtle has high Physical Defense and is weak to Ice.',
+        drops: 'Tunneler: Hi-Potion / rare Ether · Cait Sith: Antidote / rare Remedy · Cave Turtle: Tent / rare Iron Armlet',
+      },
+      {
+        name: 'Chimera (Rare Tail Monster)',
+        weaknessAndThreats: 'Empty side room on B1F above the save point. Uses Roar, Claw, Tail, Fang, and Aqua Breath (halves Fire, Ice, and Lightning in Ch. 2).',
+        steal: 'Ether',
+        drops: 'Common: Small Fang · Rare: Red Tail (trade for Blood Lance)',
+      },
+      {
+        name: 'Avenger',
+        weaknessAndThreats: 'Deist town hidden cave. Libra lies about weaknesses (it has none); counters based on your attack type and casts Quake upon defeat! Guards the Sleep Blade and Protect Bangle chests.',
+        steal: 'Potion',
+        drops: 'Common: Potion · Rare: Remedy',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-06',
+    stopId: 'wt-03-ch2-dragoon',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dragoon (Light)',
+    zoneName: 'Dragon Valley & Cave of Fulmination (Ramuh)',
+    partyTag: 'Light',
+    highlights: 'Ogres in both zones are prime rare Giant’s Armlet targets. Watch out in Cave of Fulmination: its Flamehound variant resists Lightning rather than Fire!',
+    enemies: [
+      {
+        name: 'Ogre',
+        weaknessAndThreats: 'Dragon Valley & Cave of Fulmination. Heavy Takedown and Body Slam; easily neutralized with Mini.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Hi-Potion · Rare: Giant’s Armlet',
+      },
+      {
+        name: 'Zuu & Stinger',
+        weaknessAndThreats: 'Dragon Valley. Both are weak to Wind (Dragoon Jump shines). Zuu uses Blight Wing; Stinger is fast with Poison Barb and Death Needle.',
+        steal: 'Zuu: Hi-Potion',
+        drops: 'Zuu: Phoenix Down / rare Elixir · Stinger / Sidewinder: Antidote / rare Remedy',
+      },
+      {
+        name: 'Flamehound (Lightning Variant) & Dynamine',
+        weaknessAndThreats: 'Cave of Fulmination. This Flamehound resists Lightning and uses Bolt; Dynamine has high Physical Defense, absorbs Lightning, and can Self-Destruct.',
+        drops: 'Dynamine: Golden Needle',
+      },
+      {
+        name: 'Thunder Harpy & Mindflayer',
+        weaknessAndThreats: 'Cave of Fulmination. Thunder Harpy is weak to Wind, resists Lightning, and uses Thunder Breath + Paralyze; Mindflayer casts Mind Blast (Paralyze + Sap) and party-wide -ra spells (vulnerable to Toad and Instant Death).',
+        steal: 'Thunder Harpy: Hi-Potion',
+        drops: 'Mindflayer: Potion / rare Ether',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-07',
+    stopId: 'wt-03-ch2-dragoon',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dragoon (Light)',
+    zoneName: 'Highwind Tower',
+    partyTag: 'Light',
+    highlights: 'Bring magic for physical-immune Balrogs and avoid casting spells at Liliths unless you want an instant Petrify + Full Heal counter.',
+    enemies: [
+      {
+        name: 'Balrog',
+        weaknessAndThreats: 'Immune to physical damage; casts Fira and Confuse — eliminate with spells or elemental skills.',
+        drops: 'Common: Sacred Candle · Rare: Leather Shoes',
+      },
+      {
+        name: 'Lilith',
+        weaknessAndThreats: 'Spawns in the back row and is weak to Fire. Uses Entice (Confuse), counters physicals with Constrict (Paralyze), and counters magic with Embrace (Full Heal + Instant Petrify!).',
+        drops: 'Common: Maiden’s Kiss · Rare: Remedy',
+      },
+      {
+        name: 'Bone Dragon & Lesser Demon',
+        weaknessAndThreats: 'Bone Dragon is Undead (weak to Fire and Holy/Light), uses Venom Breath and Cursed Gaze, and is vulnerable to Confuse. Lesser Demon is weak to Holy/Light and casts Sleep and Silence.',
+        steal: 'Lesser Demon: Golden Needle',
+      },
+      {
+        name: 'Wyvern',
+        weaknessAndThreats: 'Weak to Wind; uses Fire Breath. Great target for Dragoon Jump.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Potion · Rare: Dry Ether',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 4 — wt-04-ch2-ranger
+  {
+    id: 'zone-08',
+    stopId: 'wt-04-ch2-ranger',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Ranger (Dark)',
+    zoneName: 'Sunken Ship & Mt. Verde',
+    partyTag: 'Dark',
+    oneVisitWarning: 'The Sunken Ship is a one-visit intro sequence with two scripted Blood Sucker fights — stick strictly to physical attacks so they never counter with Constrict.',
+    highlights: 'Mt. Verde reintroduces Yellow Jellies (use Lightning) and Gargoyles (farmable Hi-Potions) alongside Tokudaias that counter physicals with Needles.',
+    enemies: [
+      {
+        name: 'Blood Sucker',
+        weaknessAndThreats: 'Sunken Ship (scripted ×2). Weak to Lightning, BUT counters magic and non-physical skills with Constrict (Paralysis)! Use physical attacks only, and heal through its 1–3× hits and Sticky Goo (Slow).',
+      },
+      {
+        name: 'Tokudaia & Megalodoth',
+        weaknessAndThreats: 'Mt. Verde. Tokudaia has high Physical Defense and counters physicals with Needles; Megalodoth’s Fang ignores Physical Defense.',
+        steal: 'Tokudaia: Golden Needle',
+        drops: 'Tokudaia: Golden Needle · Megalodoth: Potion / rare Hi-Potion',
+      },
+      {
+        name: 'Yellow Jelly & Gargoyle',
+        weaknessAndThreats: 'Mt. Verde. Yellow Jelly is virtually immune to physicals and weak to Lightning; Gargoyle counters physicals with Wing.',
+        steal: 'Gargoyle: Hi-Potion',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-09',
+    stopId: 'wt-04-ch2-ranger',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Ranger (Dark)',
+    zoneName: 'Mazewood',
+    partyTag: 'Dark',
+    highlights: 'Two marquee rare finds live here: the one-time Skull Eater (guaranteed Elven Bangle!) and Torosaurus in the empty clearing left of the save point (Green Tail).',
+    enemies: [
+      {
+        name: 'Skull Eater (One-Time Roaming Wolf)',
+        weaknessAndThreats: 'Has 1 HP with sky-high Evasion and Physical Defense. Uses Defense-ignoring Incisors (~2,000 front-row / ~1,000 back-row damage) and splits into 5 if hit by Throw or certain skills. Safe kill tactic: cast Toad on a fast ally and attack for a guaranteed 1 damage!',
+        drops: 'Guaranteed (100%): Elven Bangle',
+      },
+      {
+        name: 'Torosaurus (Rare Tail Monster)',
+        weaknessAndThreats: 'Empty side clearing left of the save point. Acts twice per turn, opens with Reflect, and uses party-wide Roar, Impale, and Thunder Breath.',
+        steal: 'Potion',
+        drops: 'Common: Large Fang · Rare: Green Tail (trade for Auto Crossbow)',
+      },
+      {
+        name: 'Happy Bunny',
+        weaknessAndThreats: 'Spawns alongside Zombies and casts Cura (which damages Undead Zombies!).',
+        steal: 'Phoenix Down',
+        drops: 'Common: Remedy · Rare: Healing Staff',
+      },
+      {
+        name: 'Dark Wolf, Dark Bear & Dark Eagle',
+        weaknessAndThreats: 'Cannot be fled from, but all Dark beasts are vulnerable to Confuse.',
+        steal: 'Dark Wolf: Cottage · Dark Bear: Hi-Potion',
+        drops: 'Dark Bear: Ether / rare Small Fang',
+      },
+      {
+        name: 'Treant, Mantrap & Zombie',
+        weaknessAndThreats: 'All weak to Fire — sweep formations cleanly with Fira.',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-10',
+    stopId: 'wt-04-ch2-ranger',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Ranger (Dark)',
+    zoneName: 'Cave to Yggdrasil, Cave of Convulsion (Titan) & Yggdrasil',
+    partyTag: 'Dark',
+    highlights: 'Dark Mages in Cave of Convulsion and Yggdrasil are prime targets — steal Ice Rods and hunt their drop-exclusive Diviner’s Robe while silencing them with Aim: Mouth.',
+    enemies: [
+      {
+        name: 'White Mousse & Red Soul',
+        weaknessAndThreats: 'Cave to Yggdrasil. White Mousse has extreme Physical Defense, is weak to Ice, and is vulnerable to Toad. Red Soul is weak to Ice and uses Cursed Gaze.',
+        steal: 'White Mousse: Hi-Potion',
+      },
+      {
+        name: 'Dark Mage',
+        weaknessAndThreats: 'Cave of Convulsion & Yggdrasil. Always back-row with high Physical Defense; casts party-wide Blizzara, Drain, and Sleep — silence immediately with Gramps’s Aim: Mouth.',
+        steal: 'Ice Rod',
+        drops: 'Common: Eye Drops · Rare: Diviner’s Robe (drop-exclusive robe!)',
+      },
+      {
+        name: 'Elf Toad & Ogre',
+        weaknessAndThreats: 'Cave of Convulsion. Elf Toad is weak to Ice and counters non-physicals with Toadsong (Sleep/Toad); Ogre is vulnerable to Mini.',
+        steal: 'Hi-Potion (both)',
+        drops: 'Ogre: Hi-Potion / rare Giant’s Armlet',
+      },
+      {
+        name: 'Black Widow & Stinger',
+        weaknessAndThreats: 'Yggdrasil. Black Widow is weak to Lightning and casts Web (Slow); Stinger is weak to Wind and uses Death Needle.',
+        steal: 'Black Widow: Phoenix Down',
+        drops: 'Black Widow: Antidote or Potion / rare Ether',
+      },
+      {
+        name: 'Green Keeper (Scripted Miniboss ×3)',
+        weaknessAndThreats: 'Regenerates every turn via Natural Healing and counters magic with Osmose. Slow works on the first two fights, but do NOT cast Slow on the 3rd fight in Yggdrasil (counters with Haste).',
+        steal: 'Ether',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 5 — wt-05-ch2-bard
+  {
+    id: 'zone-11',
+    stopId: 'wt-05-ch2-bard',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Bard (Light)',
+    zoneName: 'Pirate Hideout, Mt. Rusalka & Rusalka Sewers',
+    partyTag: 'Light',
+    highlights: 'Bring Lightning for Pirate Hideout, Wind/Jump for Mt. Rusalka’s Wyrms and Rukhs, and passive Counter for the Toad-locked Rusalka Sewers.',
+    enemies: [
+      {
+        name: 'Siren & Devourer',
+        weaknessAndThreats: 'Pirate Hideout. All cave monsters except Birostris are weak to Lightning and immune to Water. Siren casts Entice (Confuse) and Silence; Devourer strikes 1–3× per turn.',
+        steal: 'Devourer: Tent · Birostris / Amoeba / Vicious Clam: Hi-Potion · Pirate: Bandana',
+        drops: 'Siren: Halberd / rare Mythril Spear · Devourer: Tent / rare Hi-Potion',
+      },
+      {
+        name: 'Elm Gigas, Diorite & Wyrm',
+        weaknessAndThreats: 'Mt. Rusalka (plus Rukh on the overworld). Mandrake, Plant Spider, and Big Horn are weak to Fire; Wyrm and Rukh are weak to Wind; Diorite has high Physical Defense and Petrifying Gaze.',
+        steal: 'Elm Gigas / Wyrm / Rukh / Big Horn: Hi-Potion · Diorite: Golden Needle',
+        drops: 'Elm Gigas: rare Poison Knuckles · Diorite: Golden Needle',
+      },
+      {
+        name: 'Bee, Mouse & Snake (Rusalka Sewers)',
+        weaknessAndThreats: 'Your party is forced into Toad status (passive Counter still activates!). Bees and Mice have tiny single-digit HP; Snake flees almost immediately.',
+        drops: 'Snake: rare Small Fang',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-12',
+    stopId: 'wt-05-ch2-bard',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Bard (Light)',
+    zoneName: 'Forest of the Fey & Glacial Cave (Shiva)',
+    partyTag: 'Light',
+    highlights: 'Steal Poison Knuckles from Killer Tigers in Forest of the Fey, then bring Fire spells to melt nearly every monster in Glacial Cave.',
+    enemies: [
+      {
+        name: 'Killer Tiger & Killer Wolf',
+        weaknessAndThreats: 'Forest of the Fey. Killer Tiger inflicts Confuse (Whack) and Sap; Killer Wolf uses Defense-ignoring Fang and counters with Rage.',
+        steal: 'Killer Tiger: Poison Knuckles · Killer Wolf: Hi-Potion',
+        drops: 'Killer Tiger / Killer Wolf: Cat Claws (rare) · Grizzly Bear: Hi-Potion / Poison Knuckles',
+      },
+      {
+        name: 'Gilbird',
+        weaknessAndThreats: 'Forest of the Fey. Absorbs all elements, casts party-wide Stop (Restful Refrain) and Sleep (Lovely Lullaby), and flees — defeating it yields 1,000 gil.',
+        steal: 'Golden Needle',
+      },
+      {
+        name: 'Ice Flan & Freezeflower',
+        weaknessAndThreats: 'Glacial Cave. Weak to Fire. Ice Flan has high Physical Defense and casts Blizzara; Freezeflower pairs Blizzara with Pollen (Blind).',
+        steal: 'Ice Flan: Ice Rod',
+        drops: 'Freezeflower: Remedy',
+      },
+      {
+        name: 'Cursed Silver, Ice Golem & Ice Beast',
+        weaknessAndThreats: 'Glacial Cave. Cursed Silver is weak to Lightning (Cursed Gaze). Ice Golem and Ice Beast are weak to Fire; Ice Golem heals itself with Blizzara (Confuse works) and Ice Beast uses Blizzard Breath.',
+        steal: 'Cursed Silver: Phoenix Down · Ice Golem: Sacred Candle · Ice Lizard / Lukhavi: Hi-Potion',
+        drops: 'Cursed Silver: Sacred Candle / rare Silver Hauberk · Ice Golem: Mythril Armor',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-13',
+    stopId: 'wt-05-ch2-bard',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Bard (Light)',
+    zoneName: 'Underwater Temple',
+    partyTag: 'Light',
+    highlights: 'Most temple monsters melt to Lightning, while 4F’s empty side room hides Aqua Rex (Blue Tail) and Oceanus holds the drop-exclusive Aqua Rod.',
+    enemies: [
+      {
+        name: 'Aqua Rex (Rare Tail Monster)',
+        weaknessAndThreats: 'Empty side room on 4F above the save point. Uses Claw, party-wide Rage, and Bite (Poison + Confuse), and counters physical hits.',
+        steal: 'Potion',
+        drops: 'Common: Large Fang · Rare: Blue Tail (trade for Mermaid’s Harp)',
+      },
+      {
+        name: 'Oceanus',
+        weaknessAndThreats: 'No elemental weakness, but vulnerable to Mini — shrink it first, then finish with Jump or Aurablast.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Mallet · Rare: Aqua Rod (drop-exclusive rod!)',
+      },
+      {
+        name: 'Sahagin & Sea Snake',
+        weaknessAndThreats: 'Weak to Lightning. Sahagin uses Defense-ignoring Impale (Sleep/Stop work); Sea Snake inflicts Poison and counters with Constrict.',
+        steal: 'Hi-Potion',
+        drops: 'Sahagin: Trident / rare Mythril Spear · Conus: Tent / rare Mythril Armlet',
+      },
+      {
+        name: 'Torpid Bomb & Water Scorpion',
+        weaknessAndThreats: 'Torpid Bomb is weak to Wind and can Self-Destruct for heavy damage; Water Scorpion uses Death Needle and Poison Barb.',
+        steal: 'Torpid Bomb: Phoenix Down',
+      },
+      {
+        name: 'Nereid (Scripted Miniboss ×4)',
+        weaknessAndThreats: 'Weak to Lightning; casts party-wide Blizzara and Temptation (party-wide Confuse). Equip Headbands and cure Confuse right away.',
+        steal: 'Hi-Potion',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 6 — wt-06-ch2-dark-knight
+  {
+    id: 'zone-14',
+    stopId: 'wt-06-ch2-dark-knight',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dark Knight (Dark)',
+    zoneName: 'Umberwood & West Circular Plains',
+    partyTag: 'Dark',
+    highlights: 'Steal Silver Bangles from Umberwood Ghouls, then fly the Black Chocobo to the circular peninsula northwest of Umberwood to hunt Gorging Bunny for the Grey Tail.',
+    enemies: [
+      {
+        name: 'Gorging Bunny (Rare Tail Monster)',
+        weaknessAndThreats: 'Circular peninsula northwest of Umberwood via Black Chocobo. Immune to Slow with sky-high Evasion and Magic Evasion — use Aim: Precise Shot or Dropkick! Uses party-wide Tail, Bite (Poison + Confuse), and heavy Bloodfeast.',
+        steal: 'Potion',
+        drops: 'Common: Small Fang · Rare: Grey Tail (trade for Valhalla)',
+      },
+      {
+        name: 'Ghoul & Fangpuller',
+        weaknessAndThreats: 'Umberwood. Undead weak to Fire and Holy/Light.',
+        steal: 'Ghoul: Silver Bangle · Fangpuller: Hi-Potion',
+        drops: 'Ghoul: Potion / rare Silver Hauberk · Fangpuller: Spear / rare Halberd',
+      },
+      {
+        name: 'Shroomer, Ent & Bigbear',
+        weaknessAndThreats: 'Umberwood. Shroomer and Ent are weak to Fire (Ent casts Confuse and Drain); Bigbear’s Bear Hug ignores Physical Defense and inflicts Sap.',
+        drops: 'Shroomer: Hi-Potion / rare Gaia Hat',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-15',
+    stopId: 'wt-06-ch2-dark-knight',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dark Knight (Dark)',
+    zoneName: 'Cave of Dread',
+    partyTag: 'Dark',
+    highlights: 'CRITICAL MAGIC-KILL RULE: Outcast, Cruller, and Death Crawler regenerate every time they drop to 0 HP unless finished by Magic, Healing spells/Potions, Summons, Magic Bomb, Break (Cruller/Death Crawler only), or a Dark Sword! Steal Mythril Bangles from Leprechauns to block Curse against Hecatoncheir.',
+    enemies: [
+      {
+        name: 'Outcast',
+        weaknessAndThreats: 'Undead weak to Dark; regenerates unless killed by Magic, Healing, Summons, Magic Bomb, or a Dark Sword (immune to Break, Raise, Phoenix Down, and Drain). Uses Embrace (Instant Petrify + Full Heal) and Bloodfeast.',
+        steal: 'Hi-Potion',
+        drops: 'Rare: Mythril Vest',
+      },
+      {
+        name: 'Cruller & Death Crawler',
+        weaknessAndThreats: 'Undead weak to Dark with the same magic/Dark-Sword kill rule (Break also works on both). Death Crawler casts Earthquake.',
+        steal: 'Hi-Potion',
+        drops: 'Rare: Mythril Vest',
+      },
+      {
+        name: 'Leprechaun',
+        weaknessAndThreats: 'Prime Curse-protection farm before Hecatoncheir!',
+        steal: 'Mythril Bangle (Curse-proof accessory!)',
+        drops: 'Common: Hi-Potion · Rare: Mythril Bangle',
+      },
+      {
+        name: 'Abysteel',
+        weaknessAndThreats: 'Undead weak to Fire and Wind; inflicts Cursed Gaze and Silence.',
+        drops: 'Ether',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-16',
+    stopId: 'wt-06-ch2-dark-knight',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dark Knight (Dark)',
+    zoneName: 'Mt. Falgabard, Castle & Cave of Perfervidity (Ifrit)',
+    partyTag: 'Dark',
+    highlights: 'Ogre Chiefs drop Giant’s Armlets and Fire Gigas drops Giant’s Helms. In Cave of Perfervidity, never hit Hellcats physically (Blaster Instant Death counter!) and leave Grenades untouched to self-destruct safely.',
+    enemies: [
+      {
+        name: 'Ogre Chief & Gremlin',
+        weaknessAndThreats: 'Mt. Falgabard. Ogre Chief uses party-wide Swing and is vulnerable to Mini. Gremlin casts Confuse and counters physicals with Sleep and magic with Silence (Silence it first).',
+        steal: 'Hi-Potion (Lancer in Passage: Headgear · Bandit: Bandana)',
+        drops: 'Ogre Chief: Hi-Potion / rare Giant’s Armlet · Rukh: Phoenix Down / rare Elixir',
+      },
+      {
+        name: 'Hellcat',
+        weaknessAndThreats: 'Cave of Perfervidity. Weak to Fire, but counters physical hits with Blaster (Paralyze or Instant Death!) and non-physicals with Conflagration.',
+      },
+      {
+        name: 'Grenade',
+        weaknessAndThreats: 'Cave of Perfervidity. Weak to Wind; uses timed Self-Destruct dealing damage equal to the damage you dealt to it — let it explode untouched for zero damage and free EXP/gil!',
+        steal: 'Phoenix Down',
+      },
+      {
+        name: 'Fire Gigas & Magma Turtle',
+        weaknessAndThreats: 'Cave of Perfervidity. Both are weak to Ice and Water. Fire Gigas is vulnerable to Mini and uses party-wide Thwack; Magma Turtle uses Earthquake and Carapace (Confuse works).',
+        steal: 'Fire Gigas: Hi-Potion · Cursed Silver: Phoenix Down',
+        drops: 'Fire Gigas: Mallet / rare Giant’s Helm · Magma Turtle: Tent / rare Mythril Shield · Cursed Silver: rare Silver Hauberk',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-17',
+    stopId: 'wt-06-ch2-dark-knight',
+    actId: 'ch2',
+    actLabel: 'Ch. 2: The Dark Knight (Dark)',
+    zoneName: 'Mt. Gulg',
+    partyTag: 'Dark',
+    oneVisitWarning: 'One-visit volcano! Mt. Gulg seals forever after you defeat Baugauven — loot every chest and steal high-value Mythril Rods from 2F Sorcerers before finishing the dungeon.',
+    highlights: 'Ice and Water tear through Magmantis, Fire Elemental, Prometheus, and Fire Gigas, while Mini neuters both Prometheus and Fire Gigas.',
+    enemies: [
+      {
+        name: 'Sorcerer (2F Imperial Troops)',
+        weaknessAndThreats: 'Immune to Silence; casts -ra spells, Bio, Silence, and Slow. Leave one alive to recharge MP with Attune Blade if needed.',
+        steal: 'Mythril Rod (prime gil/gear steal!)',
+        drops: 'Rare: Mythril Rod',
+      },
+      {
+        name: 'Archer, Lancer & Martial Artist (2F)',
+        weaknessAndThreats: 'Standard Imperial squads patrolling the middle floor.',
+        steal: 'Headgear',
+        drops: 'Archer: rare Great Bow · Lancer: rare Mythril Spear · Martial Artist: rare Mythril Claw',
+      },
+      {
+        name: 'Pyrolisk & Magmantis',
+        weaknessAndThreats: 'Pyrolisk is weak to Wind and inflicts Gradual Petrify (Beak) and party-wide Paralyze (Glare). Magmantis is weak to Ice and Water and hits twice with Kama.',
+        steal: 'Pyrolisk: Phoenix Down',
+      },
+      {
+        name: 'Fire Gigas, Prometheus & Fire Elemental',
+        weaknessAndThreats: 'All weak to Ice and Water; Prometheus and Fire Gigas are vulnerable to Mini. Fire Elemental casts heavy party-wide Conflagration.',
+        steal: 'Prometheus / Fire Gigas: Hi-Potion',
+        drops: 'Fire Gigas: Mallet / rare Giant’s Helm · Prometheus: Mallet / rare Hell Claws',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 7 — wt-07-ch3-memorist
+  {
+    id: 'zone-18',
+    stopId: 'wt-07-ch3-memorist',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Memorist (Light)',
+    zoneName: 'Mathel, Hierro Cave & Anima Grove (Phoenix)',
+    partyTag: 'Light',
+    highlights: 'Anima Grove’s empty clearing spawns Great Avian for the Yellow Tail on 2012 mobile (not present in the original feature-phone Chapter 3!), and High Ogres drop Giant’s Helms.',
+    enemies: [
+      {
+        name: 'Goblin Captain & Gloom Widow',
+        weaknessAndThreats: 'Mathel Overworld & Ashmonte. Gloom Widow is weak to Lightning and uses Bite (Poison + Confuse) plus Web counters. Lycanthrope counters magic with Berserk.',
+        steal: 'Goblin Captain: Mythril Bangle · Gloom Widow: Phoenix Down · Needler: Golden Needle',
+        drops: 'Goblin Captain: Hi-Potion / rare Rune Bangle · Narciss: rare Remedy',
+      },
+      {
+        name: 'Earthipede & Mighty Golem',
+        weaknessAndThreats: 'Hierro Cave. Earthipede spams Earthquake and resists most ailments — lock it down with Sleep or Tornado. Mighty Golem counters physicals with Protect and magic with Shell (vulnerable to Mini and Confuse).',
+        steal: 'Earthipede: Hi-Potion · Mighty Golem: Sacred Candle · Hierrorite: Golden Needle',
+        drops: 'Mighty Golem: rare Mythril Shield · Alveolata: Hi-Potion / rare Cottage · Earthipede: Hi-Potion / rare Ether',
+      },
+      {
+        name: 'Great Avian (Rare Tail Monster)',
+        weaknessAndThreats: 'Anima Grove empty clearing (2012 mobile only!). Weak to Wind; acts twice per turn with Pandemonium (heavy party-wide damage + Curse/Poison/Paralyze) and Blight Wing.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Fang (mobile reports also list Giant Fang / Large Fang) · Rare: Yellow Tail (trade for Rocket Punch)',
+      },
+      {
+        name: 'High Ogre',
+        weaknessAndThreats: 'Anima Grove. Heavy party-wide Swing and Body Slam counter.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Hi-Potion · Rare: Giant’s Helm',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-19',
+    stopId: 'wt-07-ch3-memorist',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Memorist (Light)',
+    zoneName: 'Fabrica Cave & Imperial Shipyard',
+    partyTag: 'Light',
+    highlights: 'Steal Hell Claws from Hellclaws and grab the one-time Gold Helm steal from the scripted Sentries on the Imperial Ship.',
+    enemies: [
+      {
+        name: 'Hellclaw & Dread Chimera',
+        weaknessAndThreats: 'Fabrica Cave. Hellclaw uses Death Claw (Instant KO chance) and Bio. Dread Chimera acts 2–3× per turn with heavy Fang, Aqua Breath, and Curse Breath (vulnerable to Tornado).',
+        steal: 'Hellclaw: Hell Claws (weapon steal!) · Dread Chimera: Ether',
+        drops: 'Dread Chimera: Cottage / rare Sleipnir',
+      },
+      {
+        name: 'Carmilla',
+        weaknessAndThreats: 'Fabrica Cave. Undead weak to Fire and Holy/Light; uses Temptation (party-wide Confuse), Drain, and Osmose (vulnerable to Confuse).',
+        steal: 'Mythril Bangle',
+      },
+      {
+        name: 'Sentry (Scripted ×3)',
+        weaknessAndThreats: 'Imperial Ship scripted encounters.',
+        steal: 'Gold Helm (one-time steal!)',
+      },
+      {
+        name: 'Archmage, Highlander & Base Guardian',
+        weaknessAndThreats: 'Shipyard & Imperial Ship. Archmage is immune to Silence and casts party-wide Curaja and -ra spells; Base Guardian ignores Physical Defense and counters with Confuse; Repairer and Sky Shooter are weak to Lightning.',
+        steal: 'Archmage: Mythril Rod · Highlander: Green Beret',
+        drops: 'Archmage: Prism Rod · Highlander: rare Dark Bow · Base Guardian: Mythril Armor / rare Gold Armor · Storm Trooper: Cottage',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-20',
+    stopId: 'wt-07-ch3-memorist',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Memorist (Light)',
+    zoneName: 'Heliogabalus (Ch. 3)',
+    partyTag: 'Light',
+    oneVisitWarning: 'One-visit Chapter 3 fortress map — you return in Chapter 4 against a different Imperial roster. Farm Ethers from Weresoldier X and Cottages from Demitiger before finishing the boss sequence.',
+    highlights: 'Bring Confuse, Stop, or Sleep to safely farm Ethers and Cottages while avoiding Weresoldier X’s brutal Smash to Bits counter.',
+    enemies: [
+      {
+        name: 'Weresoldier X',
+        weaknessAndThreats: 'Counters physical hits with Smash to Bits; vulnerable to Confuse, Stop, and Sleep. Prime Ether farm!',
+        steal: 'Ether',
+      },
+      {
+        name: 'Demitiger',
+        weaknessAndThreats: 'Strikes twice and inflicts party-wide Paralyze (Glare); vulnerable to Confuse, Sleep, and Stop. Prime Cottage farm!',
+        steal: 'Cottage',
+        drops: 'Common: Potion · Rare: Cat Claws',
+      },
+      {
+        name: 'Proto Armor & Swordmaster',
+        weaknessAndThreats: 'Proto Armor is weak to Lightning and fires 30%-current-HP Lasers; Swordmaster counters with Pommel (Paralyze); Noble Lancer pierces Defense with Impale.',
+        steal: 'Proto Armor: Hi-Potion · Iron Fist: Phoenix Down · Archmage: Mythril Rod',
+        drops: 'Swordmaster: Mythril Sword / rare Orichalcum · Proto Armor: rare X-Potion · Archmage: Prism Rod',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 8 — wt-08-ch3-dancer
+  {
+    id: 'zone-21',
+    stopId: 'wt-08-ch3-dancer',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Dancer (Dark)',
+    zoneName: 'Kaklim Desert & Beneath Gardenia',
+    partyTag: 'Dark',
+    highlights: 'Steal or drop a Cactuar Needle from Cactuar King for the Gardenia Slums quest, and bring Lightning for Beneath Gardenia. Note: Kaklim Desert’s Poison Rod is in a treasure chest, NOT an enemy steal!',
+    enemies: [
+      {
+        name: 'Cactuar King',
+        weaknessAndThreats: 'Kaklim Desert. High Evasion, counters every hit with Needles, and flees — required for the Gardenia Slums sidequest.',
+        steal: 'Cactuar Needle (quest item!)',
+        drops: 'Cactuar Needle (quest item!)',
+      },
+      {
+        name: 'Sand Worm, Olgoi-Khorkhoi & Vulture',
+        weaknessAndThreats: 'Kaklim Desert. Sand Worm and Olgoi-Khorkhoi are weak to Ice and Water (Sand Worm counters magic with party-wide Slow Quicksand; Olgoi-Khorkhoi absorbs Earth and ignores row). Vulture is weak to Wind.',
+        steal: 'Vulture / Gloom Widow: Phoenix Down · Sand Worm / Sand Bear: Hi-Potion',
+        drops: 'Olgoi-Khorkhoi: rare Gold Hauberk · Vulture: Phoenix Down / rare Partisan',
+      },
+      {
+        name: 'Aqua Flan, Leach Squid & Splasher',
+        weaknessAndThreats: 'Beneath Gardenia. All aquatic foes here are weak to Lightning. Aqua Flan and Mollusca have high Physical Defense and Aqua Breath; Leach Squid hits 3× and counters magic with Sticky Goo; Splasher’s attacks inflict Silence.',
+        steal: 'Aqua Flan: Ether · Leach Squid: Tent · Splasher / Brown Rat: Hi-Potion',
+        drops: 'Splasher: Hi-Potion / rare Rune Bangle · Alveolata: Hi-Potion / rare Cottage',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-22',
+    stopId: 'wt-08-ch3-dancer',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Dancer (Dark)',
+    zoneName: 'Odin’s Castle (Odin)',
+    partyTag: 'Dark',
+    highlights: 'Fire and Holy wreck the Undead roster here, and Baba Yaga holds the drop-exclusive Gaia Staff (just never hit her with magic or she counters with Instant Petrify!).',
+    enemies: [
+      {
+        name: 'Baba Yaga',
+        weaknessAndThreats: 'Casts Entice (Confuse), counters physicals with Claw, and counters magic with Embrace (Instant Petrify + Full Heal!). Kill with physicals or safe skills.',
+        drops: 'Common: Golden Needle · Rare: Gaia Staff (drop-exclusive staff!)',
+      },
+      {
+        name: 'Lodoth',
+        weaknessAndThreats: 'High Physical Defense, weak to Lightning, vulnerable to Mini; counters physicals with Body Slam.',
+        steal: 'Hi-Potion',
+        drops: 'Common: Mallet · Rare: Dry Ether',
+      },
+      {
+        name: 'Skull Knight, Shade & Mummy',
+        weaknessAndThreats: 'Undead weak to Fire and Holy/Light. Skull Knight inflicts Curse and triggers Cursed Gaze on defeat; Shade inflicts party-wide Paralyze.',
+        steal: 'Carmilla: Mythril Bangle · Mummy: Phoenix Down · Shade / Corpse: Hi-Potion',
+        drops: 'Skull Knight: Hi-Potion / rare Wind Spear',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-23',
+    stopId: 'wt-08-ch3-dancer',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Dancer (Dark)',
+    zoneName: 'Underground Fort',
+    partyTag: 'Dark',
+    highlights: 'Strong Chapter 3 AP grinding spot (19–25 AP per battle) with Ether/Cottage steals and rare Burning Knuckles, Gold Hauberk, Orichalcum, and Prism Rod drops.',
+    enemies: [
+      {
+        name: 'Weresoldier X & Demitiger',
+        weaknessAndThreats: 'Do not attack Weresoldier X physically (Smash to Bits counter) — use Confuse, Berserk, or Tornado. Demitiger attacks twice and casts party-wide Paralyze (Glare).',
+        steal: 'Weresoldier X: Ether · Demitiger: Cottage',
+        drops: 'Weresoldier X: Sacred Candle / rare Burning Knuckles',
+      },
+      {
+        name: 'Swordmaster, Iron Fist & Noble Lancer',
+        weaknessAndThreats: 'Imperial elites guarding the lower halls; Proto Armor is weak to Lightning and fires 30%-current-HP Lasers.',
+        steal: 'Iron Fist: Phoenix Down · Proto Armor: Hi-Potion · Archmage: Mythril Rod',
+        drops: 'Swordmaster: Mythril Sword / rare Orichalcum · Iron Fist: Sacred Candle / rare Gold Hauberk · Noble Lancer: Partisan · Archmage: Prism Rod · Proto Armor: X-Potion',
+      },
+      {
+        name: 'Raised Ghoul',
+        weaknessAndThreats: 'Undead weak to Fire and Holy/Light; uses Poison attacks, Toxify, and Binding Attack (Paralyze).',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 9 — wt-09-ch3-paladin
+  {
+    id: 'zone-24',
+    stopId: 'wt-09-ch3-paladin',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Paladin (Light)',
+    zoneName: 'Berth Overworld, Mt. Wells & Mt. Burtgang',
+    partyTag: 'Light',
+    highlights: 'Hunt Gale Hounds on the Berth Overworld for the drop-exclusive Hurricane Staff and steal Rune Bangles from Domovois on Mt. Wells while watching out for Coeurl’s Instant Death Blaster.',
+    enemies: [
+      {
+        name: 'Gale Hound (Berth Overworld)',
+        weaknessAndThreats: 'Nearly immune to physical damage and weak to Earth; casts Wind Slash and Tornado (vulnerable to Sleep and Stop).',
+        drops: 'Common: Tent · Rare: Hurricane Staff (drop-exclusive staff!)',
+      },
+      {
+        name: 'Coeurl & Purobolos',
+        weaknessAndThreats: 'Mt. Wells. Coeurl is weak to Fire and acts twice with Blaster (Paralyze or Instant Death) and Bio — Confuse or flee! Purobolos is weak to Ice and Wind with Firaga and lethal Self-Destruct (use Stop).',
+        steal: 'Purobolos: Phoenix Down · Coeurl: Hi-Potion',
+        drops: 'Coeurl: Echo Grass / rare Remedy',
+      },
+      {
+        name: 'Domovoi, Mythril Dragon & Floating Death',
+        weaknessAndThreats: 'Mt. Wells. Mythril Dragon is weak to Wind and vulnerable to Stop, Sleep, Confuse, and Tornado. Greater Mantis uses Cannibalize (Instant KO + Full Heal).',
+        steal: 'Domovoi: Rune Bangle (gear steal!) · Floating Death / Caladrius: Phoenix Down · Mythril Dragon: Hi-Potion',
+        drops: 'Domovoi: Ether / rare Rune Bangle · Floating Death: Eye Drops / rare X-Potion',
+      },
+      {
+        name: 'Goblin Captain & Vulture (Solo Sarah — Mt. Burtgang)',
+        weaknessAndThreats: 'Light solo-Sarah encounter pool. Vulture is weak to Wind and counters with Eye Gouge; Gevaudan is weak to Fire.',
+        steal: 'Goblin Captain: Mythril Bangle · Vulture: Phoenix Down',
+        drops: 'Goblin Captain: Hi-Potion / rare Rune Bangle · Vulture: Phoenix Down / rare Partisan',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-25',
+    stopId: 'wt-09-ch3-paladin',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Paladin (Light)',
+    zoneName: 'Underwater Cave & Divine Forest (Unicorn)',
+    partyTag: 'Light',
+    highlights: 'Every monster in Underwater Cave is weak to Lightning, and Divine Forest’s Goblin Mages hand out Rune Bangles (steal) and Diamond Bangles (rare drop).',
+    enemies: [
+      {
+        name: 'Hoanes & Coralite (Underwater Cave)',
+        weaknessAndThreats: 'Every Underwater Cave foe is weak to Lightning (bring Thundaga, Thunder Slash, and Ramuh). Coralite has high Physical Defense with Petrifying Gaze and party-wide Water; Hoanes casts Sleep and Silence.',
+        steal: 'Coralite: Maiden’s Kiss · Leach Squid: Tent · Splasher: Hi-Potion',
+        drops: 'Hoanes: Glow Lance / rare Heavy Lance · Coralite: Maiden’s Kiss / rare Diamond Armlet · Splasher: rare Rune Bangle',
+      },
+      {
+        name: 'Goblin Mage (Divine Forest)',
+        weaknessAndThreats: 'Casts heavy -ga spells; vulnerable to Break, Confuse, and Silence.',
+        steal: 'Rune Bangle (gear steal!)',
+        drops: 'Common: X-Potion · Rare: Diamond Bangle',
+      },
+      {
+        name: 'Gorgias, Katipo & Hellflower (Divine Forest)',
+        weaknessAndThreats: 'Gorgias, Tanglethorn, and Hellflower are weak to Fire; Katipo is weak to Lightning. Gorgias deals massive Critical hits even to the back row (use Confuse or Stop).',
+        steal: 'Gorgias: Hi-Potion',
+        drops: 'Hellflower: Hi-Potion / rare Remedy',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-26',
+    stopId: 'wt-09-ch3-paladin',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Paladin (Light)',
+    zoneName: 'Castle Burtgang',
+    partyTag: 'Light',
+    oneVisitWarning: 'Clearing the throne room ends the Paladin chapter right away — farm Courtyard Gold Dragons (Gold Tail / X-Potions) and Magic Pots (Elixirs) before stepping inside.',
+    highlights: 'Note the 2012 localization quirk: Super Grenade casts Blizzaga and Temptation (party-wide Confuse) rather than Self-Destruct!',
+    enemies: [
+      {
+        name: 'Gold Dragon (Rare Tail Monster)',
+        weaknessAndThreats: 'Empty tree-ringed courtyard right of the entrance. Uses party-wide Roar, heavy Thundaga, and Thunder Breath, and counters physicals with Constrict.',
+        steal: 'X-Potion (farmable with Steal + Flee!)',
+        drops: 'Common: Fang · Rare: Gold Tail (trade for Ultima Blade)',
+      },
+      {
+        name: 'Magic Pot (Rare)',
+        weaknessAndThreats: 'Requests 1–2 Hi-Potions, Ethers, or Elixirs; satisfying its request awards huge EXP and AP (up to 15,555 EXP / 77 AP), otherwise it flees.',
+        steal: 'Elixir (prime 4-Thief Steal + Flee farm!)',
+      },
+      {
+        name: 'Super Grenade',
+        weaknessAndThreats: 'Casts single/party Blizzaga and Temptation (party-wide Confuse) — does NOT Self-Destruct! Immune to most ailments except Tornado.',
+        drops: 'Common: Amphibian Rod · Rare: Wizard Rod',
+      },
+      {
+        name: 'Iron Knight, Archlancer, Sniper & Trooper',
+        weaknessAndThreats: 'All vulnerable to Confuse and Tornado; Archlancer’s Impale pierces Physical Defense. Mad Ogre is vulnerable to Mini; Fused Organ is Undead with Pandemonium.',
+        steal: 'Don: Cottage · Midnight Mage: Ether · Trooper: Tent',
+        drops: 'Trooper: Close Helm / rare Diamond Helm · Sniper: rare Diamond Armlet · Archlancer: rare Diamond Hauberk · Iron Knight: rare Diamond Armor',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 10 — wt-10-ch3-ninja
+  {
+    id: 'zone-27',
+    stopId: 'wt-10-ch3-ninja',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Ninja (Dark)',
+    zoneName: 'Moonlight Wood & Akame Valley',
+    partyTag: 'Dark',
+    highlights: 'Climb the long stone wall ladder by the Akame Valley Moogle to hunt Silver Dragon (Silver Tail), and watch for Wild Ogres on the Tower Overworld dropping Giant’s Armor.',
+    enemies: [
+      {
+        name: 'Clouded Bear, Clouded Wolf & Coeurl',
+        weaknessAndThreats: 'Moonlight Wood. Clouded Wolf, Dead Vine, Coeurl, and Juggernaut are weak to Fire; Clouded Eagle and Mythril Dragon are weak to Wind. Clouded Bear’s Bear Hug ignores Defense and inflicts Sap + Paralyze; Coeurl uses Blaster (Instant KO).',
+        steal: 'Clouded Eagle / Clouded Wolf: Phoenix Down · Clouded Bear / Coeurl / Mythril Dragon: Hi-Potion',
+        drops: 'Clouded Bear / Coeurl: rare Remedy · Clouded Wolf / Dead Vine: Ether',
+      },
+      {
+        name: 'Silver Dragon (Rare Tail Monster)',
+        weaknessAndThreats: 'Akame Valley plateau at the stone wall ladder. Uses party-wide Roar, Blizzaga, and Blizzard Breath, and counters physical hits with Constrict.',
+        steal: 'X-Potion',
+        drops: 'Common: Fang · Rare: Silver Tail (trade for Yoto-Muramasa)',
+      },
+      {
+        name: 'Destroyer, Blood Lamia & Undertaker',
+        weaknessAndThreats: 'Akame Valley. Destroyer is immune to Odin’s Zantetsuken (use Tornado!) and uses Pox at low HP. Blood Lamia is weak to Fire, vulnerable to Break, and counters magic with Embrace (Petrify!). Undertaker casts Quake.',
+        steal: 'Devoahan / Purobolos: Phoenix Down · Destroyer / Belgian: Hi-Potion · Undertaker: Golden Needle',
+        drops: 'Undertaker: Antidote / rare Gaia’s Hammer · Devoahan: Glass Hauberk (JP guides: Diamond Hauberk) · Belgian: Ether / rare X-Potion',
+      },
+      {
+        name: 'Wild Ogre (Tower of Trials Overworld)',
+        weaknessAndThreats: 'Patrols the overworld outside Tower of Trials.',
+        drops: 'Common: Phoenix Down · Rare: Giant’s Armor',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-28',
+    stopId: 'wt-10-ch3-ninja',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Ninja (Dark)',
+    zoneName: 'Underwater Tunnel & Abyssal Shrine (Leviathan)',
+    partyTag: 'Dark',
+    highlights: 'Tornado and Instant Death sweep Grand Shells and Gelatos cleanly, while Toad neuters Mother Lamia so you can safely farm her rare Lamia’s Tiara.',
+    enemies: [
+      {
+        name: 'Grand Shell & Gelato',
+        weaknessAndThreats: 'Grand Shell is weak to Lightning with high Physical Defense and heavy Aqua Breath; Gelato uses Curse Breath, Natural Healing, and Slime magic counters. Both are vulnerable to Instant Death and Tornado!',
+        drops: 'Rare (reported): Diamond Armlet',
+      },
+      {
+        name: 'Mother Lamia',
+        weaknessAndThreats: 'Weak to Fire, immune to Break/Confuse/Instant Death (Tornado still works), and vulnerable to Toad! Counters physicals with Entice and magic with Break or Embrace (Petrify).',
+        drops: 'Common: Maiden’s Kiss · Rare: Lamia’s Tiara',
+      },
+      {
+        name: 'Poison Toad & Goblin Mage',
+        weaknessAndThreats: 'Poison Toad is weak to Ice, uses Fire Breath and Shellshock (party Magic Defense Down), and counters physicals with Toadsong. Goblin Mage casts heavy -ga spells.',
+        steal: 'Goblin Mage: Rune Bangle · Leach Squid: Tent',
+        drops: 'Goblin Mage: X-Potion / rare Diamond Bangle · Poison Toad: Maiden’s Kiss / rare X-Potion · Hoanes: Glow Lance / rare Heavy Lance',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-29',
+    stopId: 'wt-10-ch3-ninja',
+    actId: 'ch3',
+    actLabel: 'Ch. 3: The Ninja (Dark)',
+    zoneName: 'Tower of Trials Revisited',
+    partyTag: 'Dark',
+    oneVisitWarning: 'Clearing the summit finishes Chapter 3 and locks you into Chapter 4 Twilight — finish stealing Elixirs from Magic Pots or hunting Kurohabaki’s drop-exclusive Power Sash first.',
+    highlights: 'Shrink Helios with Mini (or Tornado) so it stops countering every hit with Whack, and use Tornado on Silence-immune Devouts.',
+    enemies: [
+      {
+        name: 'Kurohabaki',
+        weaknessAndThreats: 'Attacks twice and throws elemental ninjutsu (Hagakure, Tremor, Blitz, Flood).',
+        steal: 'Shuriken',
+        drops: 'Common: Hi-Potion · Rare: Power Sash (drop-exclusive chest armor!)',
+      },
+      {
+        name: 'Devout',
+        weaknessAndThreats: 'Halves Dark and resists Silence and most ailments (use Tornado!). Casts party-wide Dark, Protect/Shell, and heavy Divine Shot.',
+        steal: 'Cottage',
+        drops: 'Common: Ether · Rare: Fey Staff',
+      },
+      {
+        name: 'Helios & Nix',
+        weaknessAndThreats: 'Helios has high Physical Defense and counters every single action with heavy Whack — neutralize with Mini or Tornado. Nix counters magic with Silence and physicals with Confuse (vulnerable to Silence and Break).',
+        steal: 'Hi-Potion (Attack Dog: Cottage · Lesser Ninja: Shuriken)',
+        drops: 'Helios: Mallet / rare Dry Ether · Lesser Ninja: Hi-Potion / Shuriken',
+      },
+      {
+        name: 'Magic Pot (Rare)',
+        weaknessAndThreats: 'Same item-request EXP/AP gimmick as Castle Burtgang.',
+        steal: 'Elixir',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 11 — wt-11-ch4-mysidia-lufenia
+  {
+    id: 'zone-30',
+    stopId: 'wt-11-ch4-mysidia-lufenia',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: Twilight — Mysidia & Lufenia',
+    zoneName: 'Airship, Heliogabalus Return & Rosetta Tower',
+    partyTag: 'Shared',
+    highlights: 'Lightning wrecks the returning Imperial machines, while Rosetta Tower yields Athena’s Mirror from Medusa, Giant Fangs from Radon, and Elixir steals from Magic Pots.',
+    enemies: [
+      {
+        name: 'Terminator, Geo Armament & Gustav',
+        weaknessAndThreats: 'Airship & Heliogabalus Return. All weak to Lightning. Terminator uses Roundhouse and Blaster (Stop/Tornado work); Geo Armament counters non-physicals with Laser; Gustav uses Heat Ray and Cura.',
+        steal: 'Terminator: Phoenix Down · Geo Armament / Trooper: Tent · Gustav: Hi-Potion · Courier: Eye Drops',
+        drops: 'Terminator: Cottage / rare Blast Knuckles · Geo Armament: Hi-Potion / rare Diamond Helm · Trooper: Close Helm / rare Diamond Helm',
+      },
+      {
+        name: 'Medusa & Mini Satana',
+        weaknessAndThreats: 'Rosetta Tower. Medusa casts party-wide -ga spells and Tornado and counters physicals with Break; Mini Satana is Silence-immune with Firaga/Thundaga, Toad, and Confuse.',
+        steal: 'Medusa: Remedy · Mini Satana: Mallet',
+        drops: 'Medusa: Golden Needle / rare Athena’s Mirror · Mini Satana: rare Darkbringer',
+      },
+      {
+        name: 'Radon & Mystic Dragon',
+        weaknessAndThreats: 'Rosetta Tower. Radon strikes up to 3× with elemental breaths and Tri-Breath (counters with Body Slam). Mystic Dragon is weak to Wind and counters all hits with -ga spells.',
+        steal: 'Radon: Ether · Mystic Dragon: Hi-Potion · Magic Pot: Elixir',
+        drops: 'Radon: Small Fang / rare Giant Fang · Mystic Dragon: Hi-Potion / rare X-Potion',
+      },
+      {
+        name: 'Lufenian Soul, Spectre & Spite',
+        weaknessAndThreats: 'Rosetta Tower. Undead weak to Fire and Holy/Light. Lufenian Soul triggers Brain Crush on defeat; Spite casts Quake, Entice, and Embrace.',
+        steal: 'Lufenian Soul: Phoenix Down · Spectre: Hi-Potion · Spite: Golden Needle',
+        drops: 'Spectre: rare Heavy Lance · Spite: Maiden’s Kiss / rare Cottage',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-31',
+    stopId: 'wt-11-ch4-mysidia-lufenia',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: Twilight — Mysidia & Lufenia',
+    zoneName: 'Mysidia Cavern & Barrier Grove',
+    partyTag: 'Shared',
+    highlights: 'Alchemists in Mysidia Cavern are the game’s verified Poison Rod steal (3,000 gil resale!), while Gorgimeras drop Giant Fangs and Black Lizards drop Stoneblades.',
+    enemies: [
+      {
+        name: 'Alchemist',
+        weaknessAndThreats: 'Mysidia Cavern. Casts Blindga, Mini, and Thundaga.',
+        steal: 'Poison Rod (sells for 3,000 gil!)',
+        drops: 'Common: Hi-Potion · Rare: Dry Ether',
+      },
+      {
+        name: 'Black Lizard & Mythril Golem',
+        weaknessAndThreats: 'Mysidia Cavern. Black Lizard is weak to Ice and counters physicals with Sandstorm; Mythril Golem uses Thwack (Confuse/Stop work).',
+        steal: 'Black Lizard: Golden Needle · Mythril Golem: Mallet',
+        drops: 'Black Lizard: Eye Drops / rare Stoneblade · Mythril Golem: Mythril Armor / rare Diamond Shield',
+      },
+      {
+        name: 'Gorgimera & Zombie Dragon',
+        weaknessAndThreats: 'Mysidia Cavern. Gorgimera acts twice with Claw and Pandemonium (Paralyze works). Zombie Dragon is Undead (weak to Fire and Holy/Light) with Dark Breath and Bane (Stop works).',
+        steal: 'Gorgimera: Ether · Zombie Dragon: X-Potion',
+        drops: 'Gorgimera: Small Fang / rare Giant Fang · Zombie Dragon: Sacred Candle / rare Daybreak Robe',
+      },
+      {
+        name: 'Pantera & Pteryx (Barrier Grove)',
+        weaknessAndThreats: 'Barrier Grove. Pantera is weak to Fire with Bite, Roar, and Mind Blast; Pteryx is weak to Wind, counters physicals with Break, and is vulnerable to Instant Death.',
+        steal: 'Pantera: Ether · Pteryx: Golden Needle · Stealth Spider: Phoenix Down',
+        drops: 'Pantera: Tent / rare Fang · Pteryx: Hi-Potion / rare Killer Bow',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-32',
+    stopId: 'wt-11-ch4-mysidia-lufenia',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: Twilight — Mysidia & Lufenia',
+    zoneName: 'Lufenia Ruins & Massive Cavern',
+    partyTag: 'Shared',
+    highlights: 'Brace for Massive Cavern’s un-fleeable Behemoths (they cast Comet on defeat!) and Ahriman’s turn-0 Doom, while hunting Giant’s Helm, Giant’s Shield, and Valkyrie Coat in Lufenia Ruins.',
+    enemies: [
+      {
+        name: 'Giant Soldier & Tiatanius',
+        weaknessAndThreats: 'Lufenia Ruins (Tiatanius on Ruins Overworld & Massive Cavern). Giant Soldier is weak to Lightning and counters everything with Critical; Tiatanius absorbs Earth and uses Cursed Gaze and Quake.',
+        steal: 'Giant Soldier: X-Potion · Tiatanius: Sacred Candle',
+        drops: 'Giant Soldier: Remedy / rare Giant’s Helm · Tiatanius: Ether / rare Giant’s Shield',
+      },
+      {
+        name: 'Lamia Queen, Vampire & Malboro',
+        weaknessAndThreats: 'Lufenia Ruins. Lamia Queen is weak to Ice (vulnerable to Toad/Break, Constrict counter); Vampire is weak to Fire and Holy/Light; Malboro is weak to Fire with Bad Breath.',
+        steal: 'Lamia Queen: Golden Needle · Vampire: Tent · Malboro: Mallet · Grand Mummy: Shuriken',
+        drops: 'Lamia Queen: Remedy / rare Valkyrie Coat · Vampire: rare Large Fang · Malboro: Remedy / rare Rune Axe · Grand Mummy: Phoenix Down / rare Happo Shuriken',
+      },
+      {
+        name: 'Behemoth (Scripted Mandatory Fights)',
+        weaknessAndThreats: 'Massive Cavern. Cannot be fled from; hits hard with Heave and ALWAYS casts Comet upon defeat — heal up before delivering the killing blow!',
+        steal: 'X-Potion',
+        drops: 'Common: Fang · Rare: Large Fang',
+      },
+      {
+        name: 'Ahriman & Fury',
+        weaknessAndThreats: 'Massive Cavern. Ahriman is weak to Holy and Wind and opens with an instant 11-count Doom on turn 0 (even on a Pre-emptive strike!). Fury is weak to Holy with -ga spells, Quake, and Comet.',
+        steal: 'Ahriman: Phoenix Down · Fury: Ether · Black Flan: Ether',
+        drops: 'Ahriman: Sacred Candle / rare Rune Blade · Fury: Echo Grass / rare Scholar’s Gown · Black Flan: Hi-Potion / rare X-Potion',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 12 — wt-12-ch4-world-of-dusk
+  {
+    id: 'zone-33',
+    stopId: 'wt-12-ch4-world-of-dusk',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: World of Dusk & Castle Avalon',
+    zoneName: 'World of Dusk Overworld, Dark Matter Rifts & Hidden Shrines',
+    partyTag: 'Merged',
+    highlights: 'All 8 Colored-Tail monsters roam their home regions here, Earth Raptors around Burtgang are the premier Giant Fang farm, and Earth Eater’s Moogle Charm disables random encounters even when equipped on a reserve hero!',
+    enemies: [
+      {
+        name: 'Earth Raptor',
+        weaknessAndThreats: 'World of Dusk (Burtgang & Deist Forest). Weak to Wind, resists Earth; acts twice with Quake and counters every hit with Fang. Top Giant Fang farming target!',
+        steal: 'Ether',
+        drops: 'Common: Small Fang · Rare: Giant Fang',
+      },
+      {
+        name: 'Ogre King & Belmodar',
+        weaknessAndThreats: 'Ogre King patrols the Overworld and Earth Rift; Belmodar haunts Rusalka’s Water Rift with Pox and Roundhouse (vulnerable to Sleep, Stop, and Tornado).',
+        steal: 'X-Potion (both)',
+        drops: 'Ogre King: X-Potion / rare Giant’s Axe · Belmodar: X-Potion / rare Giant’s Armlet',
+      },
+      {
+        name: 'Undine & Gnome (Dark Matter Rifts)',
+        weaknessAndThreats: 'Undine (Rusalka Water Rift) is weak to Lightning, casts Waterga, and counters magic with Shell. Gnome (Yggdrasil Earth Rift) is weak to Wind, absorbs Earth, casts Quake, and counters with Protect.',
+        steal: 'Undine: Echo Grass · Gnome: Tent',
+        drops: 'Undine: Ether / rare Aqua Rod · Gnome: Golden Needle / rare Gaia Staff',
+      },
+      {
+        name: 'Zaghrem, Slagworm & Goblin Prince',
+        weaknessAndThreats: 'Burtgang / Earth Rift / Deist Forest. Zaghrem acts twice with Glare (Paralyze) and counters magic with Haste; Slagworm is weak to Ice and Water (Break works); Goblin Prince acts twice with Goblin Punch.',
+        steal: 'Zaghrem: Phoenix Down · Slagworm: Eye Drops · Goblin Prince: Remedy',
+        drops: 'Zaghrem: Blackbelt Vest / rare Dueling Mask · Slagworm: Hi-Potion / rare Vishnu Vest · Goblin Prince: X-Potion / rare Crystal Bangle',
+      },
+      {
+        name: 'Hidden Shrine Guardians: Talos, Earth Eater & Elder Dragon',
+        weaknessAndThreats: 'One-time chest bosses. Talos (NE Harmonia sliver, alternates physical/magic immunity) guards Reflect Bangle. Earth Eater (desert west of Avalon; uses Absorb Magic — hit with physicals, Comet, Holy, or Meteor) guards Moogle Charm (disables random encounters even on a reserve party member!). Elder Dragon (south of the lone tree east of Burtgang Checkpoint) guards Regen Bangle.',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-34',
+    stopId: 'wt-12-ch4-world-of-dusk',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: World of Dusk & Castle Avalon',
+    zoneName: 'Cactuar Island (Desert Island NW of Gardenia / W of Coliseum)',
+    partyTag: 'Merged',
+    highlights: 'The game’s fastest AP farm! Bring Throw, Final Heaven, or Self-Destruct to one-shot 30-HP Super Cactuars for 100 AP, and wear Berserk immunity on your runner in case Flan Princess spawns.',
+    enemies: [
+      {
+        name: 'Super Cactuar',
+        weaknessAndThreats: '30 HP with extreme Defense and Evasion. Takes up to 4 actions including 1000 Needles, counters every hit with 1000 Needles, and flees — awards 100 AP! Kill cleanly in one strike with Throw (Shuriken/Battleaxe), Final Heaven, or Self-Destruct.',
+        steal: 'Potion',
+        drops: 'Guaranteed: Golden Needle',
+      },
+      {
+        name: 'Flan Princess (Rare Tail Monster)',
+        weaknessAndThreats: 'Weak to Fire, Ice, and Lightning with very high Physical Defense. Opens with Princess’s Melody (party-wide Berserk!) — equip Chouchou or Dueling Mask so your party stays under control.',
+        steal: 'Ether',
+        drops: 'Common: Small Fang · Rare: Pink Tail (trade for Axel Dagger)',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-35',
+    stopId: 'wt-12-ch4-world-of-dusk',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: World of Dusk & Castle Avalon',
+    zoneName: 'Castle Avalon',
+    partyTag: 'Merged',
+    highlights: 'First dungeon where Crystal-tier weapons, shields, and armor drop from ordinary foes — bring Fire for the West Ice Wing and avoid hitting courtyard Satellites with Lightning.',
+    enemies: [
+      {
+        name: 'Io & Satellite (Courtyard & Main Hall)',
+        weaknessAndThreats: 'Both weak to Lightning. Io acts twice with Divine Shot and Pox and counters magic with Laser. Satellite acts twice and Self-Destructs if struck by Lightning!',
+        steal: 'Io: Cottage · Satellite: X-Potion',
+        drops: 'Io: Dry Ether / rare Crystal Shield · Satellite: X-Potion / rare Remedy',
+      },
+      {
+        name: 'Ice Knight & Itztlacoliuhqui (West Ice Wing)',
+        weaknessAndThreats: 'Ice Knight and Icicle are weak to Fire (Freezing Slash, Slice ’n Dice). Itztlacoliuhqui casts Blizzaga, Blizzard Breath, and Lovely Lullaby (Sleep).',
+        steal: 'Ice Knight: X-Potion · Itztlacoliuhqui: Ether',
+        drops: 'Ice Knight: Diamond Blade / rare Crystal Sword · Itztlacoliuhqui: Punisher / rare Crystal Rod',
+      },
+      {
+        name: 'Flameknight, Plasma & Bandercoeurl (East Lightning Wing)',
+        weaknessAndThreats: 'Flameknight absorbs Lightning (Thundaga, Thunder Slash). Plasma opens with Reflect (Break/Confuse work). Bandercoeurl casts Blaster (Instant Death) — Confuse or eliminate first!',
+        steal: 'Flameknight: X-Potion · Plasma: Ether · Bandercoeurl: Golden Needle',
+        drops: 'Flameknight: Diamond Blade / rare Crystal Sword · Bandercoeurl: Ether / rare Remedy',
+      },
+      {
+        name: 'General, Royal Lancer & Weresoldier Z',
+        weaknessAndThreats: 'General opens with party-wide Protect, Shell, and Haste; Royal Lancer pierces Defense with Impale and counters magic with Confuse.',
+        steal: 'General: X-Potion · Royal Lancer: Hi-Potion · Weresoldier Z / Imperial Elite: Tent',
+        drops: 'General: Hi-Potion / rare Crystal Mail · Royal Lancer: Hi-Potion / rare Crystal Armlet · Weresoldier Z: Diamond Helm / rare Crystal Helm',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 13 — wt-13-ch4-the-void-anguish
+  {
+    id: 'zone-36',
+    stopId: 'wt-13-ch4-the-void-anguish',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: The Void — Four Realms',
+    zoneName: 'Void Roads, Below Castle Lux & World of Despair (SW)',
+    partyTag: 'Merged',
+    highlights: 'Shared Void roads hold Elixir-dropping Albinopedes, while Below Castle Lux and World of Despair feature Hurricane Staff (Eale), Giant Fangs (Hydra), and the optional Sworddancer boss.',
+    enemies: [
+      {
+        name: 'Albinopede, Electrum & Hellhound (Void Roads)',
+        weaknessAndThreats: 'Albinopede absorbs Earth (Quake, Smash to Bits — vulnerable to Death, Silence, and Sleep). Electrum is weak to Lightning (Comet, Curaga). Hellhound is weak to Fire and counters physicals with Devil Claw.',
+        steal: 'Albinopede: Golden Needle · Electrum: Cottage · Hellhound: Phoenix Down',
+        drops: 'Albinopede: Antidote / rare Elixir · Electrum: Ether / rare Dry Ether · Hellhound: Hi-Potion / rare X-Potion',
+      },
+      {
+        name: 'Eale',
+        weaknessAndThreats: 'Below Castle Lux & World of Despair. Weak to Fire, resists Wind; uses Wind Slash and counters physicals with Pincers (Instant Death works).',
+        steal: 'Phoenix Down',
+        drops: 'Common: Hi-Potion · Rare: Hurricane Staff',
+      },
+      {
+        name: 'Hydra & [[SPOILER:Void Cultist|Follower of Nil]]',
+        weaknessAndThreats: 'Below Castle Lux & World of Despair. Hydra acts 3× per turn with Tri-Breath and Dark Breath (Body Slam counter). [[SPOILER:Void Cultist|Follower of Nil]] casts Bio and Comet and counters all attacks with Drain.',
+        steal: 'Ether (both; Nightmare: Hi-Potion)',
+        drops: 'Hydra: Fang / rare Giant Fang · [[SPOILER:Void Cultist|Follower of Nil]]: Hi-Potion / rare X-Potion',
+      },
+      {
+        name: 'Sworddancer (Optional Boss — Below Castle Lux)',
+        weaknessAndThreats: 'Opens with 10-count Doom and uses Drain Samba, Pox, and Temptation (KO and revive doomed allies to clear the countdown). Victory awards the Saber Dance ability directly.',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-37',
+    stopId: 'wt-13-ch4-the-void-anguish',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: The Void — Four Realms',
+    zoneName: 'World of Suffering (SE) & World of Misery (NW)',
+    partyTag: 'Merged',
+    highlights: 'Rich endgame gear hunting: Rainbow Robe (Mirror Mage), Giant’s Helm (Glasya Labolas), Dueling Claws steal (Chaos Claw), Giant’s Armor (Iron Giant), and Giant Fangs from both Blue and Red Dragons.',
+    enemies: [
+      {
+        name: 'Mirror Mage & Glasya Labolas (World of Suffering)',
+        weaknessAndThreats: 'Mirror Mage starts with Reflect and casts -ga spells and Comet (Sleep and Tornado bypass it cleanly). Glasya Labolas uses Thwack and Pandemonium (Mini mitigates its physicals).',
+        steal: 'Mirror Mage: Hi-Potion · Glasya Labolas: X-Potion',
+        drops: 'Mirror Mage: Hi-Potion / rare Rainbow Robe · Glasya Labolas: X-Potion / rare Giant’s Helm',
+      },
+      {
+        name: 'Blue Dragon (World of Suffering) & Red Dragon (World of Misery)',
+        weaknessAndThreats: 'Act twice per turn with elemental breaths and counter physical hits with Blizzaga (Blue Dragon, absorbs Ice) or Firaga (Red Dragon).',
+        steal: 'Ether (both)',
+        drops: 'Common: Fang · Rare: Giant Fang (both)',
+      },
+      {
+        name: 'Soul Eater (Optional Boss — Forest of the Spirits)',
+        weaknessAndThreats: 'Extreme Physical and Magic Defense; splits into 5 copies if triggered by heavy kills or Final Heaven and opens with Holy against Toad targets. Victory guarantees the Miracle Shoes reward.',
+      },
+      {
+        name: 'Chaos Claw (World of Misery)',
+        weaknessAndThreats: 'Very high Physical Defense; uses Death Claw and Gravity (vulnerable to Confuse, Stop, and Tornado).',
+        steal: 'Dueling Claws (weapon steal!)',
+        drops: 'Common: Golden Needle · Rare: Crystal Claws',
+      },
+      {
+        name: 'Iron Giant (World of Misery)',
+        weaknessAndThreats: 'Heavy Takedown, Sweep, Great Gale (Tornado), and physical counters.',
+        steal: 'Potion',
+        drops: 'Common: Potion · Rare: Giant’s Armor',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-38',
+    stopId: 'wt-13-ch4-the-void-anguish',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: The Void — Four Realms',
+    zoneName: 'World of Anguish (NE Portal)',
+    partyTag: 'Merged',
+    oneVisitWarning: 'PERMANENTLY MISSABLE ZONE! Once you beat the Guardian of Anguish and step on the escape tile, World of Anguish collapses forever — loot all 4 one-time chests (Genji Helm, Moogle Coin #10, Genji Armor, Masamune) before exiting!',
+    highlights: 'Bring Fire, Holy, and Petrify/Break for Undead Ixtab and Fossil Dragon, and watch out for Demon Warrior’s 2–4× physical combos (Remedy steal, rare Elixir drop).',
+    enemies: [
+      {
+        name: 'Demon Warrior',
+        weaknessAndThreats: 'Attacks 2–4× per turn alongside Jarring Blow and Soul Purge. Keep Protect and Shell up.',
+        steal: 'Remedy',
+        drops: 'Common: X-Potion · Rare: Elixir',
+      },
+      {
+        name: 'Ixtab',
+        weaknessAndThreats: 'Undead weak to Fire and Holy/Light; uses Curse, Slow, Confuse, and Gravity counters (vulnerable to Break/Petrify).',
+        steal: 'Antidote',
+        drops: 'Common: Hi-Potion · Rare: Daybreak Robe',
+      },
+      {
+        name: 'Fossil Dragon',
+        weaknessAndThreats: 'Undead weak to Fire and Holy/Light; uses Dark Breath, Bane, Break, and a Death counter (vulnerable to Confuse and Petrify).',
+        steal: 'X-Potion',
+        drops: 'Common: Remedy · Rare: Shining Robe',
+      },
+      {
+        name: '[[SPOILER:Void Cultist|Follower of Nil]] & Nightmare',
+        weaknessAndThreats: 'Shared Void patrol; [[SPOILER:Void Cultist|Follower of Nil]] counters all hits with Drain and Nightmare counters magic with Silencega.',
+        steal: '[[SPOILER:Void Cultist|Follower of Nil]]: Ether · Nightmare: Hi-Potion',
+        drops: 'Common: Hi-Potion or Ether · Rare: X-Potion',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 14 — wt-14-ch4-dark-gate-bahamut
+  {
+    id: 'zone-39',
+    stopId: 'wt-14-ch4-dark-gate-bahamut',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: The Dark Gate & Mountain of the Father',
+    zoneName: 'The Dark Gate & Mountain of the Father',
+    partyTag: 'Merged',
+    highlights: 'Neither map has random ordinary encounters — both are straight boss arenas! Prep specifically for [[SPOILER:the Dark Gate Guardian|Nil Vata]] and Bahamut’s Elixir steal.',
+    enemies: [
+      {
+        name: '[[SPOILER:the Dark Gate Guardian|Nil Vata]] (Fixed Boss — The Dark Gate)',
+        weaknessAndThreats: 'No random encounters precede this fight. Hold steady with buffs and healing through the unkillable scripted Gravity color-shift phase, then unload Fusion Abilities once the shifts end.',
+        steal: 'None',
+      },
+      {
+        name: 'Bahamut (Fixed Eidolon — Mountain of the Father)',
+        weaknessAndThreats: 'Straight summit climb with no random encounters. Dragon-type (weak to Dragon Killer weapons like Wyvern Lance, Durandal, and Dragon Beard); keep a dedicated buffer ready to reapply Shell after Devil Claw dispels.',
+        steal: 'Elixir (don’t forget to steal!)',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 15 — wt-15-ch4-final-dimension
+  {
+    id: 'zone-40',
+    stopId: 'wt-15-ch4-final-dimension',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: Finale — [[SPOILER:Final Dimension|World of Nil]]',
+    zoneName: '[[SPOILER:Final Dimension|World of Nil]]: Forest & Mountain Edge',
+    partyTag: 'Merged',
+    highlights: 'Bring Ribbons for Great Malboro’s Bio counters and Bad Breath, loot the fixed Red + Blue Dragon chest for Dragon Beard, and hunt Happo Shurikens, Misty Whips, and Giant Fangs.',
+    enemies: [
+      {
+        name: 'Stalker',
+        weaknessAndThreats: 'Forest, Mountain & Castle. Uses Devil Claw, counters physicals with Drain, and counters magic with Osmose.',
+        steal: 'Shuriken',
+        drops: 'Common: Phoenix Down · Rare: Happo Shuriken',
+      },
+      {
+        name: 'Great Malboro & Piscodemon',
+        weaknessAndThreats: 'Forest & Castle. Great Malboro is weak to Fire (or Tornado), acts twice, casts Bad Breath, and counters every attack with party-wide Bio! Piscodemon uses Tentacle, Blindga, and Mind Blast.',
+        steal: 'Great Malboro: Mallet · Piscodemon: Golden Needle · Gomory: Maiden’s Kiss',
+        drops: 'Great Malboro: Remedy / rare Crystal Axe · Piscodemon: Dry Ether / rare Crystal Rod',
+      },
+      {
+        name: 'Red Dragon & Blue Dragon',
+        weaknessAndThreats: 'Random Forest encounters plus a fixed pair guarding the Dragon Beard chest. Act twice with elemental breaths and counter physicals with Firaga / Blizzaga.',
+        steal: 'Ether',
+        drops: 'Common: Fang · Rare: Giant Fang',
+      },
+      {
+        name: 'Abyss Worm & Jormungand',
+        weaknessAndThreats: 'Mountain Edge. Abyss Worm is weak to Ice and Water (Quake, Double Bite, Suck In). Jormungand acts twice with Upheaval and Lightning (Stun) and counters with Constrict.',
+        steal: 'Abyss Worm: Hi-Potion · Jormungand: X-Potion',
+        drops: 'Abyss Worm: Hi-Potion / rare Misty Whip · Jormungand: Fang / rare Large Fang',
+      },
+      {
+        name: 'Electric Image & Frozen Image',
+        weaknessAndThreats: 'Fixed Mountain Edge encounters (also random inside the Castle) echoing Shango and Cocytus; refresh Shell immediately after Shellshock.',
+        drops: 'Rare: Elixir',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+  {
+    id: 'zone-41',
+    stopId: 'wt-15-ch4-final-dimension',
+    actId: 'ch4',
+    actLabel: 'Ch. 4: Finale — [[SPOILER:Final Dimension|World of Nil]]',
+    zoneName: '[[SPOILER:Final Dimension|World of Nil]]: Castle & Throne',
+    partyTag: 'Merged',
+    highlights: 'Heal before finishing King Behemoths (Meteor on defeat!), wipe all 3 Movers at once before survivors flee, and clear the mobile-only [[SPOILER:Final Castle Protector|Nil Protector]] chests for Stardust Rod and Zeus Mace.',
+    enemies: [
+      {
+        name: 'King Behemoth & Iron Giant',
+        weaknessAndThreats: 'King Behemoth hits with Heave and casts Meteor upon defeat — top off HP and Shell before the final blow! Iron Giant uses Sweep and Great Gale.',
+        steal: 'King Behemoth: X-Potion · Iron Giant: Potion',
+        drops: 'King Behemoth: Large Fang / rare Giant Fang · Iron Giant: Potion / rare Giant’s Armor',
+      },
+      {
+        name: '[[SPOILER:Final Castle Giant|Giant of Nil]] & [[SPOILER:Final Castle Prisoner|Prisoner of Nil]]',
+        weaknessAndThreats: '[[SPOILER:Final Castle Giant|Giant of Nil]] uses Jarring Blow and Pox. [[SPOILER:Final Castle Prisoner|Prisoner of Nil]] casts Flare and Pandemonium and counters with Slow (vulnerable to Silence). Archaedemon counters all hits with Doom.',
+        steal: '[[SPOILER:Final Castle Giant|Giant of Nil]]: Sacred Candle · [[SPOILER:Final Castle Prisoner|Prisoner of Nil]]: Hi-Potion · Archaedemon: Echo Grass',
+        drops: '[[SPOILER:Final Castle Giant|Giant of Nil]]: Dry Ether / rare Giant’s Shield · [[SPOILER:Final Castle Prisoner|Prisoner of Nil]]: Sacred Candle / rare Ether',
+      },
+      {
+        name: 'Mover (Rare Castle Trio)',
+        weaknessAndThreats: 'Castle-only rare encounter that always spawns in groups of 3. Uses Firaga and Delta Attack — if 1 Mover dies, the survivors immediately flee! Finish all 3 together with strong party-wide attacks.',
+        steal: 'Dry Ether (reported in JP guides)',
+        drops: 'Common: X-Potion · Rare: Dry Ether (reported in JP guides)',
+      },
+      {
+        name: 'Light Avatar & Dark Avatar',
+        weaknessAndThreats: 'Fixed Castle encounters and random Edge spawns. Light Avatar is weak to Dark (3× actions, Enlight, Laser, Divine Shot, Protect counter); Dark Avatar is weak to Holy (3× actions, Endark, Dark, Sleep).',
+        steal: 'Ether',
+        drops: 'Common: Dry Ether · Rare: Elixir',
+      },
+      {
+        name: '[[SPOILER:Final Castle Protector|Nil Protector]]',
+        weaknessAndThreats: '2012 mobile-only fixed guardian for the Stardust Rod and Zeus Mace chests (and rare random spawns). Takes 3 actions per turn — keep Mighty Wall and Hastega up.',
+        drops: 'Rare: Dry Ether',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+
+  // Stop 16 — wt-16-postgame-gladiators-hall
+  {
+    id: 'zone-42',
+    stopId: 'wt-16-postgame-gladiators-hall',
+    actId: 'postgame',
+    actLabel: 'Postgame: Dev Room & Gladiators’ Hall',
+    zoneName: 'Harmonia Developers’ Room & Gladiators’ Hall',
+    partyTag: 'Merged',
+    highlights: 'No random ordinary encounters — Harmonia’s northeast house hosts optional Developers’ Room gag battles, while Gladiators’ Hall (via Void Castle Lux’s NW Moogle) houses the 3 permanently scaling superboss doors.',
+    enemies: [
+      {
+        name: 'Developers’ Room Staff (Optional Gag Encounters)',
+        weaknessAndThreats: 'Harmonia northeast house on a Clear Game File. Answer Yes to every question from the Programmer for the Dirty Magazine (answering No starts a gag battle); other staff members offer optional joke encounters with no required drops.',
+      },
+      {
+        name: 'Adamantoise (Left Door — Permanent Lv. 1 → Lv. 6)',
+        weaknessAndThreats: 'Gains +1 Level every 2 wins (caps at Lv. 6 after 10 wins). Use Final Heaven and Doublecast Meteor to pierce its massive Defense; see Boss Strategy Guide for full Lv. 1–6 tactics.',
+        steal: 'None',
+        drops: 'Guaranteed: 1–3 Adamantite (19 total for all 9 Dwarf-forged Adamant armors)',
+      },
+      {
+        name: 'Gigantuar (Right Door — Permanent Lv. 1 → Lv. 6)',
+        weaknessAndThreats: 'Gains +1 Level every 3 wins (caps at Lv. 6 after 15 wins). Maintain Protect + back row and use guaranteed-hit Fusion Abilities; see Boss Strategy Guide for full Lv. 1–6 tactics.',
+        steal: 'None',
+        drops: 'Guaranteed: 1–3 Moogle Coins (trade 1 coin to Mog for +3 JP to all 8 heroes)',
+      },
+      {
+        name: 'Ω Weapon (Center Door — Permanent Lv. 1 → Lv. 6)',
+        weaknessAndThreats: 'Gains +1 Level every 2 wins (caps at Lv. 6 after 10 wins). Grab Ultima Weapon and Heroic Shield during early Lv. 1–2 wins; see Boss Strategy Guide for full Lv. 1–6 tactics.',
+        steal: 'None',
+        drops: 'Guaranteed: 1 Vault chest per win (9 unique ultimate items + 3 infinite chests: Ribbon, Hermes’ Sandals, Megalixir)',
+      },
+    ] satisfies ZoneEnemyHighlight[],
+  },
+];
+
+// ============================================================================
+// 8 Colored-Tail Rare Monster Dossiers
+// Turn in Tails to the yellow-haired Tail Collector Gnome in Moogle Cave (Ch. 4)
+// ============================================================================
+
+export const TAIL_MONSTER_DOSSIERS: TailMonsterDossier[] = [
+  {
+    id: 'td-red',
+    tailName: 'Red Tail',
+    rareEnemy: 'Chimera',
+    earlyLocation: 'Cave to Deist B1F (Ch. 2 Dragoon — empty side room above the save point)',
+    ch4Locations: 'World of Dusk — overworld around Deist; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness (halves Fire, Ice, and Lightning in Ch. 2). Acts twice per turn with Claw, Tail, Roar, and Aqua Breath (Ch. 2) or Holy Breath (Ch. 4).',
+    steal: 'Ether',
+    drops: 'Common: Small Fang · Rare: Red Tail',
+    tradeReward: 'Blood Lance (Spear — 101 ATK, Wind element, drains HP on hit; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-blue',
+    tailName: 'Blue Tail',
+    rareEnemy: 'Aqua Rex',
+    earlyLocation: 'Underwater Temple 4F (Ch. 2 Bard — empty side room above the save point)',
+    ch4Locations: 'World of Dusk — overworld around Rusalka and Capo; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness. Uses Claw, party-wide Rage/Thrash, and Bite (Confuse + Poison), and counters physical attacks.',
+    steal: 'Potion',
+    drops: 'Common: Large Fang · Rare: Blue Tail',
+    tradeReward: 'Mermaid’s Harp (Harp — 68 ATK, INT +3, MND +3, hits all foes, ignores row, inflicts Confuse; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-yellow',
+    tailName: 'Yellow Tail',
+    rareEnemy: 'Great Avian',
+    earlyLocation: 'Anima Grove (Ch. 3 Memorist — small empty clearing; 2012 mobile version only — feature-phone Ch. 3 had to win it at the Coliseum)',
+    ch4Locations: 'World of Dusk — overworld around Fabrica and Mathel; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'Weak to Wind. Acts twice per turn with Blight Wing / Breath Wing and Pandemonium / Glasha Breath (heavy party-wide damage plus Poison, Paralyze, Curse, and Sap).',
+    steal: 'Hi-Potion',
+    drops: 'Common: Fang (some 2012 mobile reports note Giant Fang or Large Fang) · Rare: Yellow Tail',
+    tradeReward: 'Rocket Punch (Claws — 103 ATK, ignores row, Machine Killer, inflicts Paralyze; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-green',
+    tailName: 'Green Tail',
+    rareEnemy: 'Torosaurus',
+    earlyLocation: 'Mazewood (Ch. 2 Ranger — empty clearing left of the save point)',
+    ch4Locations: 'World of Dusk — overworld around Alfheim and Yggdrasil; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness. Acts twice per turn, opens turn 1 with Reflect, then follows up with party-wide Roar, Impale, and Thunder Breath.',
+    steal: 'Potion',
+    drops: 'Common: Large Fang · Rare: Green Tail',
+    tradeReward: 'Auto Crossbow (Bow — 85 ATK, Wind element, hits all foes, ignores row, Use in battle: Doubleshot; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-grey',
+    tailName: 'Grey Tail',
+    rareEnemy: 'Gorging Bunny',
+    earlyLocation: 'Circular peninsula northwest of Umberwood reached via Black Chocobo (Ch. 2 Dark Knight)',
+    ch4Locations: 'World of Dusk — overworld around Castle Falgabard, Kurgis, and Aulë; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness; immune to Slow with very high Evasion and Magic Evasion (use Aim: Precise Shot, Dropkick, or guaranteed-hit Fusion Abilities). Uses party-wide Tail, Bite (Confuse + Poison), and heavy HP-draining Bloodfeast.',
+    steal: 'Potion',
+    drops: 'Common: Small Fang · Rare: Grey Tail',
+    tradeReward: 'Valhalla (Dark Sword — 115 ATK, STR +4, Dark element, breaks the 9,999 damage cap up to 99,999; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-silver',
+    tailName: 'Silver Tail',
+    rareEnemy: 'Silver Dragon',
+    earlyLocation: 'Akame Valley (Ch. 3 Ninja — climb the long stone wall ladder by the Moogle to the empty plateau)',
+    ch4Locations: 'World of Dusk — overworld around Hagakure, Matagi, Abyssal Shrine, and the island north of Hagakure; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness. Uses party-wide Roar, heavy single-target Blizzaga, and party-wide Blizzard Breath, and counters physical hits with Constrict.',
+    steal: 'X-Potion',
+    drops: 'Common: Fang · Rare: Silver Tail',
+    tradeReward: 'Yoto-Muramasa (Katana / Ninja Sword — variable ATK that grows stronger at lower HP, SPD +3, Human Killer; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-gold',
+    tailName: 'Gold Tail',
+    rareEnemy: 'Gold Dragon',
+    earlyLocation: 'Castle Burtgang (Ch. 3 Paladin — empty tree-ringed courtyard right of the entrance; farm before clearing the throne room!)',
+    ch4Locations: 'World of Dusk — overworld around Burtgang and Berth; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'No elemental weakness. Uses party-wide Roar, heavy Thundaga, and party-wide Thunder Breath, and counters physical hits with Constrict.',
+    steal: 'X-Potion',
+    drops: 'Common: Fang (one fan guide notes Large Fang) · Rare: Gold Tail',
+    tradeReward: 'Ultima Blade (Holy Sword — variable ATK that grows stronger at higher HP, VIT +3, MND +3, Holy element; yellow-haired Tail Collector in Moogle Cave)',
+  },
+  {
+    id: 'td-pink',
+    tailName: 'Pink Tail',
+    rareEnemy: 'Flan Princess',
+    earlyLocation: 'Does NOT spawn as an enemy before Chapter 4 — purchasable early at the Gardenia Casino for 50,000 coins (1,000,000 gil)',
+    ch4Locations: 'World of Dusk — Cactuar Island (west of the Coliseum / northwest of Gardenia) and the Gardenia / Oasis desert overworld; also repeatable from Coliseum Battle 3 vs. Orochi',
+    weaknessAndThreats: 'Weak to Fire, Ice, and Lightning with very high Physical Defense. Opens with Princess’s Melody (party-wide Berserk!) and heavy Critical hits — equip Chouchou or Dueling Mask on your casters and escape runner!',
+    steal: 'Ether',
+    drops: 'Common: Small Fang · Rare: Pink Tail',
+    tradeReward: 'Axel Dagger (Knife — 90 ATK, speeds up cast and wait times; yellow-haired Tail Collector in Moogle Cave)',
+  },
+];
+
+// ============================================================================
+// Fang Point System & 9 Moogle Cave Fang Collector Trades
+// ============================================================================
+
+export const FANG_POINT_RULES: string[] = [
+  'Fang Collector Gnome: Hand over Fangs to the brown-haired Fang Collector Gnome (not the yellow-haired Tail Collector beside him!) inside Moogle Cave northwest of Castle Avalon in Chapter 4. During Chapter 4 Twilight he also waits upstairs in the Mysidia and Lufenia inns after you first meet him in Castle Liene’s prison (Ch. 1).',
+  'Fang Point (FP) Values: Small Fang = 10 FP · Fang = 20 FP · Large Fang = 30 FP · Giant Fang = 40 FP. Points accumulate as you turn in Fangs and can be exchanged repeatedly for accessories.',
+  'Best Giant Fang Farms: Earth Raptor on the World of Dusk overworld around Burtgang and Deist Forest is the fastest mid-Chapter 4 Giant Fang farm (common Small Fang, rare Giant Fang). Later, Void and [[SPOILER:Final Dimension|World of Nil]] dragons (Red Dragon, Blue Dragon), Hydra, and King Behemoth drop Giant Fangs, and beating Orochi in Coliseum Battle 3 awards repeatable Giant Fangs.',
+  'Drop-Rate Boosters Explained: Enemies roll 1 Steal slot and 2 Drop slots (Common + Rare). Bauble Band (100 FP) and Thief’s Item Finder (Job Level 5) boost common drops; Treasure Band (200 FP) and Thief’s Treasure Hunter (Job Level 20) boost rare drops. Watch out for the Japanese-to-English name swap if reading older JP wikis (JP “Treasure Band” = English Bauble Band; JP “Rare Band” = English Treasure Band).',
+];
+
+export const FANG_TRADES: FangTradeEntry[] = [
+  {
+    id: 'fang-01',
+    itemName: 'Leveling Band',
+    costFp: '300 FP',
+    effect: 'Boosts EXP earned after battle by +25%.',
+    note: 'Also spelled Levelling Band in some guides.',
+  },
+  {
+    id: 'fang-02',
+    itemName: 'Expertise Band',
+    costFp: '300 FP',
+    effect: 'Boosts AP earned after battle by +25% for faster job leveling.',
+    note: 'Player reports confirm equipping two stacks the AP bonus.',
+  },
+  {
+    id: 'fang-03',
+    itemName: 'Wealthy Band',
+    costFp: '200 FP',
+    effect: 'Boosts gil earned after battle by +50%.',
+  },
+  {
+    id: 'fang-04',
+    itemName: 'Treasure Band',
+    costFp: '200 FP',
+    effect: 'Boosts rare enemy drops (Colored Tails, Giant Fangs, and rare drop-only gear).',
+    note: 'Pair with Thief’s Treasure Hunter (Job Level 20). Do not confuse with Bauble Band, which boosts common drops.',
+  },
+  {
+    id: 'fang-05',
+    itemName: 'Reflect Bangle',
+    costFp: '200 FP',
+    effect: 'Grants Auto-Reflect at the start of battle.',
+    note: 'One free copy is also guarded by Talos in the northeast Harmonia Hidden Shrine.',
+  },
+  {
+    id: 'fang-06',
+    itemName: 'Regen Bangle',
+    costFp: '100 FP',
+    effect: 'Grants Auto-Regen throughout battle.',
+    note: 'Confirmed at 100 FP across major English and Japanese guides (one fan wiki lists 200 FP). One free copy is guarded by Elder Dragon in the Burtgang Hidden Shrine.',
+  },
+  {
+    id: 'fang-07',
+    itemName: 'Bauble Band',
+    costFp: '100 FP',
+    effect: 'Boosts common enemy drops (common Fangs and basic monster gear).',
+    note: 'Also sold for 30,000 coins at the Gardenia Casino. Stacking note: one mechanics FAQ suggests it stacks with Thief’s Item Finder, while Japanese wiki notes warn that it does not stack with Item Finder.',
+  },
+  {
+    id: 'fang-08',
+    itemName: 'Protect Bangle',
+    costFp: '50 FP',
+    effect: 'Grants Auto-Protect at the start of battle.',
+    note: 'One free copy is inside the Avenger-guarded chest in Deist’s hidden cave (Ch. 2).',
+  },
+  {
+    id: 'fang-09',
+    itemName: 'Shell Bangle',
+    costFp: '50 FP',
+    effect: 'Grants Auto-Shell at the start of battle.',
+    note: 'One extra copy can also be won once from Coliseum Battle 3 against Nue.',
+  },
+];
+
+// ============================================================================
+// Chapter 4 Desert Coliseum Prize & Opponent Guide
+// ============================================================================
+
+const COLISEUM_BOSS_POOLS: ColiseumBossPool[] = [
+  {
+    id: 'col-orochi',
+    bossName: 'Orochi',
+    attacksAndTip: 'Dragon-type serpent (replaces the feature-phone Chapter 3 Great Avian). Strikes up to 3× physically, breathes Tri-Breath and Venom Breath, and counters physical hits with Constrict. Equip Dragon Killer weapons and maintain Shell / Mighty Wall.',
+    steal: 'Ether (reported in Japanese Challenge Dungeon data)',
+    prizes: 'Repeatable rare pool: all 8 Colored Tails (Red, Blue, Yellow, Green, Grey, Silver, Gold, Pink) and Giant Fang. Source note: one popular English walkthrough claims Battle 3 opponents do not affect prizes, but both Japanese wikis and the Final Fantasy Wiki confirm Orochi directly gates the Colored Tail and Giant Fang pool.',
+  },
+  {
+    id: 'col-djinn',
+    bossName: 'Djinn',
+    attacksAndTip: 'Strikes twice physically alongside party-wide Roar and elemental breaths including Aqua Breath. Keep Protect and Shell active and burst with high-tier Fusion Abilities.',
+    steal: 'X-Potion',
+    prizes: 'One-time rare gear pool (per Japanese wikis and Final Fantasy Wiki): Dueling Sword (100 ATK on 2012 mobile), Dueling Suit (high Defense and Evasion body armor), and Champion Belt (STR/VIT/INT +5).',
+  },
+  {
+    id: 'col-nue',
+    bossName: 'Nue',
+    attacksAndTip: 'Acts 1–3× per turn with Claw, Fang, Curse Breath, and Fire Breath. Wear Curse protection (Mythril Bangle or Ribbon) and keep HP topped off.',
+    steal: 'None verified',
+    prizes: 'One-time rare gear pool (per Japanese wikis and Final Fantasy Wiki): Power Armlet (STR +10) and Shell Bangle (Auto-Shell).',
+  },
+];
+
+export const COLISEUM_GUIDE: ColiseumGuide = {
+  locationAndRules: 'Located west of Kaklim Desert’s northern entrance (reachable on the map in Ch. 3, but closed until Ch. 4 World of Dusk on 2012 mobile). Entry costs 1,000 gil for 3 consecutive battles. There are no partial prizes for 1 or 2 wins — you must clear all 3 fights to win a prize plus 3,000 gil. You keep all EXP, AP, and gil earned in each fight, losing only forfeits the 1,000-gil fee (no Game Over), and your party’s HP and MP fully recover after every run.',
+  round1And2Formations: 'Battles 1 and 2 pull from Chapter 4 squads: Ice Knight + Mirror Mage + Flameknight · 2× Ipooh · 4× Vice · 3× Ogre King (Steal: X-Potion; rare drop: Giant’s Axe) · 2× High Magus · 4× Goblin Prince (Steal: Remedy; rare drop: Crystal Bangle) · 2× Zaghrem + Satellite (Steal: Phoenix Down / X-Potion; Zaghrem rare drop: Dueling Mask) · 2× Brummbar + High Magus · Penetrator + Avarice + Brummbar.',
+  midBosses: 'Battles 1 and 2 can also draw a solo mid-boss: Invisible (acts twice per turn, uses Cross Counter on missed hits and Fire ninjutsu at low HP), Eligor (dangerous — pierces rows with Impale and breathes Curse Breath), or Gigantos (heavy physical attacks, counters magic with Reflect, drops X-Potion).',
+  bossPools: COLISEUM_BOSS_POOLS,
+  repeatableAccessories: 'Any Battle 3 clear can roll repeatable status-protection accessories: Chouchou, Star Pendant, White Cape, Drowsy Ring, Silver Spectacle, Peace Ring, and Athena’s Mirror. (One guide also lists Dueling Mask here, though most sources limit Dueling Mask to Moogle Cave’s 11,000-gil shop and Zaghrem’s rare drop.)',
+  consumableBundles: 'Common victory payouts include consumable bundles and top throwing stars: 3× X-Potion + Dry Ether + 5× Phoenix Down · X-Potion + Dry Ether + 2× Shuriken · 2× X-Potion + Dry Ether + 3× Remedy · Elixir · Happo Shuriken · Fuuga Shuriken (alongside single X-Potion, Dry Ether, Phoenix Down, Remedy, and Shuriken wins).',
+  dropRateNote: 'Drop-rate clarification: Thief’s Item Finder / Treasure Hunter abilities and Bauble Band / Treasure Band ONLY boost post-battle monster drops during Rounds 1–3 (such as Ogre King’s rare Giant’s Axe or Zaghrem’s Dueling Mask) — they do NOT change the end-of-run Coliseum prize wheel.',
+};

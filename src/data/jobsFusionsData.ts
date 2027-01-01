@@ -174,7 +174,7 @@ export const JOBS: JobEntry[] = [
     unlockChapter: 'Ch. 3 (The Ninja)',
     apToMaster: '5,550 AP',
     keyAbilities: 'Innate Ninjutsu & Dual Wield (0.75× per hand = 1.5× total); Job Level 11 Throw (Fuuga Shurikens); Job Level 18 Assassinate (Midareyuki); Job Level 20 equippable Dual Wield.',
-    endgameRole: 'Top Dark DPS engine — Dual Wield doubles Midareyuki (3→6 hits) and Spreadshot (4→8 hits), with elite natural Speed.',
+    endgameRole: 'Top Dark damage dealer — Dual Wield doubles Midareyuki (3→6 hits) and Spreadshot (4→8 hits), with elite natural Speed.',
   },
   {
     id: 'job-magus',

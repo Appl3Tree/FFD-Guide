@@ -58,7 +58,17 @@ if (tailCount !== 8) fail(`Expected 8 Colored Tails, found ${tailCount}`);
 if (bossCount < 20) fail(`Expected >= 20 Boss entries, found ${bossCount}`);
 if (msCount !== 12) fail(`Expected 12 Mastery Milestones, found ${msCount}`);
 
-const [{ WALKTHROUGH_STOPS }, { FUSION_ABILITIES }, { BESTIARY_ENTRIES }] = await Promise.all([
+const [
+  { WALKTHROUGH_STOPS },
+  { FUSION_ABILITIES },
+  {
+    BESTIARY_ENTRIES,
+    ZONE_BESTIARY_ENTRIES,
+    TAIL_MONSTER_DOSSIERS,
+    FANG_TRADES,
+    COLISEUM_GUIDE,
+  },
+] = await Promise.all([
   loadTsModule('src/data/walkthroughData.ts'),
   loadTsModule('src/data/jobsFusionsData.ts'),
   loadTsModule('src/data/encyclopediaData.ts'),
@@ -119,7 +129,27 @@ for (const boss of BESTIARY_ENTRIES) {
   }
 }
 
+if (!Array.isArray(ZONE_BESTIARY_ENTRIES) || ZONE_BESTIARY_ENTRIES.length < 40) {
+  fail(`Expected >= 40 ZONE_BESTIARY_ENTRIES, found ${ZONE_BESTIARY_ENTRIES?.length ?? 0}`);
+} else {
+  const coveredStops = new Set(ZONE_BESTIARY_ENTRIES.map((z) => z.stopId));
+  for (const stop of WALKTHROUGH_STOPS) {
+    if (!coveredStops.has(stop.id)) {
+      fail(`ZONE_BESTIARY_ENTRIES missing stop coverage for ${stop.id}`);
+    }
+  }
+}
+if (!Array.isArray(TAIL_MONSTER_DOSSIERS) || TAIL_MONSTER_DOSSIERS.length !== 8) {
+  fail(`Expected 8 TAIL_MONSTER_DOSSIERS, found ${TAIL_MONSTER_DOSSIERS?.length ?? 0}`);
+}
+if (!Array.isArray(FANG_TRADES) || FANG_TRADES.length !== 9) {
+  fail(`Expected 9 FANG_TRADES, found ${FANG_TRADES?.length ?? 0}`);
+}
+if (!COLISEUM_GUIDE || !Array.isArray(COLISEUM_GUIDE.bossPools) || COLISEUM_GUIDE.bossPools.length !== 3) {
+  fail(`Expected 3 COLISEUM_GUIDE.bossPools, found ${COLISEUM_GUIDE?.bossPools?.length ?? 0}`);
+}
+
 if (failed) process.exit(1);
 console.log(
-  `[audit:data] PASS — ${stopCount} stops (${stopsWithRoutes.length} detailed routes, ${memoryHits.size}/46 unique inlined Memories), ${jobCount} Jobs, ${faCount} F-Abilities, ${eidCount} Eidolons, ${tailCount} Tails, ${bossCount} Bosses, ${msCount} Mastery Milestones.`,
+  `[audit:data] PASS — ${stopCount} stops (${stopsWithRoutes.length} detailed routes, ${memoryHits.size}/46 unique inlined Memories), ${jobCount} Jobs, ${faCount} F-Abilities, ${eidCount} Eidolons, ${tailCount} Tails, ${bossCount} Bosses, ${ZONE_BESTIARY_ENTRIES.length} Area Zones, ${TAIL_MONSTER_DOSSIERS.length} Tail Dossiers, ${FANG_TRADES.length} Fang Trades, ${COLISEUM_GUIDE.bossPools.length} Coliseum Boss Pools, ${msCount} Mastery Milestones.`,
 );

@@ -355,7 +355,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       name: 'Vata',
       hp: '~9,300 HP (1st encounter)',
       weakness: 'None',
-      threats: 'Buffet (AoE + Stun), Howling Gale (Sap), Tornado, high evasion.',
+      threats: 'Buffet (party-wide + Stun), Howling Gale (Sap), Tornado, high evasion.',
       strategy: [
         'Keep Protect and Cura flowing with two reliable healers so Buffet Stun locks never snowball.',
         'Rely on Barbara’s Jump, Magic Bomb 2, and non-Wind physical attacks to bypass Vata’s evasion.',
@@ -571,7 +571,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'Underwater Temple candle puzzle and Styx',
         details: [
-          'In the lit chamber pick up the west, east, and south candles and place all three in the empty northern holders to open the path past the fourth Nereid. On the bottom floor take Pinwheel east and Dry Ether west before saving. Against Styx do not cast Lightning spells or summon Ramuh (she counters with AoE Stun Discharge) — equip Coral Sword with Warrior’s Strike or Thunder Slash physical hits instead, heal after Undine Cry, and carry Maiden’s Kisses and Mallets for Toad and Mini. Take the escape tile, surface, and survive the scripted Lorelei’s Tears rematch to unlock Bard (a Light-exclusive support Job; raising Bard to Job Level 14 learns Swift Shanty, which later pairs with Haste for party-wide Hastega).',
+          'In the lit chamber pick up the west, east, and south candles and place all three in the empty northern holders to open the path past the fourth Nereid. On the bottom floor take Pinwheel east and Dry Ether west before saving. Against Styx do not cast Lightning spells or summon Ramuh (she counters with party-wide Stun Discharge) — equip Coral Sword with Warrior’s Strike or Thunder Slash physical hits instead, heal after Undine Cry, and carry Maiden’s Kisses and Mallets for Toad and Mini. Take the escape tile, surface, and survive the scripted Lorelei’s Tears rematch to unlock Bard (a Light-exclusive support Job; raising Bard to Job Level 14 learns Swift Shanty, which later pairs with Haste for party-wide Hastega).',
         ],
       },
     ],
@@ -583,7 +583,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       name: 'Styx',
       hp: '~10,000 HP (1st encounter)',
       weakness: 'Lightning (use physical weapons, NOT Lightning spells!)',
-      threats: 'Discharge counter (AoE Stun vs. Lightning magic), Undine Cry (AoE + Sap), Temptation (AoE Confuse).',
+      threats: 'Discharge counter (party-wide Stun vs. Lightning magic), Undine Cry (party-wide + Sap), Temptation (party-wide Confuse).',
       strategy: [
         'Never cast Thundara or Ramuh unless you want Discharge Stun counters; equip Coral Sword / Thunder Slash physical hits instead.',
         'Use Eduardo’s songs for buffs/regen and cure Confuse immediately if Temptation lands.',
@@ -892,7 +892,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     boss: {
       name: 'Asmodai',
       weakness: 'Wind',
-      threats: 'Return to Darkness (untargetable cloak until Matoya uses Third Eye), Upheaval (~1,400 AoE).',
+      threats: 'Return to Darkness (untargetable cloak until Matoya uses Third Eye), Upheaval (~1,400 party-wide).',
       strategy: [
         'Keep Matoya free of multi-turn dances so she can trigger Third Eye the instant Asmodai cloaks.',
         'Keep HP above 1,500 with Cura / Cure Waltz for Upheaval and punish him with Wind attacks.',
@@ -976,7 +976,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     boss: {
       name: 'Styx',
       weakness: 'Lightning (physical weapons only)',
-      threats: 'Temptation (AoE Confuse), Undine Cry (Sap), Discharge counter vs. Lightning magic.',
+      threats: 'Temptation (party-wide Confuse), Undine Cry (Sap), Discharge counter vs. Lightning magic.',
       strategy: [
         'Counter Temptation Confuse cleanly with the newly acquired Unicorn summon.',
         'Rely on Gawain’s Cover/Holy Blade and non-spell Lightning strikes to avoid Discharge counters.',
@@ -1074,7 +1074,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       name: 'Mind Parasite',
       hp: '20,000 (reported)',
       weakness: 'None (vulnerable to Human-Killer weapons)',
-      threats: '2-phase fight — Phase 1 Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ AoE).',
+      threats: '2-phase fight — Phase 1 Great Gale (critical HP); Phase 2 -aga spells, Forsaken, Mind Blast counters, Soul Purge (1,500+ party-wide).',
       strategy: [
         'The listed HP is for Mind Parasite, not the Elder you fight first. Equip Human-Killer weapons like Ogrekiller and Asura to deal with both fights.',
         'Maintain Shell and Cura/Cure Waltz to stabilize immediately after Great Gale and Soul Purge.',
@@ -1160,7 +1160,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       name: 'Alexander',
       hp: '48,000 (reported)',
       weakness: 'Dark',
-      threats: 'Acts 2×/turn, Dispelga, Protect/Shell counters, Divine Wrath (~2,200 AoE).',
+      threats: 'Acts 2×/turn, Dispelga, Protect/Shell counters, Divine Wrath (~2,200 party-wide).',
       strategy: [
         'Do not waste turns stacking long buffs that Dispelga wipes; keep Cura/Curaga ready for Divine Wrath.',
         'Burst with Dark attacks, Flare, and high-tier F-Abilities.',
@@ -1241,7 +1241,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       {
         area: 'AP Farming, Coliseum & All 8 Colored Tail Trades',
         details: [
-          'Farm Cactuar Island (island west of Coliseum: 100 AP per Cactuar; Flan Princess also spawns here for Pink Tail, or buy Pink Tail at Gardenia Casino for 50,000 coins = 1,000,000 gil). Enter the Coliseum west of Kaklim Desert’s north entrance (1,000 gil for three consecutive bouts, full recovery after a clear). All eight tails can show up as rare prizes, but none is guaranteed. For specific tails, hunt the following overworld encounters and equip Treasure Hunter or a Treasure Band to improve rare drops: Chimera (Deist → Red/Blood Lance), Aqua Rex (Rusalka → Blue/Mermaid’s Harp), Great Avian (Fabrica → Yellow/Rocket Punch), Torosaurus (Alfheim/Yggdrasil → Green/Auto Crossbow), Gorging Bunny (Castle Falgabard → Grey Tail → Valhalla, a Dark Sword that breaks the 9,999 damage cap), Silver Dragon (Hagakure → Silver/Yoto-Muramasa), Gold Dragon (Burtgang → Gold/Ultima Blade), Flan Princess (Coliseum island/Casino → Pink/Axel Dagger). Take each tail to the Tail Collector in Moogle Cave, not the Fang Gnome, and trade it for its matching weapon.',
+          'Farm Cactuar Island (island west of Coliseum: 100 AP per Cactuar; Flan Princess also spawns here for Pink Tail, or buy Pink Tail at Gardenia Casino for 50,000 coins = 1,000,000 gil). Enter the Coliseum west of Kaklim Desert’s north entrance (1,000 gil for three consecutive bouts, full recovery after a clear). Rare prizes depend on which Battle 3 boss appears — Orochi carries the Colored Tail and Giant Fang pool, while Djinn and Nue hold one-time rare gear. For specific tails, hunt the following overworld encounters and equip Treasure Hunter or a Treasure Band to improve rare monster drops (they do not change the Coliseum prize wheel): Chimera (Deist → Red/Blood Lance), Aqua Rex (Rusalka → Blue/Mermaid’s Harp), Great Avian (Fabrica → Yellow/Rocket Punch), Torosaurus (Alfheim/Yggdrasil → Green/Auto Crossbow), Gorging Bunny (Castle Falgabard → Grey Tail → Valhalla, a Dark Sword that breaks the 9,999 damage cap), Silver Dragon (Hagakure → Silver/Yoto-Muramasa), Gold Dragon (Burtgang → Gold/Ultima Blade), Flan Princess (Coliseum island/Casino → Pink/Axel Dagger). Take each tail to the yellow-haired Tail Collector in Moogle Cave, not the brown-haired Fang Collector, and trade it for its matching weapon.',
         ],
       },
       {
@@ -1294,20 +1294,20 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     ],
     pickups: [
       { id: 'eid-argy', name: 'Argy (Eidolon)', location: 'Inspect Espilia flower in ruined Fabrica, then talk to Argy on Airship', optional: true, category: 'eidolon' },
-      { id: 'tail-red', name: 'Red Tail → Blood Lance', location: 'Chimera around Deist / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-blue', name: 'Blue Tail → Mermaid’s Harp', location: 'Aqua Rex around Rusalka / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-yellow', name: 'Yellow Tail → Rocket Punch', location: 'Great Avian around Fabrica / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-green', name: 'Green Tail → Auto Crossbow', location: 'Torosaurus around Alfheim/Yggdrasil / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-grey', name: 'Grey Tail → Valhalla (Breaks 9,999!)', location: 'Gorging Bunny around Castle Falgabard / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-silver', name: 'Silver Tail → Yoto-Muramasa', location: 'Silver Dragon around Hagakure / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-gold', name: 'Gold Tail → Ultima Blade', location: 'Gold Dragon around Burtgang / Coliseum → Moogle Cave Gnome', optional: true, category: 'gear' },
-      { id: 'tail-pink', name: 'Pink Tail → Axel Dagger', location: 'Flan Princess west of Coliseum or 50,000 Gardenia Casino coins → Moogle Cave Gnome', optional: true, category: 'gear' },
+      { id: 'tail-red', name: 'Red Tail → Blood Lance', location: 'Chimera around Deist / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-blue', name: 'Blue Tail → Mermaid’s Harp', location: 'Aqua Rex around Rusalka / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-yellow', name: 'Yellow Tail → Rocket Punch', location: 'Great Avian around Fabrica / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-green', name: 'Green Tail → Auto Crossbow', location: 'Torosaurus around Alfheim/Yggdrasil / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-grey', name: 'Grey Tail → Valhalla (Breaks 9,999!)', location: 'Gorging Bunny around Castle Falgabard / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-silver', name: 'Silver Tail → Yoto-Muramasa', location: 'Silver Dragon around Hagakure / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-gold', name: 'Gold Tail → Ultima Blade', location: 'Gold Dragon around Burtgang / Coliseum (Orochi) → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
+      { id: 'tail-pink', name: 'Pink Tail → Axel Dagger', location: 'Flan Princess west of Coliseum or 50,000 Gardenia Casino coins → Moogle Cave Tail Collector (yellow-haired Gnome)', optional: true, category: 'gear' },
     ],
     boss: {
       name: 'Four Divine Generals',
       hp: 'Cocytus ~65k · Shango ~70k · Imperio ~40k → Gehenna ~40k',
       weakness: 'Cocytus: Fire · Shango: None · Imperio: Dark · Gehenna: Holy',
-      threats: 'Cocytus Shellshock + Arctic Reverb (~2,500+ AoE) & Benumb (Stop); Shango 2–3× hits & Divine Storm; Imperio Shellshock → Gehenna Dark Star & Comet counters.',
+      threats: 'Cocytus Shellshock + Arctic Reverb (~2,500+ party-wide) & Benumb (Stop); Shango 2–3× hits & Divine Storm; Imperio Shellshock → Gehenna Dark Star & Comet counters.',
       strategy: [
         'Bring two Hasted healers (Hastega + Mighty Wall) to immediately reapply Shell after Cocytus or Imperio uses Shellshock.',
         'Swap from Dark weapons (Imperio) to Holy weapons (Gehenna) mid-battle during the final Avalon duo.',
@@ -1360,7 +1360,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
         area: 'Void Castle Lux and World of Despair',
         details: [
           'In the hall before the throne take the northwest hidden room for Memory #39 (Small +3). Speak to Biggs in the throne room. In the northeast save room choose Rest Here?, then leave and return with a Memorist for Memory #40 (Small +3).',
-          'Leave the castle and cross the east bridge to World of Despair. Beat the four Followers of Nil, follow the bone road, then take the south spur for Genji Shield and the east trail past Genji Armlet. Save, then beat Despair. Treat Sap and Poison after Caustic Spittle and heal after Quake. Open Durandal and return to Castle Lux’s pad for the Dark Gate.',
+          'Leave the castle and cross the east bridge to World of Despair. Beat the four [[SPOILER:Void Cultists|Followers of Nil]], follow the bone road, then take the south spur for Genji Shield and the east trail past Genji Armlet. Save, then beat Despair. Treat Sap and Poison after Caustic Spittle and heal after Quake. Open Durandal and return to Castle Lux’s pad for the Dark Gate.',
         ],
       },
       {
@@ -1495,7 +1495,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       spoilerAlias: 'Dark Gate Guardian',
       hp: '~110,000 HP',
       weakness: 'None',
-      threats: 'Scripted multi-turn color-shift Gravity phase (unkillable until final shift), post-shift Jump (4,000+) & Buffet (3,000 AoE + Stun).',
+      threats: 'Scripted multi-turn color-shift Gravity phase (unkillable until final shift), post-shift Jump (4,000+) & Buffet (3,000 party-wide + Stun).',
       strategy: [
         'Conserve MP and keep buffs steady during the scripted Gravity color-shift phase — do not panic when attacks stall.',
         'Once the final shift completes, unleash Final Heaven, Phantom Rush, and Midareyuki while keeping Full Cure / Argy ready for Buffet.',
@@ -1587,7 +1587,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       spoilerAlias: 'Final Dimensional Boss',
       hp: 'Phase 1 [[SPOILER:the Betrayer|Elgo]]: 131,072 HP → Final Form: 200,000 HP',
       weakness: 'Varies by form (Dark form: Holy · Light form: Dark · Normal: Neutral)',
-      threats: 'Grand Wall (~3,000), Eclipse (Curse/Gradual Petrify), Black Hole (party dispel), White Form (5,000 heal + Pandora’s Box), <50% HP 10000 G’s (single-digit HP) into Big Bang (~4,500 AoE + Sap).',
+      threats: 'Grand Wall (~3,000), Eclipse (Curse/Gradual Petrify), Black Hole (party dispel), White Form (5,000 heal + Pandora’s Box), <50% HP 10000 G’s (single-digit HP) into Big Bang (~4,500 party-wide + Sap).',
       strategy: [
         'Field 2 dedicated healers (Seer w/ Full Cure & Mega Raise + Summoner w/ Argy to heal and immediately re-buff after Black Hole dispels).',
         'Bring neutral weapons (or swap between Holy/Dark weapons) and unload Final Heaven, Phantom Rush, Midareyuki, and Gigaflare.',

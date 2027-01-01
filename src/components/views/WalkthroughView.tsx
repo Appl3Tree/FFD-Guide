@@ -2,7 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { ACT_META } from '../../data/guideMeta';
 import { WALKTHROUGH_STOPS } from '../../data/walkthroughData';
 import { resolveSpoilerString } from '../../lib/spoilerText';
-import type { ActId, BossBestiaryEntry, EditionMode, GuideMode } from '../../types/guide';
+import type {
+  ActId,
+  BossBestiaryEntry,
+  EditionMode,
+  GuideMode,
+  ZoneBestiaryEntry,
+} from '../../types/guide';
 import { SpoilerText } from '../ui/SpoilerText';
 
 interface WalkthroughViewProps {
@@ -43,13 +49,15 @@ export function WalkthroughView({
   onClearFocus,
 }: WalkthroughViewProps) {
   const [expandedEnemies, setExpandedEnemies] = useState<Record<string, boolean>>({});
+  const [expandedZoneStops, setExpandedZoneStops] = useState<Record<string, boolean>>({});
   const [bestiaryMap, setBestiaryMap] = useState<Record<string, BossBestiaryEntry> | null>(null);
+  const [zoneBestiaryMap, setZoneBestiaryMap] = useState<Record<string, ZoneBestiaryEntry[]> | null>(null);
   const [loadingBestiary, setLoadingBestiary] = useState(false);
   const [bestiaryError, setBestiaryError] = useState(false);
   const [pinnedStopId, setPinnedStopId] = useState<string | null>(null);
 
   const ensureBestiaryLoaded = async () => {
-    if (bestiaryMap || loadingBestiary) return;
+    if ((bestiaryMap && zoneBestiaryMap) || loadingBestiary) return;
     setLoadingBestiary(true);
     setBestiaryError(false);
     try {
@@ -58,7 +66,13 @@ export function WalkthroughView({
       for (const entry of mod.BESTIARY_ENTRIES) {
         map[entry.name] = entry;
       }
+      const zMap: Record<string, ZoneBestiaryEntry[]> = {};
+      for (const zone of mod.ZONE_BESTIARY_ENTRIES) {
+        if (!zMap[zone.stopId]) zMap[zone.stopId] = [];
+        zMap[zone.stopId].push(zone);
+      }
       setBestiaryMap(map);
+      setZoneBestiaryMap(zMap);
     } catch {
       setBestiaryError(true);
     } finally {
@@ -439,12 +453,29 @@ export function WalkthroughView({
                 </div>
               )}
 
-              {stop.inlineEnemies.length > 0 && (
-                <div className="mt-4">
-                  <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Inline Boss Stats (Click to Inspect Weaknesses &amp; Counters)
-                  </p>
+              <div className="mt-4">
+                <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Inline Enemy &amp; Boss Reference (Open Without Leaving Your Step)
+                </p>
                   <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      aria-expanded={Boolean(expandedZoneStops[stop.id])}
+                      onClick={() => {
+                        void ensureBestiaryLoaded();
+                        setExpandedZoneStops((prev) => ({
+                          ...prev,
+                          [stop.id]: !prev[stop.id],
+                        }));
+                      }}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        expandedZoneStops[stop.id]
+                          ? 'ffd-badge-aether'
+                          : 'border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      Area Enemies, Steals &amp; Drops {expandedZoneStops[stop.id] ? '▲' : '▼'}
+                    </button>
                     {stop.inlineEnemies.map((enemyName) => {
                       const key = `${stop.id}::${enemyName}`;
                       const isOpen = Boolean(expandedEnemies[key]);
@@ -472,6 +503,85 @@ export function WalkthroughView({
                       );
                     })}
                   </div>
+
+                  {expandedZoneStops[stop.id] && (
+                    <div className="mt-2 space-y-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-3 text-xs">
+                      {!zoneBestiaryMap ? (
+                        bestiaryError ? (
+                          <button
+                            type="button"
+                            onClick={() => void ensureBestiaryLoaded()}
+                            className="text-left font-semibold text-[var(--accent-danger)] underline"
+                          >
+                            Offline — could not load area enemies. Click to retry.
+                          </button>
+                        ) : (
+                          <p className="text-[var(--ink-muted)]">
+                            {loadingBestiary ? 'Loading area enemies, steals, and drops…' : 'Loading area details…'}
+                          </p>
+                        )
+                      ) : (zoneBestiaryMap[stop.id] ?? []).length === 0 ? (
+                        <p className="text-[var(--ink-muted)]">No ordinary enemy encounters in this stop.</p>
+                      ) : (
+                        (zoneBestiaryMap[stop.id] ?? []).map((zone) => (
+                          <div
+                            key={zone.id}
+                            className="space-y-1.5 border-b border-[var(--border-subtle)] pb-2.5 last:border-b-0 last:pb-0"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-bold text-[var(--ink-primary)]">
+                                <SpoilerText text={zone.zoneName} spoilerSafe={spoilerSafe} />
+                              </span>
+                              <span className="font-mono text-[10px] text-[var(--accent-aether)]">
+                                {zone.partyTag} Party
+                              </span>
+                            </div>
+                            {zone.oneVisitWarning && (
+                              <p className="font-semibold text-[var(--accent-danger)]">
+                                <SpoilerText text={zone.oneVisitWarning} spoilerSafe={spoilerSafe} />
+                              </p>
+                            )}
+                            <p className="text-[var(--ink-secondary)]">
+                              <SpoilerText text={zone.highlights} spoilerSafe={spoilerSafe} />
+                            </p>
+                            <ul className="space-y-1.5 pl-0">
+                              {zone.enemies.map((e) => (
+                                <li
+                                  key={`${zone.id}-${e.name}`}
+                                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-2.5 py-1.5"
+                                >
+                                  <span className="font-semibold text-[var(--ink-primary)]">
+                                    <SpoilerText text={e.name} spoilerSafe={spoilerSafe} />
+                                  </span>
+                                  <span className="text-[var(--ink-secondary)]">
+                                    {' — '}
+                                    <SpoilerText text={e.weaknessAndThreats} spoilerSafe={spoilerSafe} />
+                                  </span>
+                                  {(e.steal || e.drops) && (
+                                    <span className="mt-0.5 block text-[11px] text-[var(--ink-secondary)]">
+                                      {e.steal && (
+                                        <>
+                                          <strong className="text-[var(--accent-aether)]">Steal:</strong>{' '}
+                                          <SpoilerText text={e.steal} spoilerSafe={spoilerSafe} />
+                                        </>
+                                      )}
+                                      {e.steal && e.drops ? ' · ' : ''}
+                                      {e.drops && (
+                                        <>
+                                          <strong className="text-[var(--accent-light)]">Drops:</strong>{' '}
+                                          <SpoilerText text={e.drops} spoilerSafe={spoilerSafe} />
+                                        </>
+                                      )}
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
 
                   {stop.inlineEnemies
                     .filter((enemyName) => expandedEnemies[`${stop.id}::${enemyName}`])
@@ -520,6 +630,12 @@ export function WalkthroughView({
                                   Weak: {entry.weakness}
                                 </span>
                               </div>
+                              {entry.stealOrDrop && (
+                                <p className="text-[var(--ink-secondary)]">
+                                  <strong className="text-[var(--accent-aether)]">Steal / Drop:</strong>{' '}
+                                  <SpoilerText text={entry.stealOrDrop} spoilerSafe={spoilerSafe} />
+                                </p>
+                              )}
                               <p className="text-[var(--ink-secondary)]">
                                 <strong className="text-[var(--ink-primary)]">Key Attacks:</strong>{' '}
                                 <SpoilerText text={entry.keyAttacks} spoilerSafe={spoilerSafe} />
@@ -532,8 +648,7 @@ export function WalkthroughView({
                         </div>
                       );
                     })}
-                </div>
-              )}
+              </div>
             </article>
           );
         })}

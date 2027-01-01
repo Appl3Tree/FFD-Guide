@@ -26,6 +26,11 @@ const probes = [
   'Ultima Weapon',
   'Gigantuar',
   'Adamantoise',
+  'Skull Eater',
+  'Poison Rod',
+  'Treasure Band',
+  'Orochi',
+  'Cactuar Island',
 ];
 
 let failed = false;
